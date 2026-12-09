@@ -111,11 +111,70 @@
 }
 
 .world-map-caption {
-  padding: 0.625rem 0.875rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0.875rem;
   border-top: 1px solid #375258;
   background: #14242c;
   color: #c1d3de;
   font-size: 0.8125rem;
+}
+
+.world-map-caption > span:first-child {
+  grid-column: 1 / -1;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-map-link-label {
+  color: #c1d3de;
+  white-space: nowrap;
+}
+
+.world-map-caption input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.625rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #54777b;
+  border-radius: 6px;
+  background: #0e1a20;
+  color: #e6f4f3;
+  font: inherit;
+}
+
+.world-map-caption button {
+  min-height: 2.625rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #54777b;
+  border-radius: 6px;
+  background: #172a30;
+  color: #e6f4f3;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.world-map-caption button:hover:not(:disabled) {
+  background: #28444b;
+}
+
+.world-map-caption button:focus-visible,
+.world-map-caption input:focus-visible {
+  outline: 2px solid #b1dbeb;
+  outline-offset: 2px;
+}
+
+.world-map-caption button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+#world-map-copy-status {
+  grid-column: 1 / -1;
+  min-height: 1.25em;
 }
 
 .world-map-controls output {
@@ -135,5 +194,17 @@
 @media (max-width: 768px) {
   .world-map-viewport {
     height: clamp(14rem, 69vw, 30rem);
+  }
+
+  .world-map-caption {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .world-map-link-label {
+    grid-column: 1 / -1;
+  }
+
+  .world-map-caption input {
+    grid-column: 1 / -1;
   }
 }
