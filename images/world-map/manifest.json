@@ -1,0 +1,16 @@
+{
+  "width": 4672,
+  "height": 4272,
+  "tileSize": 1024,
+  "columns": 5,
+  "rows": 5,
+  "clientVersion": "0.7.0.11",
+  "sourceHash": "7e766186eed99db7ac4ccfbec7b1f359cfac1bb2f985ae7592a64154e29b65d9",
+  "directory": "0.7.0.11-7e766186eed9",
+  "bounds": {
+    "minX": -2667.6,
+    "maxX": 4045.044,
+    "minZ": -4012.9312,
+    "maxZ": 2125
+  }
+}

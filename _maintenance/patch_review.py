@@ -12,6 +12,7 @@ from pathlib import Path
 
 from persist_localization import read_table
 from persist_mod_slots import installed_modifier_gameplay
+from persist_world_map import review_map
 
 
 MAINTENANCE = Path(__file__).resolve().parent
@@ -197,8 +198,13 @@ def main():
     slot_mode.add_argument("--text-only", action="store_true", help="review names and effects without reading gameplay data")
     modifiers.add_argument("--apply-values", action="store_true", help="sync verified maximum values for matching site modifiers")
     modifiers.add_argument("--record", action="store_true", help="record the baseline after reviewing the site updates")
+    world_map = checks.add_parser("map", help="compare the client map with the web export")
+    world_map.set_defaults(run=review_map)
+    world_map.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
+                           help="install folder or packages/Persist folder")
+    world_map.add_argument("--export", action="store_true", help="export the map overview and detail tiles")
     args = parser.parse_args()
-    if args.text_only and args.apply_values:
+    if args.check == "modifiers" and args.text_only and args.apply_values:
         parser.error("--apply-values requires the gameplay review")
 
     # Keep console output usable with Windows shells that default to a legacy code page.

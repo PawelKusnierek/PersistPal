@@ -1,12 +1,28 @@
 ---
 layout: default
 title: PersistPal - Interactive Map
-scripts: <script src="scripts/map.js"></script>
+permalink: /map/
+css: <link rel="stylesheet" href="../css/map.css">
+scripts: <script src="../scripts/map.js" defer></script>
 ---
 
-<p> This tool will include an interactive map of the whole Persist world, most likely showing key Gathering Nodes and Quest Locations. <br><br>
-
-Development will require a full world map, either ideally generated/provided by CipSoft or manually drawn by a player. <br><br>
-
-This tool will be developed much closer to the full release of the game, considering that the map is constantly updated.</p>
+<div class="world-map-page">
+  <figure class="world-map" id="world-map" aria-labelledby="map-caption"
+          data-manifest="../images/world-map/manifest.json">
+    <div class="world-map-controls" role="group" aria-label="Map zoom controls">
+      <output id="world-map-zoom" aria-label="Map zoom" aria-live="off">100%</output>
+      <button type="button" data-map-action="zoom-out" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+      <button type="button" data-map-action="zoom-in" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+      <button type="button" data-map-action="fit" aria-label="Fit map to view" title="Fit map to view" disabled>Fit</button>
+    </div>
+    <div class="world-map-viewport" id="world-map-viewport" tabindex="0" role="region"
+         aria-label="Map viewport" aria-describedby="map-controls-help">
+      <canvas id="world-map-canvas" aria-label="Persist Online world map with terrain, district names, and faction emblems" role="img">
+        This viewer needs a browser with canvas support.
+      </canvas>
+      <p id="world-map-status" class="world-map-status" role="status"></p>
+    </div>
+  </figure>
+  <noscript><p>Enable JavaScript to view and zoom the world map.</p></noscript>
+</div>
 

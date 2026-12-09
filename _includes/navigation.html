@@ -31,7 +31,7 @@
         </div>
 
         <div class="nav-section">TOOLS</div>
-        <div class="{% if page.url == "/map.html" %}active {% endif %}nav-item"><a href="/map">
+        <div class="{% if page.url == "/map/" %}active {% endif %}nav-item"><a href="{{ '/map/' | relative_url }}">
                 <div class="nav-image-container"><img class="nav-image" src={{"images/map.gif" | relative_url}}>Interactive Map</div></a>
         </div>
         <div class="{% if page.url == "/planner.html" %}active {% endif %}nav-item"><a href="/planner">

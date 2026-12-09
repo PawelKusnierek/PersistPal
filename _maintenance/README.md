@@ -39,6 +39,34 @@ Review the explanation after patches that change augmentations. Verify the roll 
 
 Recheck the [item rarity palette](rarity-colors.md) when a patch changes item qualities or their display colors. The reference documents the client lookup and RGB conversion to verify before updating the hex values.
 
+## World map
+
+The Windows client `0.7.0.11` builds the in-game map from several layers. The paths in this table are relative to `packages/Persist/` in the local installation.
+
+| File | Verified map content |
+| --- | --- |
+| `PersistOnlineClient_Data/globalgamemanagers` | Unity's resource index. It lists the map layout, settings, tiles, masks, paint, icons, font, and nine map shader resource keys. |
+| `PersistOnlineClient_Data/resources.assets` | The `WorldMapLayout` JSON `TextAsset`, 39 terrain tile records, 39 fog tile records, 18 zone mask records, three paint textures, and eight faction emblem records. The layout includes 130 zone records and eight stronghold records, plus layer and placement metadata. |
+| `PersistOnlineClient_Data/resources.assets.resS` | Streamed texture data referenced by all 78 terrain and fog tile records. |
+| `PersistOnlineClient_Data/globalgamemanagers.assets` | Unity script records for components such as `WorldMapMenu`, `WorldMapPictures`, `WorldMapPieces`, and `WorldMapFog`. |
+| `GameAssembly.dll` and `PersistOnlineClient_Data/il2cpp_data/Metadata/global-metadata.dat` | Compiled map controller, rendering components, and their type and resource references. |
+| `PersistOnlineClient_Data/StreamingAssets/aa/StandaloneWindows64/` | Localization bundles for map interface text. |
+
+```powershell
+python -B _maintenance/patch_review.py map
+```
+
+The read-only check compares the package version and a content hash of the layout, font, and textures used by the web export. After reviewing a change, install the export dependencies in your Python environment and regenerate the site assets.
+
+```powershell
+python -m pip install Pillow numpy texture2ddecoder
+python -B _maintenance/patch_review.py map --export
+```
+
+The exporter reads the local files, composes the terrain and visible area layers, and writes a WebP overview, detail tiles, and `images/world-map/manifest.json`. The manifest preserves the client coordinate bounds and identifies the export that `/map/` loads. The web map shows all available districts and uses its own zoom controls. Fog and live player markers are part of the in-game view. District shading and lettering placement can differ slightly from the Unity renderer.
+
+After export, review `/map/` at desktop and mobile widths. Compare coastal joins, zone boundaries, and a few known landmarks against the game. Test wheel and pinch zoom, drag, and Fit. Rerun the read-only check and confirm that it reports a match. Review whether the previous tile directory can be removed once the new manifest and tiles are ready to ship. Keep raw resources, fonts, and player data in the local installation.
+
 ## Adding another feature
 
 Add a subcommand in `patch_review.py` with the feature's read-only comparison. Document its client inputs, the site files it owns, which fields can be verified, how to handle missing entries, and how to verify the affected page. Keep reviewed baselines under `_maintenance/` so checks remain independent. The localization reader can be reused for quest and NPC text. Maps will need a separate check for tiles, coordinate bounds, and marker records.
