@@ -13,7 +13,7 @@
     tr.innerHTML =
       '<td>' + escapeHtml(name) + '</td>' +
       '<td>' + escapeHtml(String(maxValue)) + '</td>' +
-      '<td>' + escapeHtml(validSlots.join(', ')) + '</td>';
+      '<td>' + escapeHtml(validSlots.join(', ') || '—') + '</td>';
     return tr;
   }
 

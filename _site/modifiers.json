@@ -1,10 +1,10 @@
 {
-  "More Accuracy for Weapons (Accurate)": {
+  "More Accuracy for Ranged Weapons (Accurate)": {
     "validSlots": ["Weapons", "Gloves"],
     "maxValue": "32%"
   },
   "Improved Damage vs Non-Elite NPCs (Ruthless)": {
-    "validSlots": ["Weapons"],
+    "validSlots": ["Weapons", "Gloves"],
     "maxValue": "8%"
   },
   "Improved Damage vs Non-Elite Zombies (Necrotic)": {
@@ -19,56 +19,76 @@
     "validSlots": ["Boots"],
     "maxValue": "1000"
   },
-  "Less Stamina Costs for Armor and Misc Actives (Efficient)": {
-    "validSlots": ["Head", "Chest"],
+  "Reduced Stamina Costs for Armor and Misc. Actives (Efficient)": {
+    "validSlots": ["Head", "Chest", "Pants"],
+    "maxValue": "12%"
+  },
+  "Reduced Cooldown for Armor and Misc. Actives (Streamlined)": {
+    "validSlots": ["Pants", "Chest"],
     "maxValue": "12%"
   },
   "Less Stamina Costs for Weapon Actives (Disciplined)": {
+    "validSlots": ["Weapons", "Gloves"],
+    "maxValue": "12%"
+  },
+  "Increased Weapon Damage vs. Physical Debuffed Targets (Rending)": {
     "validSlots": ["Weapons"],
     "maxValue": "12%"
   },
-  "Lower chance of gaining Fire debuff (Fireproof)": {
+  "Chance to Block Debuff: Fire (Fireproof)": {
     "validSlots": ["Pants", "Chest"],
     "maxValue": "16%"
   },
-  "Lower chance of gaining Acid debuff (PTFE-Coated)": {
+  "Chance to Block Debuff: Acid (PTFE-Coated)": {
     "validSlots": ["Pants"],
     "maxValue": "16%"
   },
-  "Lower chance of gaining Lightning debuff (Earthed)": {
-    "validSlots": ["Chest"],
+  "Chance to Block Debuff: Lightning (Earthed)": {
+    "validSlots": ["Chest", "Pants"],
     "maxValue": "16%"
   },
-  "Lower chance of gaining Radiation debuff (Gamma-Shielded)": {
+  "Chance to Block Debuff: Radiation (Gamma-Shielded)": {
     "validSlots": ["Head"],
     "maxValue": "16%"
   },
-  "Chance to ignore the Gain of Debuff Stun (Monolith)": {
+  "Chance to Block Debuff: Stun (Monolith)": {
     "validSlots": ["Boots", "Shoulders"],
     "maxValue": "28%"
   },
-  "Chance to ignore the Gain of Debuff Vulnerable (Unyielding)": {
-    "validSlots": ["Shoulders", "Wrists"],
+  "Chance to Block Debuff: Vulnerable (Unyielding)": {
+    "validSlots": ["Shoulders", "Wrists", "Boots"],
     "maxValue": "28%"
   },
-  "Chance to ignore the Gain of Debuff Confused (Composed)": {
+  "Chance to Block Debuff: Confused (Composed)": {
     "validSlots": ["Shoulders", "Boots"],
     "maxValue": "28%"
   },
-  "Chance to ignore the Gain of the Debuff Disarmed (Unshakable)": {
+  "Chance to Block Debuff: Disarmed (Unshakable)": {
     "validSlots": ["Shoulders"],
     "maxValue": "28%"
   },
-  "Chance to ignore the Gain of the Debuff Poison (Filtered)": {
+  "Chance to Block Debuff: Crippled (Bolstered)": {
+    "validSlots": ["Boots", "Wrists", "Shoulders"],
+    "maxValue": "28%"
+  },
+  "Chance to Block Debuff: Poison (Filtered)": {
     "validSlots": ["Shoulders"],
     "maxValue": "28%"
   },
-  "Chance to ignore the Gain of the Debuff Crippled (Bolstered)": {
-    "validSlots": ["Boots"],
+    "Chance to Block Debuff: Blind (Watchful)": {
+    "validSlots": ["Shoulders", "Boots"],
+    "maxValue": "28%"
+  },
+  "Chance to Block Debuff: Bleeding (Impenetrable)": {
+    "validSlots": ["Boots", "Shoulders"],
+    "maxValue": "28%"
+  },
+  "Chance to Block Debuff: Dazed, Traumatized (Immutable)": {
+    "validSlots": ["Boots", "Shoulders"],
     "maxValue": "28%"
   },
   "Less Durability Loss on this Item (Hardwearing)": {
-    "validSlots": ["Chest"],
+    "validSlots": ["Chest", "Pants"],
     "maxValue": "32%"
   },
   "Less Durability Loss on this Item (Robust)": {
@@ -87,16 +107,8 @@
     "validSlots": ["Weapons", "Gloves"],
     "maxValue": "8%"
   },
-  "Chance to Block the Debuff Blind (Watchful)": {
-    "validSlots": ["Shoulders", "Boots"],
-    "maxValue": "28%"
-  },
-  "Chance to Block the Debuff Bleeding (Impenetrable)": {
-    "validSlots": ["Boots", "Shoulders"],
-    "maxValue": "28%"
-  },
   "Increased Evasion Rating vs Non-Elite Zombies (Elusive)": {
-    "validSlots": ["Chest"],
+    "validSlots": ["Chest", "Helmet"],
     "maxValue": "3000"
   },
   "Increased Evasion Rating vs Non-Elite Animals (Instinctive)": {
@@ -131,7 +143,7 @@
     "validSlots": ["Chest"],
     "maxValue": "3000"
   },
-  "Less Recoil for Weapons (Steady)": {
+  "Less Recoil for Ranged Weapons (Steady)": {
     "validSlots": ["Gloves"],
     "maxValue": "32%"
   },
@@ -144,7 +156,7 @@
     "maxValue": "16%"
   },
   "Increases Stamina Regeneration (Refreshing)": {
-    "validSlots": ["Boots"],
+    "validSlots": ["Boots", "Wrists", "Shoulders"],
     "maxValue": "16%"
   },
   "Increases the Maximum Stamina (Vigorous)": {
@@ -158,5 +170,65 @@
   "Improved Crit Damage (Lethal)": {
     "validSlots": ["Gloves"],
     "maxValue": "12%"
+  },
+  "Reduced Cooldown for Profession Actives (Practical)": {
+    "validSlots": ["Gloves"],
+    "maxValue": "12%"
+  },
+  "Higher Evasion Rating Against Players (Agile)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "More Weapon Damage to Non-Elite Mutants (Blighted)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Higher Evasion Rating Against Elites and Bosses (Dexterous)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Lower Stamina Cost for Profession Actives (Economical)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Longer Range for Ranged Weapons (Extension)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "More Weapon Damage to Players (Homicidal)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "More Weapon Damage to Targets with Mental Debuffs (Incisive)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Higher Critical Hit Chance (Lucky)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Resistance to Distracted (Poised)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Higher Damage Reduction Rating Against Non-Elite Animals (Tearproof)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "This Item Loses Durability More Slowly (Tough)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Resistance to Disgusted (Unfazed)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Resistance to Paralyze (Unflinching)": {
+    "validSlots": [],
+    "maxValue": null
+  },
+  "Resistance to Suppressed (Unwavering)": {
+    "validSlots": [],
+    "maxValue": null
   }
 }

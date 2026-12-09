@@ -1,0 +1,237 @@
+{
+  "clientVersion": "0.7.0.8",
+  "modifiers": {
+    "mod_accurate": {
+      "effectSha256": "59412d3c1de215cf859c4a4d6b51626d2c26fe3c4c9667091855b732f87b191f",
+      "name": "Accurate"
+    },
+    "mod_adaptive": {
+      "effectSha256": "767932be6852d42cdadbc2bbc4b099e42a3e79ed61ce3d12131b2747d399ec29",
+      "name": "Adaptive"
+    },
+    "mod_agile": {
+      "effectSha256": "1aeaecf28d779c25db4fd9895fbddc5b01f49f7b4a156bec65c6af98aa484210",
+      "name": "Agile"
+    },
+    "mod_antigen": {
+      "effectSha256": "908c2771670d30150813e0b845957417ee27098e7d2e4dd99ae80bb5849a3e4d",
+      "name": "Antigen"
+    },
+    "mod_blighted": {
+      "effectSha256": "78f3b69039e61b847a627bf44ea1f9789c7c4fb826439c5c7ba2795254cfa4c6",
+      "name": "Blighted"
+    },
+    "mod_bolstered": {
+      "effectSha256": "1f49937ef491b6ad986c244a68ed91c1dc4e41e2ef225ffba7d178c7caa78f4a",
+      "name": "Bolstered"
+    },
+    "mod_composed": {
+      "effectSha256": "9cabd77161ac1d651b876c1034b6b7026185da72a071c2059531645f0adb8024",
+      "name": "Composed"
+    },
+    "mod_dauntless": {
+      "effectSha256": "cb279770790339e9fb4ca8f21dc3205ead4efc0ec98f49f111ba7633b8f23a3a",
+      "name": "Dauntless"
+    },
+    "mod_davidic": {
+      "effectSha256": "561c04ae4fa16e79cb3f5530f83ccf3fdc01444ea52a278a0c377dc28f7b9b10",
+      "name": "Davidic"
+    },
+    "mod_deft": {
+      "effectSha256": "2f3049446d9a88df341f55c7dcc3b9a4e7aa592eabf64286b548c05a64719cb9",
+      "name": "Deft"
+    },
+    "mod_dexterous": {
+      "effectSha256": "94284ba4f36962d36e32ae7b5ea3945670aefb8bb89e6bc583a8bcaf67585ffc",
+      "name": "Dexterous"
+    },
+    "mod_disciplined": {
+      "effectSha256": "ab106ac93ecb5f196f05924a7b4dda82818d7844e1eb666a1121e8189279864f",
+      "name": "Disciplined"
+    },
+    "mod_earthed": {
+      "effectSha256": "6d4234775b801fc96e6179702d0ce12f805835c8638f10ac9999919815caea22",
+      "name": "Earthed"
+    },
+    "mod_economical": {
+      "effectSha256": "fcdae89e3ca202fd33c42242d01f5b98b6e5d46fdcc4a3f00ae22c79610505ee",
+      "name": "Economical"
+    },
+    "mod_efficient": {
+      "effectSha256": "14096ef7a3d8d617b807cbdfff2778ad2fd1f1f94a96732be0a12dda23046024",
+      "name": "Efficient"
+    },
+    "mod_elusive": {
+      "effectSha256": "c8a53f6bbece04ca743b55b1e33b48c75aa454c2d879931fbe0aca867bda391b",
+      "name": "Elusive"
+    },
+    "mod_extension": {
+      "effectSha256": "1786d13b296649bbdb17732fea3b7d992b9bb53a9143aec358ab072bd0bd4822",
+      "name": "Extension"
+    },
+    "mod_filtered": {
+      "effectSha256": "dc88186e188f6d7547313bb3a5a272a3298468858e89136baf5200567ba8edfc",
+      "name": "Filtered"
+    },
+    "mod_fireproof": {
+      "effectSha256": "e23621e5772519b6604df0f328b899489985d7fd2697a5b9e51fb5251162446b",
+      "name": "Fireproof"
+    },
+    "mod_gamma_shielded": {
+      "effectSha256": "bfcbb3a6218b9d2e6f2c050213ebfac278046be6a2eed6c5f5a22ec2b738d695",
+      "name": "Gamma-Shielded"
+    },
+    "mod_hardened": {
+      "effectSha256": "8bf016aae6136f15e940382551fd8c04a44c0a8722f2b22961d6c6c743874cc7",
+      "name": "Hardened"
+    },
+    "mod_hardwearing": {
+      "effectSha256": "61951d4e6b5bd8bd584a22aec349195ef7e9a6e52df550ea96477473816e39f4",
+      "name": "Hardwearing"
+    },
+    "mod_homicidal": {
+      "effectSha256": "ce73cf176c13c47afa18af52b64c98ddc1361daba853408b9b293635fd0a5431",
+      "name": "Homicidal"
+    },
+    "mod_immune": {
+      "effectSha256": "b47e9686d9df25e5e3fbdf7f85410e9efcdbfe77a9e280ac1192a8a3a9e5c618",
+      "name": "Immune"
+    },
+    "mod_immutable": {
+      "effectSha256": "272879bb7222364b95afdb632cf0491448e1b25795720d6037dde22679146183",
+      "name": "Immutable"
+    },
+    "mod_impenetrable": {
+      "effectSha256": "13ac93c7fc92b08b0acde1a6bcc75d9a705dc2755f455df05985a4c6725284ee",
+      "name": "Impenetrable"
+    },
+    "mod_incisive": {
+      "effectSha256": "df379d91a265a08823b4860b3e6bfbc5f325b325f96cb4c9ff2166012a76a2e0",
+      "name": "Incisive"
+    },
+    "mod_instinctive": {
+      "effectSha256": "d6e3b1409ce03700deb8a22f5fd169425d226e28f473b6d4bfe80ca170572d95",
+      "name": "Instinctive"
+    },
+    "mod_ironclad": {
+      "effectSha256": "0f2c6d485b040988f2a030ea8a7bd995381ffeb9a63f135cf3308053be7a230f",
+      "name": "Ironclad"
+    },
+    "mod_lethal": {
+      "effectSha256": "882517c911d82177469d5d29e37cc7841f4e5934e2bfc80624392ab6ef32cbd8",
+      "name": "Lethal"
+    },
+    "mod_lucky": {
+      "effectSha256": "2a8e9e373dfc533c9d9f6442cc9fede1fe86a9eb5853b1e134575063470fbf26",
+      "name": "Lucky"
+    },
+    "mod_monolith": {
+      "effectSha256": "ef9cea6febc6fa3bbcc7c33ccc5b736eb96e17701c693dde059667c2c9911e66",
+      "name": "Monolith"
+    },
+    "mod_necrotic": {
+      "effectSha256": "76f046deea2f3e219b161af760ee1c666c9a56ff5a4381c5a61388e1d142ce63",
+      "name": "Necrotic"
+    },
+    "mod_poised": {
+      "effectSha256": "a4c45be37393cb0f877f9a590788dabac4f3600dacace2a7fd9c9c3c4654c56c",
+      "name": "Poised"
+    },
+    "mod_practical": {
+      "effectSha256": "e77996288be7437dc55de913244313140f7e311755ed76deb26649f9b2638d73",
+      "name": "Practical"
+    },
+    "mod_precise": {
+      "effectSha256": "b3d49e47131eeadfc8b228019bbe9e7d40c91b9cb69c43c68a6ace4e07a0c98a",
+      "name": "Precise"
+    },
+    "mod_predator": {
+      "effectSha256": "05b72c430c5f376fa77610c5f146682558b03e5ec90bd72e2b05ffc3f6365501",
+      "name": "Predator"
+    },
+    "mod_ptfe_coated": {
+      "effectSha256": "8992bb8accdad37b1eac886e85cec5c04785cade59c8239718ccc86fcac8b540",
+      "name": "PTFE-Coated"
+    },
+    "mod_rampant": {
+      "effectSha256": "b4ec44ef4f1d956a511a023471cd601e428dbe50dd37f53dcb22cbbd98fd5403",
+      "name": "Rampant"
+    },
+    "mod_rapid": {
+      "effectSha256": "eb353b77588b452cf6680e9d74ee683b0d737876ec1c299660cfc95e772567ea",
+      "name": "Rapid"
+    },
+    "mod_refreshing": {
+      "effectSha256": "f1bdf3ee558200876202e81f60cbd17692a573d9ce9245be2b54b564dbc1af5d",
+      "name": "Refreshing"
+    },
+    "mod_reinforced": {
+      "effectSha256": "2cd2a35eebca71cd34a85c5a5fcd9726a3ce7782ef52aa0565b9bd4cb78386af",
+      "name": "Reinforced"
+    },
+    "mod_rending": {
+      "effectSha256": "48f7c159cc705d5ca84486f7b9a4690f94bd6dc9f960ffd88a7938f10d81ff25",
+      "name": "Rending"
+    },
+    "mod_robust": {
+      "effectSha256": "61951d4e6b5bd8bd584a22aec349195ef7e9a6e52df550ea96477473816e39f4",
+      "name": "Robust"
+    },
+    "mod_ruthless": {
+      "effectSha256": "17c736f41cd3f512f22caaa1f04f2723bd5a1299dda977772a15d660a5b4d0b5",
+      "name": "Ruthless"
+    },
+    "mod_steady": {
+      "effectSha256": "1d70770bf45f9a6bf1c79ecff6d22cf5118984227d9d71d6f2fe5a7ce3bee7ca",
+      "name": "Steady"
+    },
+    "mod_streamlined": {
+      "effectSha256": "039e4e1d87f8c2fbaafe16ea57ba8ae7f3309430c8fb153cdbbeae136f91c6b9",
+      "name": "Streamlined"
+    },
+    "mod_swift": {
+      "effectSha256": "3b6a9354e16be4727f83eb6b173fa2b8bdcb79f551ed1fd943f5a75a7ccc6406",
+      "name": "Swift"
+    },
+    "mod_tearproof": {
+      "effectSha256": "8857b732dfea0240bff729f49878c9d6cb9e06b1eac46db37658b425fc169962",
+      "name": "Tearproof"
+    },
+    "mod_tough": {
+      "effectSha256": "61951d4e6b5bd8bd584a22aec349195ef7e9a6e52df550ea96477473816e39f4",
+      "name": "Tough"
+    },
+    "mod_unfazed": {
+      "effectSha256": "94af2fd0fd1bbccfa5cf193776363338ee0601c51c714c1d123fffb7e9bb2017",
+      "name": "Unfazed"
+    },
+    "mod_unflinching": {
+      "effectSha256": "dd89f8417016de71de941de2c1e1c685378e7ecffe57c0b1ff72de70965ea570",
+      "name": "Unflinching"
+    },
+    "mod_unshakable": {
+      "effectSha256": "d8b00523e56440a5ff384e735632090232957fd371f11feb21ad8675b0c3d8fe",
+      "name": "Unshakable"
+    },
+    "mod_unwavering": {
+      "effectSha256": "0fa8aa23b573c89c31ae45140a5304f8fcf801df77e7114733d591918df7c96c",
+      "name": "Unwavering"
+    },
+    "mod_unyielding": {
+      "effectSha256": "05cf76cf88203a7dbfb336ba5218e9d0d26c1fe0be9b3d8af434fec3907dc303",
+      "name": "Unyielding"
+    },
+    "mod_vigorous": {
+      "effectSha256": "3805945f436e749b8baf1e66ca87004383ed0315d159eac6bf0df1b7513cb9f6",
+      "name": "Vigorous"
+    },
+    "mod_vitalizing": {
+      "effectSha256": "7cc8ea33885866ec351f0bab369c98d7a6d7007fc1636337626409605eda5f8f",
+      "name": "Vitalizing"
+    },
+    "mod_watchful": {
+      "effectSha256": "192b4ca7b3d5704efab86e503bda91aa31dfff117d742c9a116ac4c1c2a68d38",
+      "name": "Watchful"
+    }
+  }
+}
