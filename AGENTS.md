@@ -23,6 +23,7 @@ Reuse a running server if it is already serving this checkout at that URL. Other
 - The site uses Jekyll, Sass, and plain JavaScript and is hosted on GitHub Pages.
 - Edit the root pages, shared Jekyll templates in `_layouts/` and `_includes/`, Sass in `css/` and `_sass/`, or JavaScript in `scripts/`, as appropriate. `_site/` contains generated output, including files already tracked by Git. Make changes in the source files and review any regenerated output included in the change.
 - Preview affected pages after changes to templates, styles, or browser behavior. Check the relevant interaction and shared navigation when they are affected.
+- When writing about item rarities, use the [verified item rarity palette](_maintenance/rarity-colors.md) for color values and tier names.
 
 ## Local Persist Online installation on Windows
 

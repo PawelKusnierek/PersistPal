@@ -24,10 +24,20 @@ The value check follows the three tier value graphs from each gameplay record. I
 
 1. Add names with matching gameplay records to `modifiers.json` with an accurate summary of their effect. Keep the current `Effect (Short Name)` heading format. Hold localization-only names outside the site catalog until they have gameplay records. If a previously verified record disappears, check the installed build and report the change before removing its row.
 2. Sync the tracked `_site/modifiers.json` after editing the source catalog. Review the proposed slot and maximum changes, then run `python -B _maintenance/patch_review.py modifiers --apply-slots --apply-values`. The two options can also be run separately. Use `"maxValue": null` for new rows whose caps still need verification.
-3. Preview the modifiers page and check search, the **All** view, and a slot filter. If the page or script changed, refresh its tracked counterpart in `_site` as well.
+3. If the modifier pools change, check the category names, eligible slots, and examples in `modifiers.html` against the client lookup and gameplay records. Preview the modifiers page and check search, the **All** view, and a slot filter. If the page or script changed, refresh its tracked counterpart in `_site` as well.
 4. Run `python -B _maintenance/patch_review.py modifiers --record` after reviewing the data and recording any unknowns. Review the diff for both the catalog and `_maintenance/modifiers-baseline.json`, then rerun the default check. It should report zero changes against the recorded client. Explain any unresolved coverage gaps in the patch review summary.
 
 If the gameplay check errors after a patch, use `--text-only` to continue reviewing names and effects. If the file format, compiled lookup, or value graph layout changed, verify it against the new client and rerun the read-only check before applying gameplay changes. If the localization check errors, look for renamed bundles or tables and rerun the check with the updated reader. Use the previous baseline from Git to reproduce an earlier text comparison.
+
+## Augmentations
+
+The Modifiers page explains augmentations above the catalog. In client `0.7.0.11`, `ItemTooltip.UpdateAugmented` loads a separate `ItemMod` slot, resolves its effect through `ResourceManager.GetMod`, and passes the slot and item quality to `Utility.GetModCurrentValue`. That function uses the slot's tier and progress with the regular modifier's tier values. The tooltip for a Good Bushwhacker showed Necrotic at `+4.64%` weapon damage against non-elite zombies, above Lucky's regular modifier upgrade track.
+
+Review the explanation after patches that change augmentations. Verify the roll pool and the starting tier and progress bounds for augmentations before documenting their possible ranges. The **Max Upgraded Value** column shows fully upgraded limits for regular modifiers.
+
+## Item rarity colors
+
+Recheck the [item rarity palette](rarity-colors.md) when a patch changes item qualities or their display colors. The reference documents the client lookup and RGB conversion to verify before updating the hex values.
 
 ## Adding another feature
 

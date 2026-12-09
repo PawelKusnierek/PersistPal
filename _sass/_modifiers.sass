@@ -1,82 +1,249 @@
+#main-content:has(> .modifiers-page)
+    min-width: 0
+    box-sizing: border-box
+
+@media (max-width: 1400px)
+    #main-content:has(> .modifiers-page)
+        flex: 1 1 0
+
+.modifiers-page
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: clamp(1.5rem, 3vw, 2rem)
+    max-width: 70rem
+    margin-inline: auto
+    padding: clamp(1rem, 2.5vw, 2rem)
+    container-type: inline-size
+    text-align: left
+    text-shadow: none
+    line-height: 1.55
+    color: #e0e6f0
+
+.modifiers-page h1,
+.modifiers-page h2,
+.modifiers-page h3
+    margin: 0
+    line-height: 1.2
+    color: #f0f5ff
+
+.modifiers-page h2
+    font-size: 1.25rem
+    scroll-margin-top: 4rem
+
+.modifiers-page p
+    display: block
+    margin: 0
+    color: #b8c6df
+
+.modifiers-page :focus-visible
+    outline: 2px solid #8cc4ff
+    outline-offset: 3px
+
+.modifiers-intro
+    padding-bottom: 1.5rem
+    border-bottom: 1px solid rgba(112, 160, 219, 0.25)
+
+.modifiers-intro h1
+    font-size: clamp(2rem, 4vw, 2.875rem)
+    letter-spacing: -0.035em
+
+.modifiers-intro p
+    max-width: 56ch
+    margin-top: 0.625rem
+    font-size: 1rem
+
+.modifiers-catalog-link
+    display: inline-flex
+    align-items: center
+    gap: 0.5rem
+    margin-top: 1rem
+    padding: 0.5rem 0.875rem
+    border: 1px solid rgba(75, 156, 251, 0.5)
+    border-radius: 6px
+    background: #102747
+    color: #d7eaff
+    font-weight: 600
+    text-decoration: none
+
+.modifiers-catalog-link:hover
+    background: #19375e
+
+.modifier-pools
+    display: grid
+    gap: 0.75rem
+    margin: 0.75rem 0 0
+    padding: 0
+    list-style: none
+
+@container (min-width: 38rem)
+    .modifier-pools
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+
+.modifier-pools li
+    padding: 0.875rem 1rem 1rem
+    border: 1px solid rgba(112, 160, 219, 0.24)
+    border-top-color: rgba(91, 166, 255, 0.65)
+    border-radius: 8px
+    background: #0c1a30
+
+.modifier-pools h3
+    font-size: 1rem
+
+.modifier-pools .modifier-pool-slots
+    margin: 0.375rem 0 0.375rem
+    color: #d3e6ff
+    font-weight: 600
+
+.modifiers-augmentations
+    margin: 0
+    border-radius: 0 8px 8px 0
+    border-inline-start: 3px solid #629be4
+    background: #0c1a30
+    scroll-margin-top: 4rem
+
+.modifiers-augmentations summary h2
+    display: inline
+
+.modifiers-augmentations summary:focus-visible
+    outline-offset: -3px
+
+.modifiers-augmentations .expandable-section_body
+    padding: 0.875rem 1rem 1rem
+
+.modifiers-augmentations p + p,
+.modifiers-tool > p
+    margin-top: 0.5rem
+
 .modifiers-tool
-    margin-top: 1em
+    scroll-margin-top: 4rem
+
+.modifiers-controls
+    display: grid
+    gap: 1rem
+    margin: 1rem 0
+    padding: clamp(0.75rem, 2.5vw, 1.125rem)
+    border: 1px solid rgba(112, 160, 219, 0.24)
+    border-radius: 8px
+    background: #0c1a30
+
+.modifiers-search
+    display: grid
+    gap: 0.375rem
+
+.modifiers-search label,
+.modifiers-filter legend
+    color: #d7e4f9
+    font-weight: 600
+
+.modifiers-search input
+    box-sizing: border-box
+    width: 100%
+    min-width: 0
+    padding: 0.625rem 0.75rem
+    border: 1px solid rgba(112, 160, 219, 0.45)
+    border-radius: 6px
+    background: #061021
+    color: #e0e6f0
+    font: inherit
+
+.modifiers-search input::placeholder
+    color: #9baac1
 
 .modifiers-filter
-    margin-bottom: 1.25em
-    padding: 1em 1.25em
-    border: 1px solid rgba(45, 140, 248, 0.5)
-    border-radius: 6px
-    background: rgba(6, 16, 33, 0.5)
+    min-inline-size: 0
+    margin: 0
+    padding: 0
+    border: 0
 
 .modifiers-filter legend
-    padding: 0 0.5em
-    color: #d4dcf0
-    font-weight: 600
+    margin-bottom: 0.375rem
+    padding: 0
 
 .modifiers-filter-options
     display: flex
     flex-wrap: wrap
-    justify-content: center
-    gap: 0.75em 1.5em
-    margin-top: 0.5em
+    gap: 0.375rem
 
 .modifiers-radio
     display: inline-flex
     align-items: center
-    gap: 0.35em
+    gap: 0.375rem
+    padding: 0.375rem 0.625rem
+    border: 1px solid rgba(112, 160, 219, 0.28)
+    border-radius: 6px
+    color: #d7e4f9
     cursor: pointer
-    color: #e0e6f0
-    font-size: 14px
+
+.modifiers-radio:hover,
+.modifiers-radio:has(input:checked)
+    border-color: #699de4
+    background: #18345a
 
 .modifiers-radio input
+    margin: 0
+    accent-color: #82b8ff
     cursor: pointer
 
-.modifiers-search
-    margin-bottom: 1em
-    display: flex
-    align-items: center
-    justify-content: center
-    gap: 0.5em
-
-.modifiers-search label
-    color: #d4dcf0
-    font-weight: 600
-
-.modifiers-search input
-    width: 280px
-    max-width: 320px
-    padding: 8px 12px
-    border: 1px solid rgba(45, 140, 248, 0.5)
-    border-radius: 6px
-    background: rgba(6, 16, 33, 0.6)
-    color: #e0e6f0
-    font-size: 14px
-
-.modifiers-search input::placeholder
-    color: rgba(224, 230, 240, 0.5)
+.modifiers-results
+    overflow: hidden
+    border: 1px solid rgba(112, 160, 219, 0.3)
+    border-radius: 8px
 
 .modifiers-table
+    display: table
     width: 100%
+    table-layout: fixed
     border-collapse: collapse
-    background: rgba(6, 16, 33, 0.5)
-    border: 1px solid rgba(45, 140, 248, 0.4)
-    border-radius: 6px
-    overflow: hidden
+    background: #09172b
 
 .modifiers-table th,
 .modifiers-table td
-    padding: 10px 14px
+    padding: 0.75rem clamp(0.5rem, 1.3vw, 0.875rem)
+    border-bottom: 1px solid rgba(112, 160, 219, 0.2)
     text-align: left
-    border-bottom: 1px solid rgba(45, 140, 248, 0.25)
+    vertical-align: top
+    overflow-wrap: anywhere
     color: #e0e6f0
 
 .modifiers-table th
-    background: rgba(28, 75, 155, 0.4)
-    color: #ebebeb
+    width: auto
+    background: #142a49
+    color: #f0f5ff
     font-weight: 600
 
+.modifiers-table th:first-child
+    width: 44%
+
+.modifiers-table td:nth-child(2)
+    color: #c3ddff
+    font-variant-numeric: tabular-nums
+
+.modifiers-table tbody tr:nth-child(even)
+    background: #0c1a30
+
 .modifiers-table tbody tr:hover
-    background: rgba(20, 53, 109, 0.3)
+    background: #122541
 
 .modifiers-table tbody tr:last-child td
-    border-bottom: none
+    border-bottom: 0
+
+@container (max-width: 32rem)
+    .modifiers-table
+        font-size: 0.875rem
+
+    .modifiers-table th,
+    .modifiers-table td
+        padding-inline: 0.375rem
+
+    .modifiers-table th
+        box-sizing: border-box
+        font-size: 0.8125rem
+
+    .modifiers-table th:first-child
+        width: auto
+
+    .modifiers-table th:not(:first-child)
+        width: max(25%, 6.25em)
+
+    .modifiers-table :is(th, td):not(:first-child)
+        overflow-wrap: normal

@@ -4,60 +4,93 @@ title: PersistPal - Modifiers
 scripts: <script src="scripts/modifiers.js"></script>
 ---
 
-<p>Good+ rarity items can roll modifiers. Each modifier is limited to only certain item slots. <br><br>
-<strong>Utility</strong> mods come from boots, shoulders and wrists.<br> 
-<strong>Defensive</strong> mods come from chest, head and pants.<br> 
-<strong>Offensive</strong> mods come from gloves and both weapons.</p>
+<div class="modifiers-page">
+  <header class="modifiers-intro">
+    <p>Weapons and armor of Good quality or higher can roll modifiers.</p>
+  </header>
 
-<div class="modifiers-tool">
-  <fieldset class="modifiers-filter">
-    <legend>Filter by item slot</legend>
-    <div class="modifiers-filter-options">
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="" checked> All
-      </label>
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="Weapons"> Weapons
-      </label>
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="Head"> Head
-      </label>
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="Shoulders"> Shoulders
-      </label>
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="Chest"> Chest
-      </label>
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="Wrists"> Wrists
-      </label>
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="Boots"> Boots
-      </label>
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="Pants"> Pants
-      </label>
-      <label class="modifiers-radio">
-        <input type="radio" name="slotFilter" value="Gloves"> Gloves
-      </label>
+  <section aria-labelledby="modifier-categories">
+    <h2 id="modifier-categories">Modifier categories</h2>
+    <ul class="modifier-pools" role="list">
+      <li>
+        <h3>Offensive</h3>
+        <p class="modifier-pool-slots">Gloves and either weapon slot</p>
+      </li>
+      <li>
+        <h3>Defensive</h3>
+        <p class="modifier-pool-slots">Chest armor, helmets, and pants</p>
+      </li>
+      <li>
+        <h3>Support</h3>
+        <p class="modifier-pool-slots">Boots, shoulders, and wrists</p>
+      </li>
+    </ul>
+  </section>
+
+  <details class="expandable-section modifiers-augmentations" id="augmentations">
+    <summary><h2>Augmentations</h2></summary>
+    <div class="expandable-section_body">
+      <p>Augmentations are extra modifiers that roll very rarely on Good or higher gear. Identify one in the Safehouse to see its bonus above the regular modifier’s upgrade track.</p>
+      <p>The possible augmentation rolls and their ranges are still unverified.</p>
     </div>
-  </fieldset>
+  </details>
 
-  <div class="modifiers-search">
-    <label for="modifiers-search-input">Search</label>
-    <input type="text" id="modifiers-search-input" placeholder="Modifier Name…" autocomplete="off">
-  </div>
+  <section class="modifiers-tool" id="modifier-catalog" aria-labelledby="modifiers-catalog-heading">
+    <h2 id="modifiers-catalog-heading">Modifier catalog</h2>
+    <p>The table lists fully upgraded values for standard modifiers.</p>
 
-  <table class="modifiers-table">
-    <thead>
-      <tr>
-        <th>Modifier Name</th>
-        <th>Modifier Max Value</th>
-        <th>Valid Item Types</th>
-      </tr>
-    </thead>
-    <tbody id="modifiers-table-body">
-      <!-- Filled by modifiers.js -->
-    </tbody>
-  </table>
+    <div class="modifiers-controls">
+      <div class="modifiers-search">
+        <label for="modifiers-search-input">Search modifiers</label>
+        <input type="search" id="modifiers-search-input" placeholder="e.g. Necrotic" autocomplete="off">
+      </div>
+      <fieldset class="modifiers-filter">
+        <legend>Filter by item slot</legend>
+        <div class="modifiers-filter-options">
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="" checked> All
+          </label>
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="Weapons"> Weapons
+          </label>
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="Head"> Head
+          </label>
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="Shoulders"> Shoulders
+          </label>
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="Chest"> Chest
+          </label>
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="Wrists"> Wrists
+          </label>
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="Boots"> Boots
+          </label>
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="Pants"> Pants
+          </label>
+          <label class="modifiers-radio">
+            <input type="radio" name="slotFilter" value="Gloves"> Gloves
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="modifiers-results">
+      <table class="modifiers-table" aria-labelledby="modifiers-catalog-heading">
+        <thead>
+          <tr>
+            <th scope="col">Modifier Name</th>
+            <th scope="col">Max Upgraded Value</th>
+            <th scope="col">Valid Item Types</th>
+          </tr>
+        </thead>
+        <tbody id="modifiers-table-body">
+          <!-- Filled by modifiers.js -->
+        </tbody>
+      </table>
+    </div>
+  </section>
 </div>
