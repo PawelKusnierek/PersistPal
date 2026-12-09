@@ -1,6 +1,7 @@
 """Read the installed client's Unity Addressables localization tables in memory."""
 
 import io
+import mmap
 import struct
 
 
@@ -111,12 +112,12 @@ def serialized_files(path):
             yield content[start:start + length]
 
 
-def mono_behaviours(content):
-    """Find named MonoBehaviour objects in a Unity serialized file."""
-    stream = io.BytesIO(content)
+def serialized_object_table(content):
+    stream = content if isinstance(content, mmap.mmap) else io.BytesIO(content)
+    stream.seek(0)
     _, _, version, _, endian = unpack(stream, ">IIIIB3x")
     if version != 22 or endian != 0:
-        raise ValueError("Unsupported Unity serialized file format for localization")
+        raise ValueError("Unsupported Unity serialized file format")
     _, file_size, data_offset, _ = unpack(stream, ">IQQQ")
     if file_size != len(content):
         raise ValueError("Unexpected Unity serialized file size")
@@ -134,14 +135,30 @@ def mono_behaviours(content):
             stream.seek(4 * dependencies, io.SEEK_CUR)
 
     count, = unpack(stream, "<I")
-    for _ in range(count):
-        align(stream, 4)
-        _, start, size, type_index = unpack(stream, "<qQII")
-        if classes[type_index] != 114 or size < 32:
+    align(stream, 4)
+    start = stream.tell()
+    if start + 24 * count > data_offset:
+        raise ValueError("Unity object table extends into object data")
+    return stream, classes, data_offset, start, count
+
+
+def serialized_objects(content, class_id):
+    _, classes, data_offset, start, count = serialized_object_table(content)
+    for index in range(count):
+        path_id, offset, size, type_index = struct.unpack_from("<qQII", content, start + 24 * index)
+        if classes[type_index] != class_id:
             continue
-        offset = data_offset + start
+        offset += data_offset
         if offset + size > len(content):
             raise ValueError("Unity object extends beyond the serialized file")
+        yield path_id, offset, size
+
+
+def mono_behaviours(content):
+    """Find named MonoBehaviour objects in a Unity serialized file."""
+    for _, offset, size in serialized_objects(content, class_id=114):
+        if size < 32:
+            continue
         obj = io.BytesIO(content[offset:offset + size])
         obj.seek(28)  # Game object pointer, enabled flag and script pointer
         yield aligned_string(obj), obj

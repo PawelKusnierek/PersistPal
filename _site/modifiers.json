@@ -1,154 +1,150 @@
 {
   "More Accuracy for Ranged Weapons (Accurate)": {
-    "validSlots": ["Weapons", "Gloves"],
-    "maxValue": "32%"
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "20%"
   },
   "Improved Damage vs Non-Elite NPCs (Ruthless)": {
-    "validSlots": ["Weapons", "Gloves"],
-    "maxValue": "8%"
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "16%"
   },
   "Improved Damage vs Non-Elite Zombies (Necrotic)": {
-    "validSlots": ["Weapons"],
+    "validSlots": ["Gloves", "Weapons"],
     "maxValue": "8%"
   },
   "Less Durability Loss while Harvesting (Reinforced)": {
-    "validSlots": ["Wrists"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "20%"
   },
   "Increases the maximum HP (Vitalizing)": {
-    "validSlots": ["Boots"],
-    "maxValue": "1000"
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
+    "maxValue": "600"
   },
   "Reduced Stamina Costs for Armor and Misc. Actives (Efficient)": {
-    "validSlots": ["Head", "Chest", "Pants"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "12%"
   },
   "Reduced Cooldown for Armor and Misc. Actives (Streamlined)": {
-    "validSlots": ["Pants", "Chest"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "12%"
   },
   "Less Stamina Costs for Weapon Actives (Disciplined)": {
-    "validSlots": ["Weapons", "Gloves"],
+    "validSlots": ["Gloves", "Weapons"],
     "maxValue": "12%"
   },
   "Increased Weapon Damage vs. Physical Debuffed Targets (Rending)": {
-    "validSlots": ["Weapons"],
-    "maxValue": "12%"
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "8%"
   },
   "Chance to Block Debuff: Fire (Fireproof)": {
-    "validSlots": ["Pants", "Chest"],
-    "maxValue": "16%"
+    "validSlots": ["Chest", "Head", "Pants"],
+    "maxValue": "20%"
   },
   "Chance to Block Debuff: Acid (PTFE-Coated)": {
-    "validSlots": ["Pants"],
-    "maxValue": "16%"
+    "validSlots": ["Chest", "Head", "Pants"],
+    "maxValue": "20%"
   },
   "Chance to Block Debuff: Lightning (Earthed)": {
-    "validSlots": ["Chest", "Pants"],
-    "maxValue": "16%"
+    "validSlots": ["Chest", "Head", "Pants"],
+    "maxValue": "20%"
   },
   "Chance to Block Debuff: Radiation (Gamma-Shielded)": {
-    "validSlots": ["Head"],
-    "maxValue": "16%"
+    "validSlots": ["Chest", "Head", "Pants"],
+    "maxValue": "20%"
   },
   "Chance to Block Debuff: Stun (Monolith)": {
-    "validSlots": ["Boots", "Shoulders"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
   "Chance to Block Debuff: Vulnerable (Unyielding)": {
-    "validSlots": ["Shoulders", "Wrists", "Boots"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
   "Chance to Block Debuff: Confused (Composed)": {
-    "validSlots": ["Shoulders", "Boots"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
   "Chance to Block Debuff: Disarmed (Unshakable)": {
-    "validSlots": ["Shoulders"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
   "Chance to Block Debuff: Crippled (Bolstered)": {
-    "validSlots": ["Boots", "Wrists", "Shoulders"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
   "Chance to Block Debuff: Poison (Filtered)": {
-    "validSlots": ["Shoulders"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
     "Chance to Block Debuff: Blind (Watchful)": {
-    "validSlots": ["Shoulders", "Boots"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
   "Chance to Block Debuff: Bleeding (Impenetrable)": {
-    "validSlots": ["Boots", "Shoulders"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
   "Chance to Block Debuff: Dazed, Traumatized (Immutable)": {
-    "validSlots": ["Boots", "Shoulders"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "28%"
   },
   "Less Durability Loss on this Item (Hardwearing)": {
-    "validSlots": ["Chest", "Pants"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "32%"
   },
   "Less Durability Loss on this Item (Robust)": {
-    "validSlots": ["Weapons"],
+    "validSlots": ["Gloves", "Weapons"],
     "maxValue": "32%"
   },
   "Improved Headshot Damage (Precise)": {
-    "validSlots": ["Weapons"],
+    "validSlots": ["Gloves", "Weapons"],
     "maxValue": "8%"
   },
   "Increased DR Rating vs Non-Elite Mutants (Antigen)": {
-    "validSlots": ["Chest"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
   "Improved Melee Attack Speed (Rapid)": {
-    "validSlots": ["Weapons", "Gloves"],
+    "validSlots": ["Gloves", "Weapons"],
     "maxValue": "8%"
   },
   "Increased Evasion Rating vs Non-Elite Zombies (Elusive)": {
-    "validSlots": ["Chest", "Helmet"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
   "Increased Evasion Rating vs Non-Elite Animals (Instinctive)": {
-    "validSlots": ["Pants", "Head"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
   "Increased Evasion Rating vs Non-Elite Mutants (Adaptive)": {
-    "validSlots": ["Chest"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
   "Increased Evasion Rating vs Non-Elite NPCs (Deft)": {
-    "validSlots": ["Head", "Pants", "Chest"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
   "Improved Damage vs Non-Elite Animals (Predator)": {
-    "validSlots": ["Weapons"],
-    "maxValue": "8%"
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "20%"
   },
   "Improved Damage vs Elites and Bosses (Davidic)": {
-    "validSlots": ["Gloves"],
-    "maxValue": "8%"
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "16%"
   },
   "Increased DR Rating vs Non-Elite NPCs (Ironclad)": {
-    "validSlots": ["Pants", "Chest"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
   "Increased DR Rating vs Elites and Bosses (Dauntless)": {
-    "validSlots": ["Pants"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
   "Increased DR Rating vs Non-Elite Zombies (Immune)": {
-    "validSlots": ["Chest"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
-  "Less Recoil for Ranged Weapons (Steady)": {
-    "validSlots": ["Gloves"],
-    "maxValue": "32%"
-  },
   "Increased DR Rating vs Players (Hardened)": {
-    "validSlots": ["Pants"],
+    "validSlots": ["Chest", "Head", "Pants"],
     "maxValue": "3000"
   },
   "Improved Reload Speed (Swift)": {
@@ -156,11 +152,11 @@
     "maxValue": "16%"
   },
   "Increases Stamina Regeneration (Refreshing)": {
-    "validSlots": ["Boots", "Wrists", "Shoulders"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "16%"
   },
   "Increases the Maximum Stamina (Vigorous)": {
-    "validSlots": ["Boots"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "40"
   },
   "Lower Cooldown for Weapon Actives (Rampant)": {
@@ -168,67 +164,67 @@
     "maxValue": "12%"
   },
   "Improved Crit Damage (Lethal)": {
-    "validSlots": ["Gloves"],
-    "maxValue": "12%"
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "8%"
   },
   "Reduced Cooldown for Profession Actives (Practical)": {
-    "validSlots": ["Gloves"],
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
     "maxValue": "12%"
   },
   "Higher Evasion Rating Against Players (Agile)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Chest", "Head", "Pants"],
+    "maxValue": "3000"
   },
   "More Weapon Damage to Non-Elite Mutants (Blighted)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "8%"
   },
   "Higher Evasion Rating Against Elites and Bosses (Dexterous)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Chest", "Head", "Pants"],
+    "maxValue": "3000"
   },
   "Lower Stamina Cost for Profession Actives (Economical)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
+    "maxValue": "12%"
   },
   "Longer Range for Ranged Weapons (Extension)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "20%"
   },
   "More Weapon Damage to Players (Homicidal)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "12%"
   },
   "More Weapon Damage to Targets with Mental Debuffs (Incisive)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "8%"
   },
   "Higher Critical Hit Chance (Lucky)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Gloves", "Weapons"],
+    "maxValue": "6%"
   },
   "Resistance to Distracted (Poised)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
+    "maxValue": "28%"
   },
   "Higher Damage Reduction Rating Against Non-Elite Animals (Tearproof)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Chest", "Head", "Pants"],
+    "maxValue": "3000"
   },
   "This Item Loses Durability More Slowly (Tough)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
+    "maxValue": "32%"
   },
   "Resistance to Disgusted (Unfazed)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
+    "maxValue": "28%"
   },
   "Resistance to Paralyze (Unflinching)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
+    "maxValue": "28%"
   },
   "Resistance to Suppressed (Unwavering)": {
-    "validSlots": [],
-    "maxValue": null
+    "validSlots": ["Boots", "Shoulders", "Wrists"],
+    "maxValue": "28%"
   }
 }
