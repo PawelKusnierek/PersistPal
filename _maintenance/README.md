@@ -63,9 +63,9 @@ python -m pip install Pillow numpy texture2ddecoder
 python -B _maintenance/patch_review.py map --export
 ```
 
-The exporter reads the local files, composes the terrain and visible area layers, and writes a WebP overview, detail tiles, and `images/world-map/manifest.json`. The manifest preserves the client coordinate bounds and identifies the export that `/map/` loads. The web map shows all available districts and uses its own zoom controls. Fog and live player markers are part of the in-game view. District shading and lettering placement can differ slightly from the Unity renderer.
+The exporter reads the local files, composes the terrain and visible area layers, and writes a WebP overview, detail tiles, and `images/world-map/manifest.json` as one flat set. Each export overwrites the current images and manifest and removes obsolete tiles and old versioned export folders. The manifest preserves the client version, source hash, and coordinate bounds for patch review; `/map/` always loads the files in `images/world-map/`. The web map shows all available districts and uses its own zoom controls. Fog and live player markers are part of the in-game view. District shading and lettering placement can differ slightly from the Unity renderer.
 
-After export, review `/map/` at desktop and mobile widths. Compare coastal joins, zone boundaries, and a few known landmarks against the game. Test wheel and pinch zoom, drag, and Fit. Rerun the read-only check and confirm that it reports a match. Review whether the previous tile directory can be removed once the new manifest and tiles are ready to ship. Keep raw resources, fonts, and player data in the local installation.
+After export, review `/map/` at desktop and mobile widths. Compare coastal joins, zone boundaries, and a few known landmarks against the game. Test wheel and pinch zoom, drag, and Fit. Rerun the read-only check and confirm that it reports a match. Keep raw resources, fonts, and player data in the local installation.
 
 ## Adding another feature
 

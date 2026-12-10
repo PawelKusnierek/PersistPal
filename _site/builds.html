@@ -4,24 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>PersistPal - Builds</title>
-    <meta name="author" content="Pawel Kusnierek">
-    <meta name="description"
-    content="Tools and guides for Zombie MMORPG 'Persist Online'.">
-    <meta name="keywords" content="Persist Online, Zombie MMORPG, Tools, Guides, Quest Spoilers, Persist Map">
-    <link rel="shortcut icon" href=/images/favicon.png type="image/x-icon">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href=/css/main.css>
+    <meta name="description" content="Build ideas and archetypes for Persist Online characters.">
+    <link rel="canonical" href="http://localhost:4000/builds.html">
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/site-shell.css">
     
 
-    <!-- JavaScript -->
     <script src="scripts/builds.js"></script>
-    <script src=/scripts/onload.js></script>
+    <script src="/scripts/onload.js" defer></script>
 
-    <!-- Extra GoogleAPI fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Acme&family=IBM+Plex+Sans&display=swap" rel="stylesheet">
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHX4ERGN5E"></script>
@@ -29,78 +26,174 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-
         gtag('config', 'G-ZHX4ERGN5E');
     </script>
+
     
-    <!-- Google Ads -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2936542406889680" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <main id="page-container">    
-        <div id="header">
-            <a href="https://persistpal.com"> 
-                <img src=/images/logo.png style="width:110px" alt="PersistPal logo">
-            </a>
-        </div>
-
-        <div id="banner">
-            <div style="display: flex; align-items: center; justify-content: center; height: 100%; gap: 0.5em; flex-wrap: wrap; text-align: center; padding: 0.5em;">
-                <span style="font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8)) drop-shadow(0 0 6px rgba(0,0,0,0.5));" aria-hidden="true">🚧</span>
-                <span style="font-size: clamp(1.25rem, 3.5vw, 2.5rem); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'Acme', sans-serif; color: #1a1a1a; text-shadow: 0 0 4px rgba(255,255,255,0.9), 0 0 8px rgba(255,255,255,0.6), 0 1px 3px rgba(0,0,0,0.4);">Website under construction</span>
-                <span style="font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1; filter: drop-shadow(0 0 3px rgba(0,0,0,0.8)) drop-shadow(0 0 6px rgba(0,0,0,0.5));" aria-hidden="true">🚧</span>
-            </div>
-        </div>
-        <div id="right-header">
-
-        </div>
-    <nav id="left-sidebar">
-        <div class="nav-section">GENERAL</div>
-        <div class="nav-item"> <a href="/">
-                <div class="nav-image-container"><img class="nav-image" src=/images/icon-news.gif>Latest News</div></a>
-        </div>
-        <div class="nav-item"><a href="/about">
-                <div class="nav-image-container"><img class="nav-image" src=/images/about.gif>About & Contact</div></a>
-        </div>
-        <div class="nav-item"><a href="https://tibiapal.com" target="_blank">
-                <div class="nav-image-container"><img class="nav-image" src=/images/tibiapallogo.png>TibiaPal.com</div></a>
-        </div>
-        <div class="nav-item"><a href="https://www.youtube.com/kusnierr" target="_blank">
-                <div class="nav-image-container"><img class="nav-image" src=/images/youtube-icon.png>YouTube Videos & Guides</div></a>
-        </div>
+    <div class="site-shell">
         
-        <div class="nav-section">GUIDES / REFERENCES</div>
-        <div class="nav-item"><a href="/beginners-and-faq">
-                <div class="nav-image-container"><img class="nav-image" src=/images/beginner.gif>Beginner's Guide & FAQ</div></a>
-        </div>
-        <div class="nav-item"><a href="/quests">
-                <div class="nav-image-container"><img class="nav-image" src=/images/quests.png>Quest Spoilers</div></a>
-        </div>
-        <div class="nav-item"><a href="/profession-guide">
-                <div class="nav-image-container"><img class="nav-image" src=/images/shovel.gif>Profession Skilling Guide</div></a>
-        </div>
-        <div class="nav-item"><a href="/modifiers">
-                <div class="nav-image-container"><img class="nav-image" src=/images/modifiers.png>Modifiers</div></a>
-        </div>
-        <div class="active nav-item"><a href="/builds">
-                <div class="nav-image-container"><img class="nav-image" src=/images/builds.png>Builds</div></a>
-        </div>
+            <div class="site-announcement" role="status">
+                <span aria-hidden="true">🚧</span>
+                <span>Website under construction</span>
+                <span aria-hidden="true">🚧</span>
+            </div>
+        
 
-        <div class="nav-section">TOOLS</div>
-        <div class="nav-item"><a href="/map">
-                <div class="nav-image-container"><img class="nav-image" src=/images/map.gif>Interactive Map</div></a>
-        </div>
-        <div class="nav-item"><a href="/planner">
-                <div class="nav-image-container"><img class="nav-image" src=/images/planner.png>Skill Tree Planner</div></a>
-        </div>        
+        <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+            <span class="nav-toggle__icon" aria-hidden="true">☰</span>
+            <span class="nav-toggle__label">Menu</span>
+        </button>
+
+        <div class="site-layout">
+            <aside class="site-sidebar">
+                <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+    
+    <section class="site-nav__group" aria-labelledby="nav-heading-1">
+        <h2 class="site-nav__heading" id="nav-heading-1">General</h2>
+        <ul class="site-nav__list">
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/icon-news.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>Latest News</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/about"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/about.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>About & Contact</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="https://tibiapal.com"
+                   target="_blank" rel="noopener noreferrer"
+                   >
+                    <img class="site-nav__icon" src="/images/tibiapallogo.png" alt="" width="20" height="20" loading="lazy">
+                    <span>TibiaPal.com</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="https://www.youtube.com/kusnierr"
+                   target="_blank" rel="noopener noreferrer"
+                   >
+                    <img class="site-nav__icon" src="/images/youtube-icon.png" alt="" width="20" height="20" loading="lazy">
+                    <span>YouTube Videos & Guides</span>
+                </a>
+            </li>
+            
+        </ul>
+    </section>
+    
+    <section class="site-nav__group" aria-labelledby="nav-heading-2">
+        <h2 class="site-nav__heading" id="nav-heading-2">Guides / References</h2>
+        <ul class="site-nav__list">
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/beginners-and-faq"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/beginner.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>Beginner's Guide & FAQ</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/quests"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/quests.png" alt="" width="20" height="20" loading="lazy">
+                    <span>Quest Spoilers</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/profession-guide"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/shovel.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>Profession Skilling Guide</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/modifiers"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/modifiers.png" alt="" width="20" height="20" loading="lazy">
+                    <span>Modifiers</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link is-current"
+                   href="/builds"
+                   
+                   aria-current="page">
+                    <img class="site-nav__icon" src="/images/builds.png" alt="" width="20" height="20" loading="lazy">
+                    <span>Builds</span>
+                </a>
+            </li>
+            
+        </ul>
+    </section>
+    
+    <section class="site-nav__group" aria-labelledby="nav-heading-3">
+        <h2 class="site-nav__heading" id="nav-heading-3">Tools</h2>
+        <ul class="site-nav__list">
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/map/"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/map.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>Interactive Map</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/planner"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/planner.png" alt="" width="20" height="20" loading="lazy">
+                    <span>Skill Tree Planner</span>
+                </a>
+            </li>
+            
+        </ul>
+    </section>
+    
 </nav>
-    
-    <!-- Navigation toggle button for mobile -->
-    <button class="nav-toggle" onclick="toggleNavigation()" style="display: none;">☰ Menu</button>
-    
-    <section id="main-content">
-    <p>This guide will have a few cookie-cutter/key archetype build suggestions for new players.<br><br>
+
+                <a class="site-brand" href="/" aria-label="PersistPal home">
+                    <img src="/images/logo.png" width="110" alt="PersistPal">
+                </a>
+            </aside>
+
+            <main class="main-content">
+                <div class="page-content">
+                    
+                    
+                    <p>This guide will have a few cookie-cutter/key archetype build suggestions for new players.<br><br>
 
 Best build for DPS, Tank, Buffer, Healer, PVP, Gatherer etc. <br><br>
 
@@ -108,61 +201,14 @@ This guide will be prepared much closer to the full release of the game, conside
 </p>
 
 
-    </section>
+                </div>
+            </main>
+        </div>
 
-
-    <aside id="right-sidebar" class="ad-sidebar">
-            <section id="banner-paragraph" class="ad-sidebar__inner">
-                <article class="ad-card ad-card--discord">
-                    <header class="ad-card__header">
-                        <span class="ad-card__eyebrow">Community</span>
-                        <h4 class="ad-card__title">Join the PersistPal Discord</h4>
-                    </header>
-                    <p class="ad-card__body">
-                        The biggest English-speaking PersistPal <b>Discord</b> server.
-                    </p>
-                    <a class="ad-card__cta" href="https://discord.gg/kbjqY2VRa9" target="_blank" rel="noopener">
-                        discord.gg/kbjqY2VRa9
-                    </a>
-                </article>
-
-                <article id="kick-offline" class="ad-card ad-card--video">
-                    <header class="ad-card__header">
-                        <span class="ad-card__eyebrow">Content</span>
-                        <h4 class="ad-card__title">
-                            Watch the latest <a href="https://www.youtube.com/kusnierr" target="_blank" rel="noopener">YouTube</a> video!
-                        </h4>
-                    </header>
-                    <div class="ad-card__frame ad-card__frame--16x9">
-                        <iframe src="https://www.youtube.com/embed?listType=playlist&list=PLC0KAO2SnwlQcB9HqRFaM1iU6RDG-rBCh" title="Latest Kusnierr YouTube video" loading="lazy" allowfullscreen></iframe>
-                    </div>
-                </article>
-
-                <article id="kick-live" class="ad-card ad-card--live" style="display: none">
-                    <header class="ad-card__header">
-                        <span class="ad-card__eyebrow">Live now</span>
-                        <h4 class="ad-card__title">
-                            Live on <a href="https://www.kick.com/Kusnier" target="_blank" rel="noopener">Kick</a>
-                        </h4>
-                    </header>
-                    <div class="ad-card__frame ad-card__frame--16x9">
-                        <iframe src="" height="168" width="300" style="border: none; overflow: hidden;" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-                    </div>
-                </article>
-            </section>
-            <div id="ads-container" class="ad-sidebar__ads">
-                
-                <br>
-            </div>
-            <br>
-        </aside>
-        <aside id="left-footer-space"></aside>
-        <footer id="footer">
+        <footer class="site-footer">
+            <span>Unofficial community resource for Persist Online</span>
+            <a href="/about">About &amp; contact</a>
         </footer>
-        <aside id="right-footer-space"></aside>
-        </main>
-            <script>
-                //showAdblockPopup(); bump
-            </script>
+    </div>
 </body>
 </html>

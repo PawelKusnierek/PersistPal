@@ -1,18 +1,11 @@
-#main-content:has(> .modifiers-page)
-    min-width: 0
-    box-sizing: border-box
-
-@media (max-width: 1400px)
-    #main-content:has(> .modifiers-page)
-        flex: 1 1 0
-
 .modifiers-page
+    box-sizing: border-box
     display: grid
     grid-template-columns: minmax(0, 1fr)
     gap: clamp(1.5rem, 3vw, 2rem)
-    max-width: 70rem
-    margin-inline: auto
-    padding: clamp(1rem, 2.5vw, 2rem)
+    width: 100%
+    max-width: none
+    margin: 0
     container-type: inline-size
     text-align: left
     text-shadow: none

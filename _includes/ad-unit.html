@@ -1,0 +1,18 @@
+{% assign ad_slot = include.slot | default: '' | strip %}
+{% if site.ads.enabled and ad_slot != '' and jekyll.environment == 'production' %}
+<aside class="ad-slot ad-slot--{{ include.placement | default: 'content' | escape }}" aria-label="Advertisement">
+    <span class="ad-slot__label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="{{ site.ads.client }}"
+         data-ad-slot="{{ ad_slot }}"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+</aside>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+{% elsif site.ads.enabled and site.ads.preview and jekyll.environment != 'production' %}
+<aside class="ad-slot ad-slot--preview ad-slot--{{ include.placement | default: 'content' | escape }}" aria-label="Advertisement preview">
+    <span class="ad-slot__label">Advertisement preview</span>
+    <span class="ad-slot__hint">Add an AdSense ad unit ID to enable this placement.</span>
+</aside>
+{% endif %}

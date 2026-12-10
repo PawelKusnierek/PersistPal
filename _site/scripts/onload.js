@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   enable_expandable_div_buttons();
   enable_default_tabs();
   enable_tablinks();
-  check_livestream();
+  enable_navigation();
 });
 
 function enable_expandable_div_buttons() {
@@ -25,9 +25,6 @@ function enable_expandable_div_buttons() {
 function enable_default_tabs() {
   if (location.pathname.includes('beginners-and-faq')) {
     initial_show_tab("Beginners")
-  }
-  else if (location.pathname.includes('about')) {
-    initial_show_tab("About")
   }
   else if (location.pathname.includes('profession')) {
     initial_show_tab("Prof1")
@@ -76,70 +73,31 @@ function enable_tablinks() {
   }
 }
 
-function toggleNavigation() {
-  var sidebar = document.getElementById('left-sidebar');
-  var toggle = document.querySelector('.nav-toggle');
+function enable_navigation() {
+  const nav = document.getElementById('site-navigation');
+  const toggle = document.querySelector('.nav-toggle');
+  const mobileLayout = window.matchMedia('(max-width: 768px)');
 
-  if (sidebar.classList.contains('expanded')) {
-    sidebar.classList.remove('expanded');
-    toggle.textContent = '☰ Menu';
-  } else {
-    sidebar.classList.add('expanded');
-    toggle.textContent = '✕ Close';
-  }
-}
+  if (!nav || !toggle) return;
 
-async function check_livestream() {
-  try {
-    // Kick’s public API endpoint for channel data
-    const response = await fetch(`https://kick.com/api/v2/channels/Kusnier`);
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+  const setOpen = (open) => {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.nav-toggle__icon').textContent = open ? '✕' : '☰';
+    toggle.querySelector('.nav-toggle__label').textContent = open ? 'Close' : 'Menu';
+    nav.inert = mobileLayout.matches && !open;
+  };
 
-    const data = await response.json();
-
-    // Kick API includes a "livestream" object when the channel is live
-    const isLive = data.livestream !== null;
-    const live_element = document.getElementById("kick-live");
-    const embed_iframe = live_element.querySelector('iframe');
-    // Removing embed for small devices/mobiles, as right navbar is not visible anyways
-    if (window.innerWidth < 1401) {
-      console.log(`Mobile device, removing the embed element.`);
-      remove_embed(live_element, embed_iframe)
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (event) => {
+    if (mobileLayout.matches && event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
     }
-    else if (isLive) {
-      // Disable embed to prevent excessive/inflated viewer count especially during 2x events/peak traffic etc.
-      // TODO: Investigate Kick API to see if there's a way to Embed Kick stream without including viewers/inflating viewer count (AFAIK currently not possible)
-      // This would be the best solution and would prevent any potential complaints about viewership etc. while still exposing channel to TibiaPal audience
-      if (data.livestream.viewer_count <= 400) {
-        console.log(`Stream is LIVE!`);
-        live_element.style.display = "initial";
-        embed_iframe.src = 'https://player.kick.com/Kusnier?autoplay=true&muted=true'
-
-        const offline_element = document.getElementById("kick-offline");
-        offline_element.style.display = "none";
-      }
-      else {
-        remove_embed(live_element, embed_iframe)
-      }
-      return isLive;
-    }
-    else {
-      console.log(`Not live, removing the embed element.`);
-      remove_embed(live_element, embed_iframe)
-    }
-  } catch (err) {
-    console.error(`Failed to check Kick live status: ${err.message}`);
-    return null;
-  }
-}
-
-function remove_embed(live_element, embed_iframe) {
-  if (live_element) {
-    if (embed_iframe) {
-      embed_iframe.src = '';
-      embed_iframe.remove();
-    }
-    live_element.innerHTML = '';
-    live_element.remove();
-  }
+  });
+  mobileLayout.addEventListener('change', () => setOpen(false));
+  setOpen(false);
 }

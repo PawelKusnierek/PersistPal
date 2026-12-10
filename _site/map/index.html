@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>PersistPal - Interactive Map</title>
+    <meta name="description" content="Explore the Persist Online world map and create a shareable location link.">
+    <link rel="canonical" href="http://localhost:4000/map/">
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/site-shell.css">
+    <link rel="stylesheet" href="../css/map.css">
+
+    <script src="../scripts/map.js" defer></script>
+    <script src="/scripts/onload.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Acme&family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHX4ERGN5E"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZHX4ERGN5E');
+    </script>
+
+    
+</head>
+
+<body>
+    <div class="site-shell">
+        
+            <div class="site-announcement" role="status">
+                <span aria-hidden="true">🚧</span>
+                <span>Website under construction</span>
+                <span aria-hidden="true">🚧</span>
+            </div>
+        
+
+        <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+            <span class="nav-toggle__icon" aria-hidden="true">☰</span>
+            <span class="nav-toggle__label">Menu</span>
+        </button>
+
+        <div class="site-layout">
+            <aside class="site-sidebar">
+                <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+    
+    <section class="site-nav__group" aria-labelledby="nav-heading-1">
+        <h2 class="site-nav__heading" id="nav-heading-1">General</h2>
+        <ul class="site-nav__list">
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/icon-news.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>Latest News</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/about"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/about.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>About & Contact</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="https://tibiapal.com"
+                   target="_blank" rel="noopener noreferrer"
+                   >
+                    <img class="site-nav__icon" src="/images/tibiapallogo.png" alt="" width="20" height="20" loading="lazy">
+                    <span>TibiaPal.com</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="https://www.youtube.com/kusnierr"
+                   target="_blank" rel="noopener noreferrer"
+                   >
+                    <img class="site-nav__icon" src="/images/youtube-icon.png" alt="" width="20" height="20" loading="lazy">
+                    <span>YouTube Videos & Guides</span>
+                </a>
+            </li>
+            
+        </ul>
+    </section>
+    
+    <section class="site-nav__group" aria-labelledby="nav-heading-2">
+        <h2 class="site-nav__heading" id="nav-heading-2">Guides / References</h2>
+        <ul class="site-nav__list">
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/beginners-and-faq"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/beginner.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>Beginner's Guide & FAQ</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/quests"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/quests.png" alt="" width="20" height="20" loading="lazy">
+                    <span>Quest Spoilers</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/profession-guide"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/shovel.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>Profession Skilling Guide</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/modifiers"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/modifiers.png" alt="" width="20" height="20" loading="lazy">
+                    <span>Modifiers</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/builds"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/builds.png" alt="" width="20" height="20" loading="lazy">
+                    <span>Builds</span>
+                </a>
+            </li>
+            
+        </ul>
+    </section>
+    
+    <section class="site-nav__group" aria-labelledby="nav-heading-3">
+        <h2 class="site-nav__heading" id="nav-heading-3">Tools</h2>
+        <ul class="site-nav__list">
+            
+            <li>
+                <a class="site-nav__link is-current"
+                   href="/map/"
+                   
+                   aria-current="page">
+                    <img class="site-nav__icon" src="/images/map.gif" alt="" width="20" height="20" loading="lazy">
+                    <span>Interactive Map</span>
+                </a>
+            </li>
+            
+            <li>
+                <a class="site-nav__link"
+                   href="/planner"
+                   
+                   >
+                    <img class="site-nav__icon" src="/images/planner.png" alt="" width="20" height="20" loading="lazy">
+                    <span>Skill Tree Planner</span>
+                </a>
+            </li>
+            
+        </ul>
+    </section>
+    
+</nav>
+
+                <a class="site-brand" href="/" aria-label="PersistPal home">
+                    <img src="/images/logo.png" width="110" alt="PersistPal">
+                </a>
+            </aside>
+
+            <main class="main-content">
+                <div class="page-content">
+                    
+                    
+                    <div class="world-map-page">
+  <div class="world-map-intro">
+    <p>Select any point to create a shareable link with its in-game coordinates. Drag to move the map; use the wheel, pinch, or buttons to zoom.</p>
+  </div>
+  <figure class="world-map" id="world-map" aria-labelledby="map-caption"
+          data-manifest="../images/world-map/manifest.json">
+    <div class="world-map-controls" role="group" aria-label="Map zoom controls">
+      <output id="world-map-zoom" aria-label="Map zoom" aria-live="off">100%</output>
+      <button type="button" data-map-action="zoom-out" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+      <button type="button" data-map-action="zoom-in" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+      <button type="button" data-map-action="fit" aria-label="Fit map to view" title="Fit map to view" disabled>Fit</button>
+    </div>
+    <div class="world-map-viewport" id="world-map-viewport" tabindex="0" role="region"
+         aria-label="Map viewport" aria-describedby="map-controls-help">
+      <canvas id="world-map-canvas" aria-label="Persist Online world map with terrain, district names, and faction emblems" role="img">
+        This viewer needs a browser with canvas support.
+      </canvas>
+      <p id="world-map-status" class="world-map-status" role="status"></p>
+    </div>
+    <figcaption class="world-map-caption" id="map-caption">
+      <span id="world-map-coordinates">Select a point on the map to share its coordinates.</span>
+      <label class="world-map-link-label" for="world-map-share-url">Share link</label>
+      <input id="world-map-share-url" type="url" readonly aria-label="Share link" value="">
+      <button id="world-map-copy-link" type="button" disabled>Copy</button>
+      <span id="world-map-copy-status" role="status" aria-live="polite"></span>
+    </figcaption>
+  </figure>
+  <noscript><p>Enable JavaScript to view and zoom the world map.</p></noscript>
+</div>
+
+
+                </div>
+            </main>
+        </div>
+
+        <footer class="site-footer">
+            <span>Unofficial community resource for Persist Online</span>
+            <a href="/about">About &amp; contact</a>
+        </footer>
+    </div>
+</body>
+</html>

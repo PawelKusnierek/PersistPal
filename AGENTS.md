@@ -4,13 +4,13 @@ PersistPal is a community fansite that builds tools, guides, and reference mater
 
 ## Start the local preview
 
-At the start of every session that will make changes, run the Jekyll development server from the repository root and keep it running so the user can preview changes at [http://127.0.0.1:4000/](http://127.0.0.1:4000/).
+To preview the site, run this single command in Command Prompt. Leave that window open while previewing the site at [http://127.0.0.1:4000/](http://127.0.0.1:4000/).
 
-```powershell
-jekyll serve --host 127.0.0.1 --port 4000 --disable-disk-cache --destination (Join-Path $env:TEMP 'PersistPal-jekyll-4000')
+```cmd
+cd /d "%USERPROFILE%\Documents\GitHub\PersistPal" && jekyll serve
 ```
 
-Reuse a running server if it is already serving this checkout at that URL. Otherwise, start Jekyll as a background process and verify the URL before beginning the edits. The preview destination keeps generated files outside the tracked `_site` directory. If another service owns port 4000 or startup fails, report the blocker.
+If the preview is already running, reuse it. Do not start a hidden or background server. If `jekyll serve` fails, report the error and stop; do not retry through a different launcher.
 
 ## Public repository privacy
 
@@ -23,6 +23,8 @@ Reuse a running server if it is already serving this checkout at that URL. Other
 - The site uses Jekyll, Sass, and plain JavaScript and is hosted on GitHub Pages.
 - Edit the root pages, shared Jekyll templates in `_layouts/` and `_includes/`, Sass in `css/` and `_sass/`, or JavaScript in `scripts/`, as appropriate. `_site/` contains generated output, including files already tracked by Git. Make changes in the source files and review any regenerated output included in the change.
 - Preview affected pages after changes to templates, styles, or browser behavior. Check the relevant interaction and shared navigation when they are affected.
+- Tool pages should show the tool directly, without a generic visible page heading or introductory description. Set `hide_heading: true` and `hide_description: true` in their front matter; keep useful page metadata, and only add visible introductory text when Pawel asks for it.
+- Keep one current world map export in `images/world-map/`. Map updates overwrite that set; do not retain patch-versioned map image folders.
 - When writing about item rarities, use the [verified item rarity palette](_maintenance/rarity-colors.md) for color values and tier names.
 
 ## Local Persist Online installation on Windows

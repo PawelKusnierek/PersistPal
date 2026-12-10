@@ -1,12 +1,8 @@
-#main-content:has(> .world-map-page) {
-  box-sizing: border-box;
-  min-width: 0;
-}
-
 .world-map-page {
-  max-width: 76rem;
-  margin-inline: auto;
-  padding: clamp(0.875rem, 2.7vw, 2rem);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   color: #e0eaf0;
   text-align: left;
   text-shadow: none;
@@ -175,12 +171,6 @@
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-@media (max-width: 1400px) {
-  #main-content:has(> .world-map-page) {
-    flex: 1 1 0;
-  }
 }
 
 @media (max-width: 768px) {

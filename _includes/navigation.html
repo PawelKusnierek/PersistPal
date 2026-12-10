@@ -1,40 +1,20 @@
-<nav id="left-sidebar">
-        <div class="nav-section">GENERAL</div>
-        <div class="{% if page.url == "/" %}active {% endif %}nav-item"> <a href="/">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/icon-news.gif" | relative_url}}>Latest News</div></a>
-        </div>
-        <div class="{% if page.url == "/about.html" %}active {% endif %}nav-item"><a href="/about">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/about.gif" | relative_url}}>About & Contact</div></a>
-        </div>
-        <div class="nav-item"><a href="https://tibiapal.com" target="_blank">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/tibiapallogo.png" | relative_url}}>TibiaPal.com</div></a>
-        </div>
-        <div class="nav-item"><a href="https://www.youtube.com/kusnierr" target="_blank">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/youtube-icon.png" | relative_url}}>YouTube Videos & Guides</div></a>
-        </div>
-        
-        <div class="nav-section">GUIDES / REFERENCES</div>
-        <div class="{% if page.url contains "/beginners-and-faq.html" %}active {% endif %}nav-item"><a href="/beginners-and-faq">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/beginner.gif" | relative_url}}>Beginner's Guide & FAQ</div></a>
-        </div>
-        <div class="{% if page.url contains "/quests.html" %}active {% endif %}nav-item"><a href="/quests">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/quests.png" | relative_url}}>Quest Spoilers</div></a>
-        </div>
-        <div class="{% if page.url contains "/profession-guide" %}active {% endif %}nav-item"><a href="/profession-guide">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/shovel.gif" | relative_url}}>Profession Skilling Guide</div></a>
-        </div>
-        <div class="{% if page.url contains "/modifiers" %}active {% endif %}nav-item"><a href="/modifiers">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/modifiers.png" | relative_url}}>Modifiers</div></a>
-        </div>
-        <div class="{% if page.url contains "/builds.html" %}active {% endif %}nav-item"><a href="/builds">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/builds.png" | relative_url}}>Builds</div></a>
-        </div>
-
-        <div class="nav-section">TOOLS</div>
-        <div class="{% if page.url == "/map/" %}active {% endif %}nav-item"><a href="{{ '/map/' | relative_url }}">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/map.gif" | relative_url}}>Interactive Map</div></a>
-        </div>
-        <div class="{% if page.url == "/planner.html" %}active {% endif %}nav-item"><a href="/planner">
-                <div class="nav-image-container"><img class="nav-image" src={{"images/planner.png" | relative_url}}>Skill Tree Planner</div></a>
-        </div>        
+<nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+    {% for section in site.data.navigation %}
+    <section class="site-nav__group" aria-labelledby="nav-heading-{{ forloop.index }}">
+        <h2 class="site-nav__heading" id="nav-heading-{{ forloop.index }}">{{ section.title }}</h2>
+        <ul class="site-nav__list">
+            {% for item in section.items %}
+            <li>
+                <a class="site-nav__link{% if page.url == item.match %} is-current{% endif %}"
+                   href="{% if item.external %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"
+                   {% if item.external %}target="_blank" rel="noopener noreferrer"{% endif %}
+                   {% if page.url == item.match %}aria-current="page"{% endif %}>
+                    <img class="site-nav__icon" src="{{ item.icon | relative_url }}" alt="" width="20" height="20" loading="lazy">
+                    <span>{{ item.label }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endfor %}
 </nav>

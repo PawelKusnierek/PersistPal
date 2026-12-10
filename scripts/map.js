@@ -238,8 +238,7 @@
       if (!response.ok) throw new Error('Map manifest is unavailable');
       map = await response.json();
       if (![map.width, map.height, map.tileSize, map.columns, map.rows].every(n => Number.isSafeInteger(n) && n > 0) ||
-          map.columns !== Math.ceil(map.width / map.tileSize) || map.rows !== Math.ceil(map.height / map.tileSize) ||
-          !/^\d+(?:\.\d+)+-[a-f0-9]{12}$/.test(map.directory)) {
+          map.columns !== Math.ceil(map.width / map.tileSize) || map.rows !== Math.ceil(map.height / map.tileSize)) {
         throw new Error('Map manifest has an invalid layout');
       }
       if (!map.bounds || !['minX', 'maxX', 'minZ', 'maxZ'].every(key => Number.isFinite(map.bounds[key])) ||
@@ -257,7 +256,7 @@
           linkedZ >= map.bounds.minZ && linkedZ <= map.bounds.maxZ) {
         setSelectedPoint({ x: linkedX, z: linkedZ }, false);
       }
-      imageRoot = new URL(`${map.directory}/`, manifestURL);
+      imageRoot = new URL('.', manifestURL);
       const image = new Image();
       image.src = new URL('overview.webp', imageRoot).href;
       await image.decode();

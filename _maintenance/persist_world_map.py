@@ -6,6 +6,7 @@ import json
 import math
 import mmap
 import re
+import shutil
 import struct
 import tempfile
 from pathlib import Path
@@ -123,7 +124,7 @@ def manifest_for(version, layout_bytes, font, textures, stream):
         fingerprint.update(texture_bytes(stream, texture))
     digest = fingerprint.hexdigest()
     manifest = {key: layout[key] for key in ("width", "height", "tileSize", "columns", "rows")}
-    manifest.update(clientVersion=version, sourceHash=digest, directory=f"{version}-{digest[:12]}",
+    manifest.update(clientVersion=version, sourceHash=digest,
                     bounds={key: layout[key] for key in ("minX", "maxX", "minZ", "maxZ")})
     return manifest
 
@@ -254,12 +255,15 @@ def write_map(board, manifest):
                 tile.save(images / f"{x}-{y}.webp", quality=89, method=4)
         board.thumbnail((1280, 1280))
         board.save(images / "overview.webp", quality=86, method=4)
-        destination = OUTPUT / manifest["directory"]
-        if destination.exists():
-            for path in images.iterdir():
-                path.replace(destination / path.name)
-        else:
-            images.replace(destination)
+        expected = {path.name for path in images.iterdir()}
+        for path in OUTPUT.glob("*.webp"):
+            if path.name not in expected:
+                path.unlink()
+        for path in images.iterdir():
+            path.replace(OUTPUT / path.name)
+        for path in OUTPUT.iterdir():
+            if path.is_dir() and re.fullmatch(r"\d+(?:\.\d+)+-[a-f0-9]{12}", path.name):
+                shutil.rmtree(path)
         candidate = staging / "manifest.json"
         candidate.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
         candidate.replace(OUTPUT / "manifest.json")
@@ -275,11 +279,10 @@ def review_map(package, version, args):
               f"{len(layout['zones'])} zones, {len(layout['strongholds'])} strongholds")
         current_path = OUTPUT / "manifest.json"
         current = json.loads(current_path.read_text(encoding="utf-8")) if current_path.is_file() else None
-        tile_dir = OUTPUT / manifest["directory"]
         if current == manifest:
             expected = {f"{x}-{y}.webp" for y in range(manifest["rows"]) for x in range(manifest["columns"])}
             expected.add("overview.webp")
-            missing = expected - {file.name for file in tile_dir.glob("*.webp") if file.is_file()}
+            missing = expected - {file.name for file in OUTPUT.glob("*.webp") if file.is_file()}
             if missing:
                 print(f"Map artwork: web export needs {len(missing)} generated images")
             else:

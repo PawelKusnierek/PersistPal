@@ -1,0 +1,14 @@
+title: PersistPal
+description: Tools, guides, and references for Persist Online.
+url: https://persistpal.com
+baseurl: ""
+site_banner: Website under construction # Set to false to enable page ad slots.
+
+ads:
+  enabled: true
+  client: ca-pub-2936542406889680
+  preview: true
+  # Add each numeric ad unit ID in AdSense to activate its placement.
+  slots:
+    top: ""
+    content: ""
