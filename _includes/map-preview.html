@@ -1,0 +1,12 @@
+<link rel="stylesheet" href="{{ '/css/map-preview.css' | relative_url }}">
+<script src="{{ '/scripts/map-preview.js' | relative_url }}" defer></script>
+<dialog id="map-preview" class="map-preview" aria-labelledby="map-preview-title" data-map-url="{{ '/map/' | relative_url }}">
+  <header class="map-preview-header">
+    <h2 id="map-preview-title">Map preview</h2>
+    <div class="map-preview-actions">
+      <a class="map-preview-full" href="{{ '/map/' | relative_url }}" target="_blank" rel="noopener">Open full map</a>
+      <button class="map-preview-close" type="button" autofocus>Close</button>
+    </div>
+  </header>
+  <iframe class="map-preview-frame" title="Interactive world map" data-src="{{ '/map/embed/' | relative_url }}"></iframe>
+</dialog>

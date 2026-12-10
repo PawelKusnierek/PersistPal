@@ -1,5 +1,6 @@
 (function () {
   const viewer = document.getElementById('world-map');
+  const editable = !viewer.hasAttribute('data-preview');
   const viewport = document.getElementById('world-map-viewport');
   const canvas = document.getElementById('world-map-canvas');
   const context = canvas.getContext('2d');
@@ -339,12 +340,22 @@
     updateShareLink();
   }
 
-  function focusSelectedPoint() {
-    if (!selectedPoint) return;
-    const point = worldToMap(selectedPoint);
-    scale = Math.min(fitScale * 2.5, fitScale * maxZoom);
-    offsetX = width / 2 - point.x * scale;
-    offsetY = height / 2 - point.y * scale;
+  function focusPoints(points) {
+    if (!points.length) return;
+    const positions = points.map(worldToMap);
+    const xs = positions.map(point => point.x);
+    const ys = positions.map(point => point.y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const top = Math.min(...ys);
+    const bottom = Math.max(...ys);
+    const spacing = 3 * padding;
+    scale = clamp(Math.min(
+      (width - 2 * spacing) / Math.max(1, right - left),
+      (height - 2 * spacing) / Math.max(1, bottom - top)
+    ), fitScale, fitScale * 2.5);
+    offsetX = width / 2 - (left + right) / 2 * scale;
+    offsetY = height / 2 - (top + bottom) / 2 * scale;
     updateView();
   }
 
@@ -411,12 +422,16 @@
       await image.decode();
       overview = image;
       fitMap.disabled = false;
-      for (const button of markerColorButtons) button.disabled = false;
       status.textContent = '';
       resize(true);
-      if (!markers.length) focusSelectedPoint();
-      updateMarkerTools();
-      updateShareLink(false);
+      if (editable) {
+        for (const button of markerColorButtons) button.disabled = false;
+        if (!markers.length && selectedPoint) focusPoints([selectedPoint]);
+        updateMarkerTools();
+        updateShareLink(false);
+      } else {
+        focusPoints(selectedPoint ? [selectedPoint, ...markers] : markers);
+      }
     } catch (error) {
       status.textContent = 'The world map could not be loaded. Refresh to try again.';
     }
@@ -469,7 +484,7 @@
 
   viewport.addEventListener('pointerup', event => {
     const origin = pointerOrigins.get(event.pointerId);
-    if (origin && !origin.moved && pointers.size === 1 && overview) {
+    if (editable && origin && !origin.moved && pointers.size === 1 && overview) {
       selectAt(position(event));
     }
     releasePointer(event);

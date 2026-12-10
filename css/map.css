@@ -34,6 +34,28 @@
   line-height: 1.55;
 }
 
+.world-map-embed {
+  display: flex;
+  height: 100dvh;
+  margin: 0;
+  background: #101f25;
+  font: 0.875rem system-ui, sans-serif;
+}
+
+.world-map-embed .world-map {
+  border: 0;
+  border-radius: 0;
+}
+
+.world-map-embed .world-map-viewport {
+  min-height: 0;
+}
+
+.world-map[data-preview] .world-map-share,
+.world-map[data-preview] .world-map-marker-tools {
+  display: none;
+}
+
 .world-map {
   border: 1px solid #375258;
   border-radius: 10px;

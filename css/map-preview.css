@@ -1,0 +1,88 @@
+.map-preview-link,
+.map-preview-actions > * {
+  border: 1px solid #54777b;
+  border-radius: 6px;
+  background: #172a30;
+  color: #e6f4f3;
+  font: inherit;
+}
+
+.map-preview-link {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  text-decoration: none;
+}
+
+.map-preview-link:hover,
+.map-preview-actions > *:hover {
+  background: #28444b;
+  color: #fff;
+}
+
+.map-preview-link:focus-visible,
+.map-preview-actions > *:focus-visible {
+  outline: 2px solid #b1dbeb;
+  outline-offset: 2px;
+}
+
+.map-preview {
+  box-sizing: border-box;
+  width: min(52rem, calc(100% - 1.5rem));
+  height: min(38rem, calc(100dvh - 1.5rem));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #54777b;
+  border-radius: 10px;
+  background: #101f25;
+  color: #e0eaf0;
+}
+
+.map-preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(.map-preview[open]) {
+  overflow: hidden;
+}
+
+.map-preview::backdrop {
+  background: rgb(6 16 33 / 80%);
+}
+
+.map-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem 0.75rem;
+  background: #14242c;
+  border-bottom: 1px solid #375258;
+}
+
+.map-preview-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.map-preview-actions {
+  display: flex;
+  gap: 0.375rem;
+  margin-left: auto;
+  font-size: 0.8125rem;
+}
+
+.map-preview-actions > * {
+  padding: 0.4rem 0.625rem;
+  cursor: pointer;
+}
+
+.map-preview-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+}

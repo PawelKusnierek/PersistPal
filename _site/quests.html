@@ -248,7 +248,32 @@
         </ul>
     </div>
 </details>
+
+<details class="expandable-section">
+    <summary>Map preview example</summary>
+    <div class="expandable-section_body">
+        <p>Two sample markers for testing the preview.
+            <a class="map-preview-link" data-map-preview data-map-title="Example quest map"
+   href="/map/?marker=400%2C400%2Cblue&amp;marker=1100%2C850%2Cpurple">Map here</a>
+
+        </p>
+    </div>
+</details>
+
 </div>
+<link rel="stylesheet" href="/css/map-preview.css">
+<script src="/scripts/map-preview.js" defer></script>
+<dialog id="map-preview" class="map-preview" aria-labelledby="map-preview-title" data-map-url="/map/">
+  <header class="map-preview-header">
+    <h2 id="map-preview-title">Map preview</h2>
+    <div class="map-preview-actions">
+      <a class="map-preview-full" href="/map/" target="_blank" rel="noopener">Open full map</a>
+      <button class="map-preview-close" type="button" autofocus>Close</button>
+    </div>
+  </header>
+  <iframe class="map-preview-frame" title="Interactive world map" data-src="/map/embed/"></iframe>
+</dialog>
+
 
                 </div>
             </main>

@@ -15,4 +15,13 @@ discord.gg/kbjqY2VRa9
 HTML (Generated with Jekyll), CSS (SASS) and plain JavaScript.
 
 ## Hosting
-The site is hosted on GitHub Pages. 
+The site is hosted on GitHub Pages.
+
+## Linking to a map preview
+
+Place the quest markers on the Interactive Map and copy the share link. Add the preview include once per page, then use a link include wherever the preview should open. Paste the copied URL as-is. The optional title appears at the top of the preview.
+
+```liquid
+{% include map-preview-link.html url="https://persistpal.com/map/?marker=400%2C400%2Cblue" title="Quest item location" %}
+{% include map-preview.html %}
+```

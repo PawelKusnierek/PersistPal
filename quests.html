@@ -56,4 +56,15 @@ scripts:
         </ul>
     </div>
 </details>
+{% if jekyll.environment == 'development' %}
+<details class="expandable-section">
+    <summary>Map preview example</summary>
+    <div class="expandable-section_body">
+        <p>Two sample markers for testing the preview.
+            {% include map-preview-link.html url="https://persistpal.com/map/?marker=400%2C400%2Cblue&marker=1100%2C850%2Cpurple" title="Example quest map" %}
+        </p>
+    </div>
+</details>
+{% endif %}
 </div>
+{% include map-preview.html %}
