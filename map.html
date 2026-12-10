@@ -2,9 +2,10 @@
 layout: default
 title: PersistPal - Interactive Map
 heading: Interactive Map
-description: Explore the Persist Online world map and create a shareable location link.
+description: Explore the Persist Online world map and share coordinates and colored markers.
 hide_heading: true
 hide_description: true
+content_class: world-map-content
 permalink: /map/
 ad_top: false
 css: <link rel="stylesheet" href="../css/map.css">
@@ -12,16 +13,44 @@ scripts: <script src="../scripts/map.js" defer></script>
 ---
 
 <div class="world-map-page">
-  <div class="world-map-intro">
-    <p>Select any point to create a shareable link with its in-game coordinates. Drag to move the map; use the wheel, pinch, or buttons to zoom.</p>
-  </div>
-  <figure class="world-map" id="world-map" aria-labelledby="map-caption"
-          data-manifest="../images/world-map/manifest.json">
-    <div class="world-map-controls" role="group" aria-label="Map zoom controls">
-      <output id="world-map-zoom" aria-label="Map zoom" aria-live="off">100%</output>
-      <button type="button" data-map-action="zoom-out" aria-label="Zoom out" title="Zoom out" disabled>−</button>
-      <button type="button" data-map-action="zoom-in" aria-label="Zoom in" title="Zoom in" disabled>+</button>
-      <button type="button" data-map-action="fit" aria-label="Fit map to view" title="Fit map to view" disabled>Fit</button>
+  <section class="world-map" id="world-map" aria-label="Interactive world map"
+           data-manifest="../images/world-map/manifest.json">
+    <div class="world-map-share">
+      <div class="world-map-share-status">
+        <span id="world-map-coordinates">Select a point or add markers to share.</span>
+        <span id="world-map-copy-status" role="status"></span>
+      </div>
+      <label class="world-map-link-label" for="world-map-share-url">Share link</label>
+      <input id="world-map-share-url" type="url" readonly value="">
+      <button id="world-map-copy-link" type="button" disabled>Copy</button>
+    </div>
+    <div class="world-map-toolbar">
+      <div class="world-map-marker-tools" role="group" aria-label="Map markers">
+        <div class="world-map-marker-palette" role="group" aria-label="Marker colors">
+          <button type="button" data-marker-color="red" style="--marker-color: #ff7885;"
+                  aria-label="Red marker" title="Red marker" aria-pressed="false" disabled></button>
+          <button type="button" data-marker-color="orange" style="--marker-color: #ffb465;"
+                  aria-label="Orange marker" title="Orange marker" aria-pressed="false" disabled></button>
+          <button type="button" data-marker-color="green" style="--marker-color: #a9df75;"
+                  aria-label="Green marker" title="Green marker" aria-pressed="false" disabled></button>
+          <button type="button" data-marker-color="blue" style="--marker-color: #71d5ff;"
+                  aria-label="Blue marker" title="Blue marker" aria-pressed="false" disabled></button>
+          <button type="button" data-marker-color="purple" style="--marker-color: #c5a5ff;"
+                  aria-label="Purple marker" title="Purple marker" aria-pressed="false" disabled></button>
+        </div>
+        <div class="world-map-marker-actions">
+          <button id="world-map-remove-marker" type="button" aria-pressed="false" disabled>Remove</button>
+          <button id="world-map-clear-markers" type="button" title="Clear all markers and the selected coordinate" disabled>Clear all</button>
+        </div>
+        <output id="world-map-marker-count">0 markers</output>
+      </div>
+      <p id="map-controls-help">Drag to move the map. Use the wheel, pinch, or buttons to zoom.</p>
+      <div class="world-map-controls" role="group" aria-label="Map zoom controls">
+        <output id="world-map-zoom" aria-label="Map zoom" aria-live="off">100%</output>
+        <button type="button" data-map-action="zoom-out" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+        <button type="button" data-map-action="zoom-in" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+        <button type="button" data-map-action="fit" aria-label="Fit map to view" title="Fit map to view" disabled>Fit</button>
+      </div>
     </div>
     <div class="world-map-viewport" id="world-map-viewport" tabindex="0" role="region"
          aria-label="Map viewport" aria-describedby="map-controls-help">
@@ -30,14 +59,7 @@ scripts: <script src="../scripts/map.js" defer></script>
       </canvas>
       <p id="world-map-status" class="world-map-status" role="status"></p>
     </div>
-    <figcaption class="world-map-caption" id="map-caption">
-      <span id="world-map-coordinates">Select a point on the map to share its coordinates.</span>
-      <label class="world-map-link-label" for="world-map-share-url">Share link</label>
-      <input id="world-map-share-url" type="url" readonly aria-label="Share link" value="">
-      <button id="world-map-copy-link" type="button" disabled>Copy</button>
-      <span id="world-map-copy-status" role="status" aria-live="polite"></span>
-    </figcaption>
-  </figure>
+  </section>
   <noscript><p>Enable JavaScript to view and zoom the world map.</p></noscript>
 </div>
 

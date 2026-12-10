@@ -23,6 +23,7 @@ If the preview is already running, reuse it. Do not start a hidden or background
 - The site uses Jekyll, Sass, and plain JavaScript and is hosted on GitHub Pages.
 - Edit the root pages, shared Jekyll templates in `_layouts/` and `_includes/`, Sass in `css/` and `_sass/`, or JavaScript in `scripts/`, as appropriate. `_site/` contains generated output, including files already tracked by Git. Make changes in the source files and review any regenerated output included in the change.
 - Preview affected pages after changes to templates, styles, or browser behavior. Check the relevant interaction and shared navigation when they are affected.
+- Keep tool, wiki, and reference content left-aligned to the shared page gutter, as on Modifiers. Keep that alignment when setting a maximum width, and check the sidebar-to-content spacing on a wide desktop viewport.
 - Tool pages should show the tool directly, without a generic visible page heading or introductory description. Set `hide_heading: true` and `hide_description: true` in their front matter; keep useful page metadata, and only add visible introductory text when Pawel asks for it.
 - Keep one current world map export in `images/world-map/`. Map updates overwrite that set; do not retain patch-versioned map image folders.
 - When writing about item rarities, use the [verified item rarity palette](_maintenance/rarity-colors.md) for color values and tier names.

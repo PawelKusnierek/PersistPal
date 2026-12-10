@@ -12,6 +12,8 @@ from pathlib import Path
 
 from persist_localization import read_table
 from persist_mod_slots import installed_modifier_gameplay
+from persist_weapon_sprites import read_sprite_sources, render_sprite
+from persist_weapons import VERIFIED_VERSION as WEAPONS_VERSION, installed_weapons
 from persist_world_map import review_map
 
 
@@ -185,6 +187,148 @@ def review_modifiers(package, version, args):
             print("The modifier baseline is already current.")
 
 
+WEAPON_ROLL_FIELDS = {
+    "damage": "damage per attack",
+    "dps": "DPS",
+    "critChance": "critical chance",
+    "critDamage": "critical damage bonus",
+    "headshotDamage": "headshot bonus",
+}
+
+
+def describe_weapon_changes(old, new):
+    changes = []
+    if old[0] != new[0]:
+        changes.append(f"Type: {old[0]} -> {new[0]}")
+    before, after = old[1], new[1]
+    changed_fields = sorted(field for field in before.keys() | after.keys()
+                            if field != "rolls" and before.get(field) != after.get(field))
+    if changed_fields:
+        changes.append(f"Weapon fields changed: {', '.join(changed_fields)}")
+    old_rolls = {roll["quality"]: roll for roll in before["rolls"]}
+    new_rolls = {roll["quality"]: roll for roll in after["rolls"]}
+    for quality in dict.fromkeys([*old_rolls, *new_rolls]):
+        if quality not in old_rolls or quality not in new_rolls:
+            changes.append(f"{quality} rolls {'added' if quality in new_rolls else 'removed'}")
+            continue
+        for field, label in WEAPON_ROLL_FIELDS.items():
+            earlier, later = old_rolls[quality].get(field), new_rolls[quality].get(field)
+            if earlier != later:
+                unit = "%" if field in ("critChance", "critDamage", "headshotDamage") else ""
+                changes.append(f"{quality} {label}: {format_weapon_bounds(earlier, unit)}"
+                               f" -> {format_weapon_bounds(later, unit)}")
+    return changes
+
+
+def format_weapon_bounds(bounds, unit):
+    return f"{bounds[0]:g}{unit}-{bounds[1]:g}{unit}" if bounds is not None else "unavailable"
+
+
+def review_weapon_sprites(data, pointers, entries, export):
+    manifest_path = REPO / "_data/weapon_sprites.json"
+    previous = read_json(manifest_path) if manifest_path.exists() else {}
+    directory = REPO / "images/weapon-sprites"
+    published = {image.stem: (image, hashlib.sha256(image.read_bytes()).hexdigest())
+                 for image in directory.glob("*.webp")}
+    sources, problems = read_sprite_sources(data, pointers)
+    fingerprints = {key: source.fingerprint() for key, source in sources.items()}
+    matched = 0
+    for key in sorted(pointers):
+        name = entries[key][1]["name"]
+        record = previous.get(key)
+        if key in problems:
+            print(f"  Unverified sprite for {name}: {problems[key]}")
+        elif record is None:
+            print(f"  New inventory sprite: {name}")
+        elif record["clientSha256"] != fingerprints[key]:
+            print(f"  Client inventory sprite changed: {name}")
+        elif key not in published:
+            print(f"  Missing exported sprite: {name}")
+        elif record["imageSha256"] != published[key][1]:
+            print(f"  Exported sprite differs from its manifest: {name}")
+        else:
+            matched += 1
+    for key in sorted((previous.keys() | published.keys()) - pointers.keys()):
+        print(f"  Sprite has no active weapon: {key}")
+    print(f"Weapon sprite exports match: {matched}/{len(pointers)}")
+    if not export:
+        return
+    if problems:
+        raise ValueError("Resolve the unverified active weapon sprites before exporting images")
+
+    manifest = {}
+    directory.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=directory.parent, prefix=".weapon-sprites-") as stage:
+        stage = Path(stage)
+        for key, source in sorted(sources.items()):
+            try:
+                encoded, (width, height) = render_sprite(source)
+            except (ValueError, OSError) as error:
+                raise ValueError(f"{entries[key][1]['name']}: {error}") from error
+            image_hash = hashlib.sha256(encoded).hexdigest()
+            manifest[key] = {"width": width, "height": height,
+                             "clientSha256": fingerprints[key], "imageSha256": image_hash}
+            _, old_hash = published.get(key, (None, None))
+            if old_hash != image_hash:
+                (stage / f"{key}.webp").write_bytes(encoded)
+        for image in stage.iterdir():
+            image.replace(directory / image.name)
+
+    for key in previous.keys() - manifest.keys():
+        if key in published and published[key][1] == previous[key]["imageSha256"]:
+            published[key][0].unlink()
+    if manifest != previous:
+        replace_text(manifest_path, json.dumps(manifest, indent=2) + "\n")
+    print(f"Exported {len(manifest)} weapon inventory sprites.")
+
+
+def review_weapons(package, version, args):
+    source = REPO / "_data/weapons.json"
+    previous = read_json(source) if source.exists() else {"groups": []}
+    current, unknown_types, sprites = installed_weapons(package, version)
+
+    def entries(catalog):
+        return {weapon["id"]: (group["name"], weapon)
+                for group in catalog["groups"] for weapon in group["weapons"]}
+
+    old, new = entries(previous), entries(current)
+    print(f"Installed client {version}: {len(new)} active weapon records in {len(current['groups'])} types")
+    if "clientVersion" in previous:
+        print(f"Site catalog version: {previous['clientVersion']}")
+    if version != WEAPONS_VERSION:
+        print(f"Roll comparison uses the formulas verified in {WEAPONS_VERSION}. Review the new binary for formula changes.")
+    old_types = {group["name"] for group in previous["groups"]}
+    new_types = {group["name"] for group in current["groups"]}
+    for action, types in (("Added", new_types - old_types), ("Removed", old_types - new_types)):
+        print(f"{action} active weapon types: {len(types)}")
+        for name in sorted(types):
+            print(f"  {name}")
+    if unknown_types:
+        print(f"New client weapon tags that need a wiki type name: {', '.join(unknown_types)}")
+
+    for action, keys in (
+        ("Added", new.keys() - old.keys()),
+        ("Absent", old.keys() - new.keys()),
+        ("Changed", {key for key in old.keys() & new.keys() if old[key] != new[key]}),
+    ):
+        print(f"{action} weapon records: {len(keys)}")
+        for key in sorted(keys):
+            group, weapon = new.get(key) or old[key]
+            print(f"  {weapon['name']} ({group})")
+            if action == "Changed":
+                for change in describe_weapon_changes(old[key], new[key]):
+                    print(f"    {change}")
+    if args.export:
+        if unknown_types:
+            raise ValueError("Add verified names for the new active weapon tags before exporting")
+        if version != WEAPONS_VERSION:
+            raise ValueError(f"Verify the weapon roll formulas on client {version} before exporting")
+    review_weapon_sprites(package / "PersistOnlineClient_Data", sprites, new, args.export_sprites)
+    if args.export:
+        replace_text(source, json.dumps(current, ensure_ascii=False, indent=2) + "\n")
+        print("Updated the site's weapon catalog.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     checks = parser.add_subparsers(dest="check", required=True)
@@ -203,6 +347,12 @@ def main():
     world_map.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
                            help="install folder or packages/Persist folder")
     world_map.add_argument("--export", action="store_true", help="export the map overview and detail tiles")
+    weapons = checks.add_parser("weapons", help="compare the client weapon prototypes, rolls and sprites with the wiki")
+    weapons.set_defaults(run=review_weapons)
+    weapons.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
+                         help="install folder or packages/Persist folder")
+    weapons.add_argument("--export", action="store_true", help="write the verified weapon catalog")
+    weapons.add_argument("--export-sprites", action="store_true", help="render the active inventory sprites as WebP")
     args = parser.parse_args()
     if args.check == "modifiers" and args.text_only and args.apply_values:
         parser.error("--apply-values requires the gameplay review")

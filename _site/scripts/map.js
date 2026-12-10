@@ -14,12 +14,27 @@
   const fitMap = document.querySelector('[data-map-action="fit"]');
   const zoomReadout = document.getElementById('world-map-zoom');
   const coordinatesReadout = document.getElementById('world-map-coordinates');
+  const defaultCoordinates = coordinatesReadout.textContent;
   const shareUrl = document.getElementById('world-map-share-url');
   const copyLink = document.getElementById('world-map-copy-link');
   const copyStatus = document.getElementById('world-map-copy-status');
+  const removeMarkerButton = document.getElementById('world-map-remove-marker');
+  const clearMarkersButton = document.getElementById('world-map-clear-markers');
+  const markerColorButtons = Array.from(viewer.querySelectorAll('[data-marker-color]'));
+  const markerCount = document.getElementById('world-map-marker-count');
+  const controlsHelp = document.getElementById('map-controls-help');
+  const defaultHelp = controlsHelp.textContent;
+  const markerColors = new Map(markerColorButtons.map(button => [
+    button.dataset.markerColor, button.style.getPropertyValue('--marker-color')
+  ]));
+  const coordinatePattern = /^-?(?:\d+(?:\.\d*)?|\.\d+)$/;
   const padding = 12;
   const maxZoom = 10;
   const zoomStep = 1.4;
+  const maxMarkers = 50;
+  const markerRadius = 11;
+  const selectedPointRadius = markerRadius + 4;
+  const markers = [];
   const pointers = new Map();
   const pointerOrigins = new Map();
   const tiles = new Map();
@@ -35,6 +50,7 @@
   let offsetY = 0;
   let frame = 0;
   let selectedPoint = null;
+  let markerTool = '';
 
   function clamp(value, minimum, maximum) {
     return Math.max(minimum, Math.min(value, maximum));
@@ -138,12 +154,14 @@
 
   function draw() {
     frame = 0;
+    if (!overview) return;
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     context.fillStyle = '#101f25';
     context.fillRect(0, 0, width, height);
     context.drawImage(overview, offsetX, offsetY, map.width * scale, map.height * scale);
     if (scale * pixelRatio >= overview.naturalWidth / map.width) drawDetail();
-    drawMarker();
+    drawSelectedPoint();
+    drawMarkers();
   }
 
   function worldToMap(point) {
@@ -153,24 +171,46 @@
     };
   }
 
-  function drawMarker() {
+  function pointOnScreen(point) {
+    const position = worldToMap(point);
+    return { x: offsetX + position.x * scale, y: offsetY + position.y * scale };
+  }
+
+  function drawSelectedPoint() {
     if (!selectedPoint) return;
-    const point = worldToMap(selectedPoint);
-    const x = offsetX + point.x * scale;
-    const y = offsetY + point.y * scale;
+    const { x, y } = pointOnScreen(selectedPoint);
     context.save();
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     context.lineWidth = 2;
     context.strokeStyle = '#102126';
     context.fillStyle = '#ffdb69';
     context.beginPath();
-    context.arc(x, y, 10, 0, Math.PI * 2);
+    context.arc(x, y, selectedPointRadius, 0, Math.PI * 2);
     context.fill();
     context.stroke();
     context.beginPath();
     context.arc(x, y, 4, 0, Math.PI * 2);
     context.fillStyle = '#a53622';
     context.fill();
+    context.restore();
+  }
+
+  function drawMarkers() {
+    context.save();
+    context.lineWidth = 2;
+    context.strokeStyle = '#102126';
+    context.font = '700 11px system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    markers.forEach((marker, index) => {
+      const { x, y } = pointOnScreen(marker);
+      context.fillStyle = markerColors.get(marker.color);
+      context.beginPath();
+      context.arc(x, y, markerRadius, 0, Math.PI * 2);
+      context.fill();
+      context.stroke();
+      context.fillStyle = '#102126';
+      context.fillText(String(index + 1), x, y);
+    });
     context.restore();
   }
 
@@ -182,17 +222,69 @@
     return value.toFixed(3).replace(/\.?(?:0+)$/, '');
   }
 
-  function setSelectedPoint(point, updateAddress = true) {
-    selectedPoint = { x: roundedCoordinate(point.x), z: roundedCoordinate(point.z) };
+  function normalizePoint(point) {
+    return {
+      x: clamp(roundedCoordinate(point.x), map.bounds.minX, map.bounds.maxX),
+      z: clamp(roundedCoordinate(point.z), map.bounds.minZ, map.bounds.maxZ)
+    };
+  }
+
+  function readSharedPoint(rawX, rawZ) {
+    if (!coordinatePattern.test(rawX) || !coordinatePattern.test(rawZ)) return null;
+    const x = Number(rawX);
+    const z = Number(rawZ);
+    if (x < map.bounds.minX || x > map.bounds.maxX || z < map.bounds.minZ || z > map.bounds.maxZ) return null;
+    return normalizePoint({ x, z });
+  }
+
+  function updateShareLink(updateAddress = true) {
     const url = new URL(window.location.href);
-    url.searchParams.set('x', String(selectedPoint.x));
-    url.searchParams.set('z', String(selectedPoint.z));
+    if (selectedPoint) {
+      url.searchParams.set('x', String(selectedPoint.x));
+      url.searchParams.set('z', String(selectedPoint.z));
+      coordinatesReadout.textContent = `X: ${formatCoordinate(selectedPoint.x)} · Z: ${formatCoordinate(selectedPoint.z)}`;
+    } else {
+      url.searchParams.delete('x');
+      url.searchParams.delete('z');
+      coordinatesReadout.textContent = markers.length ? 'Markers ready to share.' : defaultCoordinates;
+    }
+    url.searchParams.delete('marker');
+    for (const { x, z, color } of markers) {
+      url.searchParams.append('marker', `${x},${z},${color}`);
+    }
     if (updateAddress) window.history.replaceState(null, '', url);
-    shareUrl.value = url.href;
-    copyLink.disabled = false;
-    coordinatesReadout.textContent = `X: ${formatCoordinate(selectedPoint.x)} · Z: ${formatCoordinate(selectedPoint.z)}`;
+    const hasPoints = selectedPoint !== null || markers.length > 0;
+    shareUrl.value = hasPoints ? url.href : '';
+    copyLink.disabled = !hasPoints;
+    clearMarkersButton.disabled = !hasPoints;
     copyStatus.textContent = '';
     scheduleDraw();
+  }
+
+  function updateMarkerTools() {
+    if (markerTool === 'remove' && !markers.length) markerTool = '';
+    const addingMarker = markerColors.has(markerTool);
+    viewport.dataset.markerMode = addingMarker ? 'add' : markerTool;
+    for (const button of markerColorButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.markerColor === markerTool));
+    }
+    removeMarkerButton.setAttribute('aria-pressed', String(markerTool === 'remove'));
+    removeMarkerButton.disabled = !markers.length;
+    markerCount.value = `${markers.length} ${markers.length === 1 ? 'marker' : 'markers'}`;
+    if (addingMarker) {
+      controlsHelp.textContent = markers.length === maxMarkers
+        ? `This link has reached its ${maxMarkers}-marker limit.`
+        : 'Click or tap the map to place a marker. Select the same color again to stop.';
+    } else if (markerTool === 'remove') {
+      controlsHelp.textContent = 'Click or tap a numbered marker to remove it.';
+    } else {
+      controlsHelp.textContent = defaultHelp;
+    }
+  }
+
+  function toggleMarkerTool(tool) {
+    markerTool = markerTool === tool ? '' : tool;
+    updateMarkerTools();
   }
 
   function mapToWorld(point) {
@@ -200,6 +292,51 @@
       x: map.bounds.minX + point.x / map.width * (map.bounds.maxX - map.bounds.minX),
       z: map.bounds.maxZ - point.y / map.height * (map.bounds.maxZ - map.bounds.minZ)
     };
+  }
+
+  function removeMarkerAt(point) {
+    let closestIndex = -1;
+    let closestDistance = markerRadius + 8;
+    // Scan from the topmost marker so overlapping markers are removed in the order they are drawn.
+    for (let index = markers.length - 1; index >= 0; index--) {
+      const position = pointOnScreen(markers[index]);
+      const distance = Math.hypot(position.x - point.x, position.y - point.y);
+      if (distance < closestDistance) {
+        closestIndex = index;
+        closestDistance = distance;
+      }
+    }
+    if (closestIndex === -1) return;
+    markers.splice(closestIndex, 1);
+    updateMarkerTools();
+    updateShareLink();
+  }
+
+  function selectAt(point) {
+    if (markerTool === 'remove') {
+      removeMarkerAt(point);
+      return;
+    }
+    if (!markerTool && selectedPoint) {
+      const selected = pointOnScreen(selectedPoint);
+      if (Math.hypot(point.x - selected.x, point.y - selected.y) <= selectedPointRadius) {
+        selectedPoint = null;
+        updateShareLink();
+        return;
+      }
+    }
+    const x = (point.x - offsetX) / scale;
+    const y = (point.y - offsetY) / scale;
+    const mapPoint = { x: clamp(x, 0, map.width), y: clamp(y, 0, map.height) };
+    const worldPoint = normalizePoint(mapToWorld(mapPoint));
+    if (markerTool) {
+      if (x !== mapPoint.x || y !== mapPoint.y || markers.length === maxMarkers) return;
+      markers.push({ ...worldPoint, color: markerTool });
+      updateMarkerTools();
+    } else {
+      selectedPoint = worldPoint;
+    }
+    updateShareLink();
   }
 
   function focusSelectedPoint() {
@@ -218,12 +355,25 @@
   zoomIn.addEventListener('click', () => zoomBy(zoomStep));
   zoomOut.addEventListener('click', () => zoomBy(1 / zoomStep));
   fitMap.addEventListener('click', fit);
+  for (const button of markerColorButtons) {
+    button.addEventListener('click', () => toggleMarkerTool(button.dataset.markerColor));
+  }
+  removeMarkerButton.addEventListener('click', () => toggleMarkerTool('remove'));
+  clearMarkersButton.addEventListener('click', () => {
+    selectedPoint = null;
+    markers.length = 0;
+    markerTool = '';
+    updateMarkerTools();
+    updateShareLink();
+  });
   copyLink.addEventListener('click', async () => {
-    if (!shareUrl.value) return;
+    const url = shareUrl.value;
+    if (!url) return;
     try {
-      await navigator.clipboard.writeText(shareUrl.value);
-      copyStatus.textContent = 'Link copied.';
+      await navigator.clipboard.writeText(url);
+      if (shareUrl.value === url) copyStatus.textContent = 'Link copied.';
     } catch (error) {
+      if (shareUrl.value !== url) return;
       shareUrl.focus();
       shareUrl.select();
       copyStatus.textContent = 'Select the link and copy it.';
@@ -246,15 +396,14 @@
         throw new Error('Map manifest has invalid coordinate bounds');
       }
       const params = new URLSearchParams(window.location.search);
-      const rawX = params.get('x');
-      const rawZ = params.get('z');
-      const coordinatePattern = /^-?(?:\d+(?:\.\d*)?|\.\d+)$/;
-      const linkedX = Number(rawX);
-      const linkedZ = Number(rawZ);
-      if (rawX && rawZ && coordinatePattern.test(rawX) && coordinatePattern.test(rawZ) &&
-          linkedX >= map.bounds.minX && linkedX <= map.bounds.maxX &&
-          linkedZ >= map.bounds.minZ && linkedZ <= map.bounds.maxZ) {
-        setSelectedPoint({ x: linkedX, z: linkedZ }, false);
+      selectedPoint = readSharedPoint(params.get('x'), params.get('z'));
+      for (const encodedMarker of params.getAll('marker')) {
+        const [rawX, rawZ, color, extra] = encodedMarker.split(',', 4);
+        if (extra !== undefined || !markerColors.has(color)) continue;
+        const point = readSharedPoint(rawX, rawZ);
+        if (!point) continue;
+        markers.push({ ...point, color });
+        if (markers.length === maxMarkers) break;
       }
       imageRoot = new URL('.', manifestURL);
       const image = new Image();
@@ -262,9 +411,12 @@
       await image.decode();
       overview = image;
       fitMap.disabled = false;
+      for (const button of markerColorButtons) button.disabled = false;
       status.textContent = '';
       resize(true);
-      focusSelectedPoint();
+      if (!markers.length) focusSelectedPoint();
+      updateMarkerTools();
+      updateShareLink(false);
     } catch (error) {
       status.textContent = 'The world map could not be loaded. Refresh to try again.';
     }
@@ -290,6 +442,9 @@
     const point = position(event);
     pointers.set(event.pointerId, point);
     pointerOrigins.set(event.pointerId, { ...point, moved: false });
+    if (pointers.size === 2) {
+      for (const origin of pointerOrigins.values()) origin.moved = true;
+    }
     viewport.setPointerCapture(event.pointerId);
     viewport.classList.add('is-dragging');
   });
@@ -315,12 +470,7 @@
   viewport.addEventListener('pointerup', event => {
     const origin = pointerOrigins.get(event.pointerId);
     if (origin && !origin.moved && pointers.size === 1 && overview) {
-      const point = position(event);
-      const mapPoint = {
-        x: clamp((point.x - offsetX) / scale, 0, map.width),
-        y: clamp((point.y - offsetY) / scale, 0, map.height)
-      };
-      setSelectedPoint(mapToWorld(mapPoint));
+      selectAt(position(event));
     }
     releasePointer(event);
   });

@@ -1,0 +1,137 @@
+---
+layout: default
+title: Weapons Wiki | PersistPal
+description: Compare Persist Online weapon rolls by type and quality, including damage, critical chance, critical damage and headshot damage.
+permalink: /weapons/
+hide_heading: true
+hide_description: true
+content_class: weapons-wiki
+---
+<link rel="stylesheet" href="{{ '/css/weapons.css' | relative_url }}">
+<script src="{{ '/scripts/weapons.js' | relative_url }}" defer></script>
+
+{% assign catalog = site.data.weapons %}
+{% assign stat_keys = "damage,critChance,critDamage,headshotDamage" | split: "," %}
+{% assign stat_labels = "Damage per attack,Crit chance,Crit damage bonus,Headshot bonus" | split: "," %}
+
+<div class="weapons-controls" hidden>
+    <label class="weapons-search">
+        <span>Search weapons</span>
+        <input id="weapon-search" type="search" placeholder="Weapon, type or ammo" autocomplete="off">
+    </label>
+    <label>
+        <span>Compare at quality</span>
+        <select id="weapon-quality">
+            <option value="poor">Poor</option>
+            <option value="common">Common</option>
+            <option value="good" selected>Good</option>
+            <option value="remarkable">Remarkable</option>
+            <option value="excellent">Excellent</option>
+            <option value="superior">Superior</option>
+        </select>
+    </label>
+</div>
+
+<nav class="weapons-types" aria-label="Weapon types">
+    {% for group in catalog.groups %}
+    <a href="#{{ group.id }}">{{ group.name }}</a>
+    {% endfor %}
+</nav>
+<p class="weapons-count" id="weapon-count" aria-live="polite" hidden></p>
+
+<details class="weapons-method">
+    <summary>How to read the ranges</summary>
+    <p>Each range spans the lowest and highest stat roll across the whole item quality. An individual item level or crafting refinement can narrow it. Damage per attack is shown before character skills, modifiers, target defenses and critical or headshot bonuses.</p>
+    <p>Melee attack speed is shown in attacks per second and ranged fire rate in rounds per minute. Both use the base attack interval. DPS also uses that interval, before reload downtime.</p>
+    <p>Critical damage and headshot damage are bonuses above a regular hit. The weapon tooltip shows headshot damage for ranged weapons.</p>
+    <p>The client’s crafting preview gives a maximum durability roll of 4,500–7,500 for Poor and Common, and 2,500–7,500 for Good through Superior.</p>
+</details>
+
+{% for group in catalog.groups %}
+<section class="weapons-group" id="{{ group.id }}" aria-labelledby="heading-{{ group.id }}">
+    <h2 id="heading-{{ group.id }}">{{ group.name }}</h2>
+    <div class="weapons-list">
+        {% for weapon in group.weapons %}
+        {% assign selected_roll = weapon.rolls | where: "key", "good" | first | default: weapon.rolls.first %}
+        <details class="weapon-entry" id="weapon-{{ weapon.id }}"
+                 data-name="{{ weapon.name | escape }}" data-ammo="{{ weapon.ammo | escape }}">
+            <summary>
+                <span class="weapon-name">
+                    <span>{{ weapon.name | escape }}</span>
+                    <small>{% if weapon.improvised %}Common only{% elsif weapon.ammo %}{{ weapon.ammo | escape }}{% endif %}</small>
+                </span>
+                {% for key in stat_keys %}
+                {% assign unit = "%" %}{% if key == "damage" %}{% assign unit = "" %}{% endif %}
+                {% assign bounds = selected_roll[key] %}
+                {% if key != "headshotDamage" or bounds %}
+                <span class="weapon-stat">
+                    <small>{{ stat_labels[forloop.index0] }}</small>
+                    <span data-stat="{{ key }}">{% include weapon-roll.html bounds=bounds unit=unit %}</span>
+                </span>
+                {% endif %}
+                {% endfor %}
+                <span class="weapon-stat">
+                    {% if weapon.attackSpeed %}
+                    <small>Attack speed</small>
+                    <span>{{ weapon.attackSpeed | round: 2 | plus: 0 }} attacks/s</span>
+                    {% else %}
+                    <small>Fire rate</small>
+                    <span>{{ weapon.fireRate }} rpm</span>
+                    {% endif %}
+                </span>
+                <span class="weapon-expand" aria-hidden="true"></span>
+            </summary>
+            <div class="weapon-detail">
+                <div class="weapon-overview">
+                    {% assign sprite = site.data.weapon_sprites[weapon.id] %}
+                    {% if sprite %}
+                    {% assign sprite_path = '/images/weapon-sprites/' | append: weapon.id | append: '.webp' %}
+                    <div class="weapon-art">
+                        <img src="{{ sprite_path | relative_url }}" alt="{{ weapon.name | escape }} inventory sprite"
+                             width="{{ sprite.width }}" height="{{ sprite.height }}" loading="lazy" decoding="async">
+                    </div>
+                    {% endif %}
+                    <dl class="weapon-facts">
+                        <div><dt>Base damage</dt><dd>{{ weapon.baseDamage | round: 2 }}</dd></div>
+                        {% if weapon.ammo %}<div><dt>Ammunition</dt><dd>{{ weapon.ammo | escape }}</dd></div>{% endif %}
+                        {% if weapon.magazine %}<div><dt>Magazine</dt><dd>{{ weapon.magazine }}</dd></div>{% endif %}
+                        {% if weapon.reload %}<div><dt>Base reload</dt><dd>{{ weapon.reload }} s</dd></div>{% endif %}
+                        {% if weapon.range %}<div><dt>Range</dt><dd>{{ weapon.range | escape }}</dd></div>{% endif %}
+                        {% if weapon.targets %}<div><dt>Max targets</dt><dd>{{ weapon.targets }}</dd></div>{% endif %}
+                    </dl>
+                </div>
+                <div class="weapon-table-wrap" tabindex="0" role="region" aria-label="{{ weapon.name | escape }} roll ranges">
+                    <table class="weapon-table" aria-label="{{ weapon.name | escape }} roll ranges by quality">
+                        <thead>
+                            <tr>
+                                <th scope="col">Quality</th>
+                                <th scope="col">Damage per attack</th>
+                                <th scope="col">DPS</th>
+                                <th scope="col">Crit chance</th>
+                                <th scope="col">Crit damage bonus</th>
+                                {% if selected_roll.headshotDamage %}<th scope="col">Headshot bonus</th>{% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for roll in weapon.rolls %}
+                            <tr data-quality="{{ roll.key }}"{% if roll.key == selected_roll.key %} class="is-selected"{% endif %}>
+                                <th scope="row"><span class="weapon-quality weapon-quality--{{ roll.key }}">{{ roll.quality }}</span></th>
+                                <td data-field="damage">{% include weapon-roll.html bounds=roll.damage %}</td>
+                                <td>{% include weapon-roll.html bounds=roll.dps %}</td>
+                                <td data-field="critChance">{% include weapon-roll.html bounds=roll.critChance unit="%" %}</td>
+                                <td data-field="critDamage">{% include weapon-roll.html bounds=roll.critDamage unit="%" %}</td>
+                                {% if roll.headshotDamage %}
+                                <td data-field="headshotDamage">{% include weapon-roll.html bounds=roll.headshotDamage unit="%" %}</td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <a class="weapon-link" href="#weapon-{{ weapon.id }}">Link to {{ weapon.name | escape }}</a>
+            </div>
+        </details>
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}

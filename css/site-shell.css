@@ -34,17 +34,19 @@ body::before {
 .site-sidebar {
   position: sticky;
   top: 1rem;
+  display: flex;
+  flex-direction: column;
   align-self: start;
+  gap: 0.5rem;
   min-width: 0;
+  max-height: calc(100vh - 2rem);
 }
 
 .site-brand {
-  display: inline-flex;
+  display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  min-height: 0;
-  margin-top: 0.5rem;
   padding: 0.25rem;
 }
 
@@ -136,7 +138,7 @@ body::before {
 }
 
 .site-nav {
-  max-height: calc(100vh - 7rem);
+  box-sizing: border-box;
   overflow: auto;
   padding: 0.375rem;
   border: 1px solid rgba(203, 212, 255, 0.15);
@@ -280,10 +282,6 @@ body::before {
     padding-inline: 0.5rem;
   }
 
-  .site-brand {
-    justify-content: center;
-  }
-
   .site-brand img {
     width: 88px;
   }
@@ -302,6 +300,8 @@ body::before {
 
   .site-sidebar {
     position: static;
+    max-height: none;
+    margin-bottom: 0.5rem;
   }
 
   .nav-toggle {
@@ -329,7 +329,6 @@ body::before {
     bottom: 0;
     left: 0;
     width: min(18rem, 88vw);
-    max-height: none;
     border: 1px solid #1c4b9b;
     border-left: 0;
     background: #061021;

@@ -1,0 +1,15 @@
+{%- if include.bounds -%}
+    {%- assign low = include.bounds[0] | round: 2 -%}
+    {%- assign high = include.bounds[1] | round: 2 -%}
+    {%- assign low_integer = low | floor -%}
+    {%- assign high_integer = high | floor -%}
+    {%- if low == low_integer -%}{{ low_integer }}{%- else -%}{{ low }}{%- endif -%}
+    {{- include.unit -}}
+    {%- if low != high -%}
+        –
+        {%- if high == high_integer -%}{{ high_integer }}{%- else -%}{{ high }}{%- endif -%}
+        {{- include.unit -}}
+    {%- endif -%}
+{%- else -%}
+    —
+{%- endif -%}

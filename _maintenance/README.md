@@ -39,6 +39,34 @@ Review the explanation after patches that change augmentations. Verify the roll 
 
 Recheck the [item rarity palette](rarity-colors.md) when a patch changes item qualities or their display colors. The reference documents the client lookup and RGB conversion to verify before updating the hex values.
 
+## Weapons
+
+```powershell
+python -B _maintenance/patch_review.py weapons
+```
+
+Run this read-only check on every patch review. It compares the Windows client with `_data/weapons.json` and reports added or removed types, added or missing weapons, and changed roll bounds by weapon, quality and stat. It reads `Weapon`, `WeaponTag`, `WeaponRange`, and `Ammo` assets in `resources.assets` and resolves inventory names through the English `items` localization tables. The same check follows each active weapon's inventory Sprite to its streamed Texture2D and verifies the client and web image hashes in `_data/weapon_sprites.json`.
+
+The export excludes records flagged `NotInGame`, the unarmed Punch, and the Other melee weapons type (weapons with only the generic melee tag). Before restoring that type, verify that those weapons can drop in-game, then remove its entry from `UNPUBLISHED_TYPES`. Include active weapons that gain a dedicated subtype. When the check reports a new active client tag, verify the in-game type name and add the mapping to `GROUPS` before exporting.
+
+The roll calculations were reviewed in Windows client `0.7.0.12`. Recheck these methods in `GameAssembly.dll` on a new build.
+
+- `ItemTooltip.GetRollBoundItems` uses normalized bounds 0 and 1 for the secondary rolls. It can narrow the main roll to the selected item level or crafting refinement. The wiki shows the full quality envelope.
+- `Utility.GetScaledWeaponDamage` applies cumulative quality factors of 1, 1.4, and 1.5 for each subsequent step. `StaticValues.GetWeaponMinMaxDiff` supplies ±10% at Poor and ±20% above Poor. The improvised branch fixes the scaling tier to Common and applies the 0.85 damage factor. DPS is damage divided by the base attack interval. Melee attack speed is the reciprocal of that interval in seconds, and ranged fire rate is 60 divided by it.
+- `Utility.GetCriticalHitChance`, `GetCriticalHitDamageMultiplier`, and `GetHeadshotDamageMultiplier` use the secondary roll factor `0.25 + 0.15 × quality index + 0.75 × roll`, with Poor at index 0. The damage columns show the bonus above the normal hit multiplier. The melee tooltip omits headshot damage.
+- `StaticValues.GetMaxDurabilityRollRange` supplies the generic durability bounds shown by `ItemTooltip.GetCraftedMaxDurabilityRange`. These are documented once on the wiki because they apply by quality across crafted equipment.
+
+The reader stops on unrecognized record layouts or custom damage graphs. Review those records before changing the decoder. After verifying the formulas and display fields, update the reviewed version in `persist_weapons.py`, run `python -B _maintenance/patch_review.py weapons --export`, and repeat the read-only check. Preview `/weapons/` and check category links, search, a quality change, a melee attack speed, a ranged fire rate, and a weapon deep link. The official weapon balance notes provide an independent historical check for raw values such as AK-47 base damage and M500 critical chance. [Official weapon balance notes](https://www.persist.online/blogwp/pre-alpha-patchnotes-v-0-6-0-94-2/)
+
+When active sprites are added or changed, review the client textures, then regenerate the approved inventory images.
+
+```powershell
+python -m pip install Pillow
+python -B _maintenance/patch_review.py weapons --export-sprites
+```
+
+The export writes lossless transparent WebP thumbnails to `images/weapon-sprites/` and updates the manifest. The reader supports full-texture DXT5 sprites stored in `resources.assets.resS` and reports unsupported atlas or texture layouts by weapon. Review the rendered sprite on expanded ranged and melee entries at desktop and mobile widths, then confirm the read-only check reports a full match. Keep the original client texture data in the local installation.
+
 ## World map
 
 The Windows client `0.7.0.11` builds the in-game map from several layers. The paths in this table are relative to `packages/Persist/` in the local installation.

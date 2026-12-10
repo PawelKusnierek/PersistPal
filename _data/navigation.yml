@@ -8,36 +8,15 @@
       url: /about
       match: /about.html
       icon: /images/about.gif
-    - label: TibiaPal.com
-      url: https://tibiapal.com
+    - label: Discord
+      url: https://discord.gg/kusnier
       external: true
-      icon: /images/tibiapallogo.png
-    - label: YouTube Videos & Guides
+      # Blurple symbol from Discord's brand assets (https://discord.com/branding).
+      icon: /images/discord-icon.svg
+    - label: YouTube
       url: https://www.youtube.com/kusnierr
       external: true
       icon: /images/youtube-icon.png
-- title: Guides / References
-  items:
-    - label: Beginner's Guide & FAQ
-      url: /beginners-and-faq
-      match: /beginners-and-faq.html
-      icon: /images/beginner.gif
-    - label: Quest Spoilers
-      url: /quests
-      match: /quests.html
-      icon: /images/quests.png
-    - label: Profession Skilling Guide
-      url: /profession-guide
-      match: /profession-guide.html
-      icon: /images/shovel.gif
-    - label: Modifiers
-      url: /modifiers
-      match: /modifiers.html
-      icon: /images/modifiers.png
-    - label: Builds
-      url: /builds
-      match: /builds.html
-      icon: /images/builds.png
 - title: Tools
   items:
     - label: Interactive Map
@@ -48,3 +27,30 @@
       url: /planner
       match: /planner.html
       icon: /images/planner.png
+- title: Wiki & Guides
+  items:
+    - label: Beginner's Guide & FAQ
+      url: /beginners-and-faq
+      match: /beginners-and-faq.html
+      icon: /images/beginner.gif
+    - label: Quest Spoilers
+      url: /quests
+      match: /quests.html
+      icon: /images/quests.png
+    - label: Modifiers
+      url: /modifiers
+      match: /modifiers.html
+      icon: /images/modifiers.png
+    - label: Weapons
+      url: /weapons/
+      match: /weapons/
+      # Melee skill tab crop from PersistOnline_Screenshot_SkillTree.jpg in CipSoft's press kit.
+      icon: /images/weapons.png
+    - label: Builds
+      url: /builds
+      match: /builds.html
+      icon: /images/builds.png
+    - label: Profession Skilling Guide
+      url: /profession-guide
+      match: /profession-guide.html
+      icon: /images/shovel.gif

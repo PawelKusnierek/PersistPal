@@ -1,0 +1,7520 @@
+{
+  "clientVersion": "0.7.0.12",
+  "groups": [
+    {
+      "name": "Assault rifles",
+      "id": "assault-rifles",
+      "weapons": [
+        {
+          "id": "ak-15",
+          "name": "AK-15",
+          "improvised": false,
+          "baseDamage": 13.75,
+          "attackSpeed": null,
+          "fireRate": 300,
+          "range": "Medium",
+          "ammo": "7.62 Soviet",
+          "magazine": 30,
+          "reload": 2.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                12.375,
+                15.125
+              ],
+              "dps": [
+                61.875,
+                75.625
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                7.5,
+                30.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                15.4,
+                23.1
+              ],
+              "dps": [
+                77.0,
+                115.5
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                12.0,
+                34.5
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                23.1,
+                34.65
+              ],
+              "dps": [
+                115.5,
+                173.25
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                16.5,
+                39.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                34.65,
+                51.975
+              ],
+              "dps": [
+                173.25,
+                259.875
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                21.0,
+                43.5
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                51.975,
+                77.962
+              ],
+              "dps": [
+                259.875,
+                389.812
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                25.5,
+                48.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                77.962,
+                116.944
+              ],
+              "dps": [
+                389.812,
+                584.719
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                30.0,
+                52.5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ak-47",
+          "name": "AK-47",
+          "improvised": false,
+          "baseDamage": 14.25,
+          "attackSpeed": null,
+          "fireRate": 300,
+          "range": "Medium",
+          "ammo": "7.62 Soviet",
+          "magazine": 30,
+          "reload": 2.25,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                12.825,
+                15.675
+              ],
+              "dps": [
+                64.125,
+                78.375
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                7.5,
+                30.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                15.96,
+                23.94
+              ],
+              "dps": [
+                79.8,
+                119.7
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                12.0,
+                34.5
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                23.94,
+                35.91
+              ],
+              "dps": [
+                119.7,
+                179.55
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                16.5,
+                39.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                35.91,
+                53.865
+              ],
+              "dps": [
+                179.55,
+                269.325
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                21.0,
+                43.5
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                53.865,
+                80.797
+              ],
+              "dps": [
+                269.325,
+                403.987
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                25.5,
+                48.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                80.797,
+                121.196
+              ],
+              "dps": [
+                403.987,
+                605.981
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                30.0,
+                52.5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "famas",
+          "name": "FAMAS",
+          "improvised": false,
+          "baseDamage": 12.0,
+          "attackSpeed": null,
+          "fireRate": 375,
+          "range": "Medium",
+          "ammo": "5.56 NATO",
+          "magazine": 30,
+          "reload": 2.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                10.8,
+                13.2
+              ],
+              "dps": [
+                67.5,
+                82.5
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                7.5,
+                30.0
+              ],
+              "headshotDamage": [
+                7.5,
+                30.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                13.44,
+                20.16
+              ],
+              "dps": [
+                84.0,
+                126.0
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                12.0,
+                34.5
+              ],
+              "headshotDamage": [
+                12.0,
+                34.5
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                20.16,
+                30.24
+              ],
+              "dps": [
+                126.0,
+                189.0
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                16.5,
+                39.0
+              ],
+              "headshotDamage": [
+                16.5,
+                39.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                30.24,
+                45.36
+              ],
+              "dps": [
+                189.0,
+                283.5
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                21.0,
+                43.5
+              ],
+              "headshotDamage": [
+                21.0,
+                43.5
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                45.36,
+                68.04
+              ],
+              "dps": [
+                283.5,
+                425.25
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                25.5,
+                48.0
+              ],
+              "headshotDamage": [
+                25.5,
+                48.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                68.04,
+                102.06
+              ],
+              "dps": [
+                425.25,
+                637.875
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                30.0,
+                52.5
+              ],
+              "headshotDamage": [
+                30.0,
+                52.5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fn-scar",
+          "name": "FN SCAR",
+          "improvised": false,
+          "baseDamage": 11.25,
+          "attackSpeed": null,
+          "fireRate": 300,
+          "range": "Medium",
+          "ammo": "5.56 NATO",
+          "magazine": 30,
+          "reload": 1.75,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                10.125,
+                12.375
+              ],
+              "dps": [
+                50.625,
+                61.875
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                13.75,
+                55.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                12.6,
+                18.9
+              ],
+              "dps": [
+                63.0,
+                94.5
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                22.0,
+                63.25
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                18.9,
+                28.35
+              ],
+              "dps": [
+                94.5,
+                141.75
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                30.25,
+                71.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                28.35,
+                42.525
+              ],
+              "dps": [
+                141.75,
+                212.625
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                38.5,
+                79.75
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                42.525,
+                63.787
+              ],
+              "dps": [
+                212.625,
+                318.937
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                46.75,
+                88.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                63.788,
+                95.681
+              ],
+              "dps": [
+                318.937,
+                478.406
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                55.0,
+                96.25
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g36c",
+          "name": "G36C",
+          "improvised": false,
+          "baseDamage": 11.0,
+          "attackSpeed": null,
+          "fireRate": 300,
+          "range": "Medium",
+          "ammo": "5.56 NATO",
+          "magazine": 30,
+          "reload": 1.75,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                9.9,
+                12.1
+              ],
+              "dps": [
+                49.5,
+                60.5
+              ],
+              "critChance": [
+                8.75,
+                35.0
+              ],
+              "critDamage": [
+                16.25,
+                65.0
+              ],
+              "headshotDamage": [
+                7.5,
+                30.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                12.32,
+                18.48
+              ],
+              "dps": [
+                61.6,
+                92.4
+              ],
+              "critChance": [
+                14.0,
+                40.25
+              ],
+              "critDamage": [
+                26.0,
+                74.75
+              ],
+              "headshotDamage": [
+                12.0,
+                34.5
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                18.48,
+                27.72
+              ],
+              "dps": [
+                92.4,
+                138.6
+              ],
+              "critChance": [
+                19.25,
+                45.5
+              ],
+              "critDamage": [
+                35.75,
+                84.5
+              ],
+              "headshotDamage": [
+                16.5,
+                39.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                27.72,
+                41.58
+              ],
+              "dps": [
+                138.6,
+                207.9
+              ],
+              "critChance": [
+                24.5,
+                50.75
+              ],
+              "critDamage": [
+                45.5,
+                94.25
+              ],
+              "headshotDamage": [
+                21.0,
+                43.5
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                41.58,
+                62.37
+              ],
+              "dps": [
+                207.9,
+                311.85
+              ],
+              "critChance": [
+                29.75,
+                56.0
+              ],
+              "critDamage": [
+                55.25,
+                104.0
+              ],
+              "headshotDamage": [
+                25.5,
+                48.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                62.37,
+                93.555
+              ],
+              "dps": [
+                311.85,
+                467.775
+              ],
+              "critChance": [
+                35.0,
+                61.25
+              ],
+              "critDamage": [
+                65.0,
+                113.75
+              ],
+              "headshotDamage": [
+                30.0,
+                52.5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m4-carbine",
+          "name": "M4 Carbine",
+          "improvised": false,
+          "baseDamage": 12.0,
+          "attackSpeed": null,
+          "fireRate": 316,
+          "range": "Medium",
+          "ammo": "5.56 NATO",
+          "magazine": 30,
+          "reload": 1.3,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                10.8,
+                13.2
+              ],
+              "dps": [
+                56.842,
+                69.474
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                7.5,
+                30.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                13.44,
+                20.16
+              ],
+              "dps": [
+                70.737,
+                106.105
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                12.0,
+                34.5
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                20.16,
+                30.24
+              ],
+              "dps": [
+                106.105,
+                159.158
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                16.5,
+                39.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                30.24,
+                45.36
+              ],
+              "dps": [
+                159.158,
+                238.737
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                21.0,
+                43.5
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                45.36,
+                68.04
+              ],
+              "dps": [
+                238.737,
+                358.105
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                25.5,
+                48.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                68.04,
+                102.06
+              ],
+              "dps": [
+                358.105,
+                537.158
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                30.0,
+                52.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Axes",
+      "id": "axes",
+      "weapons": [
+        {
+          "id": "cleaver",
+          "name": "Cleaver",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "fire-axe",
+          "name": "Fire Axe",
+          "improvised": false,
+          "baseDamage": 60.0,
+          "attackSpeed": 1.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 4,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                54.0,
+                66.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                67.2,
+                100.8
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                100.8,
+                151.2
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                151.2,
+                226.8
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                226.8,
+                340.2
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                340.2,
+                510.3
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "makeshift-axe",
+          "name": "Makeshift Axe",
+          "improvised": false,
+          "baseDamage": 60.0,
+          "attackSpeed": 1.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 4,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                54.0,
+                66.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                67.2,
+                100.8
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                100.8,
+                151.2
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                151.2,
+                226.8
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                226.8,
+                340.2
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                340.2,
+                510.3
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "reinforced-makeshift-axe",
+          "name": "Reinforced Makeshift Axe",
+          "improvised": false,
+          "baseDamage": 60.0,
+          "attackSpeed": 1.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 4,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                54.0,
+                66.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                67.2,
+                100.8
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                100.8,
+                151.2
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                151.2,
+                226.8
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                226.8,
+                340.2
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                340.2,
+                510.3
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hammers",
+      "id": "hammers",
+      "weapons": [
+        {
+          "id": "claw-hammer",
+          "name": "Claw Hammer",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "mallet",
+          "name": "Mallet",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "sledgehammer",
+          "name": "Sledgehammer",
+          "improvised": false,
+          "baseDamage": 75.0,
+          "attackSpeed": 0.8,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 4,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                67.5,
+                82.5
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                5.0,
+                20.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                84.0,
+                126.0
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                8.0,
+                23.0
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                126.0,
+                189.0
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                11.0,
+                26.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                189.0,
+                283.5
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                14.0,
+                29.0
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                283.5,
+                425.25
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                17.0,
+                32.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                425.25,
+                637.875
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                20.0,
+                35.0
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Knives",
+      "id": "knives",
+      "weapons": [
+        {
+          "id": "butcher-s-knife",
+          "name": "Butcher's Knife",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "combat-knife",
+          "name": "Combat Knife",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "knuckle-knife",
+          "name": "Knuckle Knife",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "outdoor-knife",
+          "name": "Outdoor Knife",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "ranger-knife",
+          "name": "Ranger Knife",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "rusty-knife",
+          "name": "Rusty Knife",
+          "improvised": false,
+          "baseDamage": 27.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                24.3,
+                29.7
+              ],
+              "dps": [
+                48.6,
+                59.4
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                30.24,
+                45.36
+              ],
+              "dps": [
+                60.48,
+                90.72
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                45.36,
+                68.04
+              ],
+              "dps": [
+                90.72,
+                136.08
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                68.04,
+                102.06
+              ],
+              "dps": [
+                136.08,
+                204.12
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                102.06,
+                153.09
+              ],
+              "dps": [
+                204.12,
+                306.18
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                153.09,
+                229.635
+              ],
+              "dps": [
+                306.18,
+                459.27
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "steak-knife",
+          "name": "Steak Knife",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Machine guns",
+      "id": "machine-guns",
+      "weapons": [
+        {
+          "id": "fn-minimi",
+          "name": "FN Minimi",
+          "improvised": false,
+          "baseDamage": 9.0,
+          "attackSpeed": null,
+          "fireRate": 370,
+          "range": "Long",
+          "ammo": "5.56 NATO",
+          "magazine": 200,
+          "reload": 5.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                8.1,
+                9.9
+              ],
+              "dps": [
+                50.0,
+                61.111
+              ],
+              "critChance": [
+                5.0,
+                20.0
+              ],
+              "critDamage": [
+                15.0,
+                60.0
+              ],
+              "headshotDamage": [
+                3.75,
+                15.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                10.08,
+                15.12
+              ],
+              "dps": [
+                62.222,
+                93.333
+              ],
+              "critChance": [
+                8.0,
+                23.0
+              ],
+              "critDamage": [
+                24.0,
+                69.0
+              ],
+              "headshotDamage": [
+                6.0,
+                17.25
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                15.12,
+                22.68
+              ],
+              "dps": [
+                93.333,
+                140.0
+              ],
+              "critChance": [
+                11.0,
+                26.0
+              ],
+              "critDamage": [
+                33.0,
+                78.0
+              ],
+              "headshotDamage": [
+                8.25,
+                19.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                22.68,
+                34.02
+              ],
+              "dps": [
+                140.0,
+                210.0
+              ],
+              "critChance": [
+                14.0,
+                29.0
+              ],
+              "critDamage": [
+                42.0,
+                87.0
+              ],
+              "headshotDamage": [
+                10.5,
+                21.75
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                34.02,
+                51.03
+              ],
+              "dps": [
+                210.0,
+                315.0
+              ],
+              "critChance": [
+                17.0,
+                32.0
+              ],
+              "critDamage": [
+                51.0,
+                96.0
+              ],
+              "headshotDamage": [
+                12.75,
+                24.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                51.03,
+                76.545
+              ],
+              "dps": [
+                315.0,
+                472.5
+              ],
+              "critChance": [
+                20.0,
+                35.0
+              ],
+              "critDamage": [
+                60.0,
+                105.0
+              ],
+              "headshotDamage": [
+                15.0,
+                26.25
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m249",
+          "name": "M249",
+          "improvised": false,
+          "baseDamage": 9.0,
+          "attackSpeed": null,
+          "fireRate": 370,
+          "range": "Long",
+          "ammo": "5.56 NATO",
+          "magazine": 200,
+          "reload": 5.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                8.1,
+                9.9
+              ],
+              "dps": [
+                50.0,
+                61.111
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                10.08,
+                15.12
+              ],
+              "dps": [
+                62.222,
+                93.333
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                15.12,
+                22.68
+              ],
+              "dps": [
+                93.333,
+                140.0
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                22.68,
+                34.02
+              ],
+              "dps": [
+                140.0,
+                210.0
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                34.02,
+                51.03
+              ],
+              "dps": [
+                210.0,
+                315.0
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                51.03,
+                76.545
+              ],
+              "dps": [
+                315.0,
+                472.5
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mg3",
+          "name": "MG3",
+          "improvised": false,
+          "baseDamage": 11.0,
+          "attackSpeed": null,
+          "fireRate": 370,
+          "range": "Long",
+          "ammo": "7.62 NATO",
+          "magazine": 50,
+          "reload": 3.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                9.9,
+                12.1
+              ],
+              "dps": [
+                61.111,
+                74.691
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                7.5,
+                30.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                12.32,
+                18.48
+              ],
+              "dps": [
+                76.049,
+                114.074
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                12.0,
+                34.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                18.48,
+                27.72
+              ],
+              "dps": [
+                114.074,
+                171.111
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                16.5,
+                39.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                27.72,
+                41.58
+              ],
+              "dps": [
+                171.111,
+                256.667
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                21.0,
+                43.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                41.58,
+                62.37
+              ],
+              "dps": [
+                256.667,
+                385.0
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                25.5,
+                48.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                62.37,
+                93.555
+              ],
+              "dps": [
+                385.0,
+                577.5
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                30.0,
+                52.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pkm",
+          "name": "PKM",
+          "improvised": false,
+          "baseDamage": 10.0,
+          "attackSpeed": null,
+          "fireRate": 370,
+          "range": "Long",
+          "ammo": "7.62 R",
+          "magazine": 100,
+          "reload": 4.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                9.0,
+                11.0
+              ],
+              "dps": [
+                55.556,
+                67.901
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                11.2,
+                16.8
+              ],
+              "dps": [
+                69.136,
+                103.704
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                16.8,
+                25.2
+              ],
+              "dps": [
+                103.704,
+                155.556
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                25.2,
+                37.8
+              ],
+              "dps": [
+                155.556,
+                233.333
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                37.8,
+                56.7
+              ],
+              "dps": [
+                233.333,
+                350.0
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                56.7,
+                85.05
+              ],
+              "dps": [
+                350.0,
+                525.0
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pistols",
+      "id": "pistols",
+      "weapons": [
+        {
+          "id": "desert-eagle",
+          "name": "Desert Eagle",
+          "improvised": false,
+          "baseDamage": 42.0,
+          "attackSpeed": null,
+          "fireRate": 92,
+          "range": "Medium",
+          "ammo": ".50 AE",
+          "magazine": 7,
+          "reload": 2.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                37.8,
+                46.2
+              ],
+              "dps": [
+                58.154,
+                71.077
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                47.04,
+                70.56
+              ],
+              "dps": [
+                72.369,
+                108.554
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                70.56,
+                105.84
+              ],
+              "dps": [
+                108.554,
+                162.831
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                105.84,
+                158.76
+              ],
+              "dps": [
+                162.831,
+                244.246
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                158.76,
+                238.14
+              ],
+              "dps": [
+                244.246,
+                366.369
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                238.14,
+                357.21
+              ],
+              "dps": [
+                366.369,
+                549.554
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glock-17",
+          "name": "Glock 17",
+          "improvised": false,
+          "baseDamage": 33.0,
+          "attackSpeed": null,
+          "fireRate": 120,
+          "range": "Medium",
+          "ammo": "9mm Parabellum",
+          "magazine": 17,
+          "reload": 3.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                29.7,
+                36.3
+              ],
+              "dps": [
+                59.4,
+                72.6
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                36.96,
+                55.44
+              ],
+              "dps": [
+                73.92,
+                110.88
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                55.44,
+                83.16
+              ],
+              "dps": [
+                110.88,
+                166.32
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                83.16,
+                124.74
+              ],
+              "dps": [
+                166.32,
+                249.48
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                124.74,
+                187.11
+              ],
+              "dps": [
+                249.48,
+                374.22
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                187.11,
+                280.665
+              ],
+              "dps": [
+                374.22,
+                561.33
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1911",
+          "name": "M1911",
+          "improvised": false,
+          "baseDamage": 35.0,
+          "attackSpeed": null,
+          "fireRate": 120,
+          "range": "Medium",
+          "ammo": ".45 ACP",
+          "magazine": 8,
+          "reload": 2.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                31.5,
+                38.5
+              ],
+              "dps": [
+                63.0,
+                77.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                39.2,
+                58.8
+              ],
+              "dps": [
+                78.4,
+                117.6
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                58.8,
+                88.2
+              ],
+              "dps": [
+                117.6,
+                176.4
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                88.2,
+                132.3
+              ],
+              "dps": [
+                176.4,
+                264.6
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                132.3,
+                198.45
+              ],
+              "dps": [
+                264.6,
+                396.9
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                198.45,
+                297.675
+              ],
+              "dps": [
+                396.9,
+                595.35
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ruger-lcp-ii",
+          "name": "Ruger LCP II",
+          "improvised": false,
+          "baseDamage": 35.0,
+          "attackSpeed": null,
+          "fireRate": 120,
+          "range": "Medium",
+          "ammo": ".22 LR",
+          "magazine": 10,
+          "reload": 3.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                31.5,
+                38.5
+              ],
+              "dps": [
+                63.0,
+                77.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                39.2,
+                58.8
+              ],
+              "dps": [
+                78.4,
+                117.6
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                58.8,
+                88.2
+              ],
+              "dps": [
+                117.6,
+                176.4
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                88.2,
+                132.3
+              ],
+              "dps": [
+                176.4,
+                264.6
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                132.3,
+                198.45
+              ],
+              "dps": [
+                264.6,
+                396.9
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                198.45,
+                297.675
+              ],
+              "dps": [
+                396.9,
+                595.35
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Revolvers",
+      "id": "revolvers",
+      "weapons": [
+        {
+          "id": "colt-anaconda",
+          "name": "Colt Anaconda",
+          "improvised": false,
+          "baseDamage": 70.0,
+          "attackSpeed": null,
+          "fireRate": 40,
+          "range": "Medium",
+          "ammo": ".44 Magnum",
+          "magazine": 6,
+          "reload": 4.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                63.0,
+                77.0
+              ],
+              "dps": [
+                42.0,
+                51.333
+              ],
+              "critChance": [
+                7.5,
+                30.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                78.4,
+                117.6
+              ],
+              "dps": [
+                52.267,
+                78.4
+              ],
+              "critChance": [
+                12.0,
+                34.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                117.6,
+                176.4
+              ],
+              "dps": [
+                78.4,
+                117.6
+              ],
+              "critChance": [
+                16.5,
+                39.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                176.4,
+                264.6
+              ],
+              "dps": [
+                117.6,
+                176.4
+              ],
+              "critChance": [
+                21.0,
+                43.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                264.6,
+                396.9
+              ],
+              "dps": [
+                176.4,
+                264.6
+              ],
+              "critChance": [
+                25.5,
+                48.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                396.9,
+                595.35
+              ],
+              "dps": [
+                264.6,
+                396.9
+              ],
+              "critChance": [
+                30.0,
+                52.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m206",
+          "name": "M206",
+          "improvised": false,
+          "baseDamage": 55.0,
+          "attackSpeed": null,
+          "fireRate": 50,
+          "range": "Medium",
+          "ammo": ".38 Special",
+          "magazine": 6,
+          "reload": 3.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                49.5,
+                60.5
+              ],
+              "dps": [
+                41.25,
+                50.417
+              ],
+              "critChance": [
+                7.5,
+                30.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                61.6,
+                92.4
+              ],
+              "dps": [
+                51.333,
+                77.0
+              ],
+              "critChance": [
+                12.0,
+                34.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                92.4,
+                138.6
+              ],
+              "dps": [
+                77.0,
+                115.5
+              ],
+              "critChance": [
+                16.5,
+                39.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                138.6,
+                207.9
+              ],
+              "dps": [
+                115.5,
+                173.25
+              ],
+              "critChance": [
+                21.0,
+                43.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                207.9,
+                311.85
+              ],
+              "dps": [
+                173.25,
+                259.875
+              ],
+              "critChance": [
+                25.5,
+                48.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                311.85,
+                467.775
+              ],
+              "dps": [
+                259.875,
+                389.812
+              ],
+              "critChance": [
+                30.0,
+                52.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "raging-bull",
+          "name": "Raging Bull",
+          "improvised": false,
+          "baseDamage": 70.0,
+          "attackSpeed": null,
+          "fireRate": 40,
+          "range": "Medium",
+          "ammo": ".44 Magnum",
+          "magazine": 6,
+          "reload": 4.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                63.0,
+                77.0
+              ],
+              "dps": [
+                42.0,
+                51.333
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                8.75,
+                35.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                78.4,
+                117.6
+              ],
+              "dps": [
+                52.267,
+                78.4
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                14.0,
+                40.25
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                117.6,
+                176.4
+              ],
+              "dps": [
+                78.4,
+                117.6
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                19.25,
+                45.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                176.4,
+                264.6
+              ],
+              "dps": [
+                117.6,
+                176.4
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                24.5,
+                50.75
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                264.6,
+                396.9
+              ],
+              "dps": [
+                176.4,
+                264.6
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                29.75,
+                56.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                396.9,
+                595.35
+              ],
+              "dps": [
+                264.6,
+                396.9
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                35.0,
+                61.25
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s-w-model-10",
+          "name": "S&W Model 10",
+          "improvised": false,
+          "baseDamage": 55.0,
+          "attackSpeed": null,
+          "fireRate": 50,
+          "range": "Medium",
+          "ammo": ".38 Special",
+          "magazine": 6,
+          "reload": 3.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                49.5,
+                60.5
+              ],
+              "dps": [
+                41.25,
+                50.417
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                8.75,
+                35.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                61.6,
+                92.4
+              ],
+              "dps": [
+                51.333,
+                77.0
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                14.0,
+                40.25
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                92.4,
+                138.6
+              ],
+              "dps": [
+                77.0,
+                115.5
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                19.25,
+                45.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                138.6,
+                207.9
+              ],
+              "dps": [
+                115.5,
+                173.25
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                24.5,
+                50.75
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                207.9,
+                311.85
+              ],
+              "dps": [
+                173.25,
+                259.875
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                29.75,
+                56.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                311.85,
+                467.775
+              ],
+              "dps": [
+                259.875,
+                389.812
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                35.0,
+                61.25
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rifles",
+      "id": "rifles",
+      "weapons": [
+        {
+          "id": "mk-14-ebr",
+          "name": "Mk 14 EBR",
+          "improvised": false,
+          "baseDamage": 25.0,
+          "attackSpeed": null,
+          "fireRate": 100,
+          "range": "Very Long",
+          "ammo": "7.62 NATO",
+          "magazine": 20,
+          "reload": 3.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                22.5,
+                27.5
+              ],
+              "dps": [
+                37.5,
+                45.833
+              ],
+              "critChance": [
+                5.0,
+                20.0
+              ],
+              "critDamage": [
+                22.5,
+                90.0
+              ],
+              "headshotDamage": [
+                18.75,
+                75.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                28.0,
+                42.0
+              ],
+              "dps": [
+                46.667,
+                70.0
+              ],
+              "critChance": [
+                8.0,
+                23.0
+              ],
+              "critDamage": [
+                36.0,
+                103.5
+              ],
+              "headshotDamage": [
+                30.0,
+                86.25
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                42.0,
+                63.0
+              ],
+              "dps": [
+                70.0,
+                105.0
+              ],
+              "critChance": [
+                11.0,
+                26.0
+              ],
+              "critDamage": [
+                49.5,
+                117.0
+              ],
+              "headshotDamage": [
+                41.25,
+                97.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                63.0,
+                94.5
+              ],
+              "dps": [
+                105.0,
+                157.5
+              ],
+              "critChance": [
+                14.0,
+                29.0
+              ],
+              "critDamage": [
+                63.0,
+                130.5
+              ],
+              "headshotDamage": [
+                52.5,
+                108.75
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                94.5,
+                141.75
+              ],
+              "dps": [
+                157.5,
+                236.25
+              ],
+              "critChance": [
+                17.0,
+                32.0
+              ],
+              "critDamage": [
+                76.5,
+                144.0
+              ],
+              "headshotDamage": [
+                63.75,
+                120.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                141.75,
+                212.625
+              ],
+              "dps": [
+                236.25,
+                354.375
+              ],
+              "critChance": [
+                20.0,
+                35.0
+              ],
+              "critDamage": [
+                90.0,
+                157.5
+              ],
+              "headshotDamage": [
+                75.0,
+                131.25
+              ]
+            }
+          ]
+        },
+        {
+          "id": "svd",
+          "name": "SVD",
+          "improvised": false,
+          "baseDamage": 20.0,
+          "attackSpeed": null,
+          "fireRate": 150,
+          "range": "Very Long",
+          "ammo": "7.62 R",
+          "magazine": 10,
+          "reload": 2.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                18.0,
+                22.0
+              ],
+              "dps": [
+                45.0,
+                55.0
+              ],
+              "critChance": [
+                5.0,
+                20.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                22.5,
+                90.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                22.4,
+                33.6
+              ],
+              "dps": [
+                56.0,
+                84.0
+              ],
+              "critChance": [
+                8.0,
+                23.0
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                36.0,
+                103.5
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                84.0,
+                126.0
+              ],
+              "critChance": [
+                11.0,
+                26.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                49.5,
+                117.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                126.0,
+                189.0
+              ],
+              "critChance": [
+                14.0,
+                29.0
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                63.0,
+                130.5
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                189.0,
+                283.5
+              ],
+              "critChance": [
+                17.0,
+                32.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                76.5,
+                144.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                283.5,
+                425.25
+              ],
+              "critChance": [
+                20.0,
+                35.0
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                90.0,
+                157.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shotguns",
+      "id": "shotguns",
+      "weapons": [
+        {
+          "id": "m37",
+          "name": "M37",
+          "improvised": false,
+          "baseDamage": 120.0,
+          "attackSpeed": null,
+          "fireRate": 35,
+          "range": "Very Short",
+          "ammo": "12 Gauge",
+          "magazine": 5,
+          "reload": 4.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                108.0,
+                132.0
+              ],
+              "dps": [
+                63.529,
+                77.647
+              ],
+              "critChance": [
+                6.25,
+                25.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                134.4,
+                201.6
+              ],
+              "dps": [
+                79.059,
+                118.588
+              ],
+              "critChance": [
+                10.0,
+                28.75
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                201.6,
+                302.4
+              ],
+              "dps": [
+                118.588,
+                177.882
+              ],
+              "critChance": [
+                13.75,
+                32.5
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                302.4,
+                453.6
+              ],
+              "dps": [
+                177.882,
+                266.824
+              ],
+              "critChance": [
+                17.5,
+                36.25
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                453.6,
+                680.4
+              ],
+              "dps": [
+                266.824,
+                400.235
+              ],
+              "critChance": [
+                21.25,
+                40.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                680.4,
+                1020.6
+              ],
+              "dps": [
+                400.235,
+                600.353
+              ],
+              "critChance": [
+                25.0,
+                43.75
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m500",
+          "name": "M500",
+          "improvised": false,
+          "baseDamage": 110.0,
+          "attackSpeed": null,
+          "fireRate": 30,
+          "range": "Very Short",
+          "ammo": "12 Gauge",
+          "magazine": 8,
+          "reload": 4.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                99.0,
+                121.0
+              ],
+              "dps": [
+                49.5,
+                60.5
+              ],
+              "critChance": [
+                10.0,
+                40.0
+              ],
+              "critDamage": [
+                20.0,
+                80.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                123.2,
+                184.8
+              ],
+              "dps": [
+                61.6,
+                92.4
+              ],
+              "critChance": [
+                16.0,
+                46.0
+              ],
+              "critDamage": [
+                32.0,
+                92.0
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                184.8,
+                277.2
+              ],
+              "dps": [
+                92.4,
+                138.6
+              ],
+              "critChance": [
+                22.0,
+                52.0
+              ],
+              "critDamage": [
+                44.0,
+                104.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                277.2,
+                415.8
+              ],
+              "dps": [
+                138.6,
+                207.9
+              ],
+              "critChance": [
+                28.0,
+                58.0
+              ],
+              "critDamage": [
+                56.0,
+                116.0
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                415.8,
+                623.7
+              ],
+              "dps": [
+                207.9,
+                311.85
+              ],
+              "critChance": [
+                34.0,
+                64.0
+              ],
+              "critDamage": [
+                68.0,
+                128.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                623.7,
+                935.55
+              ],
+              "dps": [
+                311.85,
+                467.775
+              ],
+              "critChance": [
+                40.0,
+                70.0
+              ],
+              "critDamage": [
+                80.0,
+                140.0
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "model-1883",
+          "name": "Model 1883",
+          "improvised": false,
+          "baseDamage": 75.0,
+          "attackSpeed": null,
+          "fireRate": 75,
+          "range": "Very Short",
+          "ammo": "8 Gauge",
+          "magazine": 2,
+          "reload": 1.6,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                67.5,
+                82.5
+              ],
+              "dps": [
+                84.375,
+                103.125
+              ],
+              "critChance": [
+                5.0,
+                20.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                5.0,
+                20.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                84.0,
+                126.0
+              ],
+              "dps": [
+                105.0,
+                157.5
+              ],
+              "critChance": [
+                8.0,
+                23.0
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                8.0,
+                23.0
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                126.0,
+                189.0
+              ],
+              "dps": [
+                157.5,
+                236.25
+              ],
+              "critChance": [
+                11.0,
+                26.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                11.0,
+                26.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                189.0,
+                283.5
+              ],
+              "dps": [
+                236.25,
+                354.375
+              ],
+              "critChance": [
+                14.0,
+                29.0
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                14.0,
+                29.0
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                283.5,
+                425.25
+              ],
+              "dps": [
+                354.375,
+                531.562
+              ],
+              "critChance": [
+                17.0,
+                32.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                17.0,
+                32.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                425.25,
+                637.875
+              ],
+              "dps": [
+                531.562,
+                797.344
+              ],
+              "critChance": [
+                20.0,
+                35.0
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                20.0,
+                35.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spas-12",
+          "name": "SPAS-12",
+          "improvised": false,
+          "baseDamage": 110.0,
+          "attackSpeed": null,
+          "fireRate": 30,
+          "range": "Very Short",
+          "ammo": "12 Gauge",
+          "magazine": 8,
+          "reload": 4.0,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                99.0,
+                121.0
+              ],
+              "dps": [
+                49.5,
+                60.5
+              ],
+              "critChance": [
+                6.25,
+                25.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": [
+                10.0,
+                40.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                123.2,
+                184.8
+              ],
+              "dps": [
+                61.6,
+                92.4
+              ],
+              "critChance": [
+                10.0,
+                28.75
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": [
+                16.0,
+                46.0
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                184.8,
+                277.2
+              ],
+              "dps": [
+                92.4,
+                138.6
+              ],
+              "critChance": [
+                13.75,
+                32.5
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": [
+                22.0,
+                52.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                277.2,
+                415.8
+              ],
+              "dps": [
+                138.6,
+                207.9
+              ],
+              "critChance": [
+                17.5,
+                36.25
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": [
+                28.0,
+                58.0
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                415.8,
+                623.7
+              ],
+              "dps": [
+                207.9,
+                311.85
+              ],
+              "critChance": [
+                21.25,
+                40.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": [
+                34.0,
+                64.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                623.7,
+                935.55
+              ],
+              "dps": [
+                311.85,
+                467.775
+              ],
+              "critChance": [
+                25.0,
+                43.75
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": [
+                40.0,
+                70.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Submachine guns",
+      "id": "submachine-guns",
+      "weapons": [
+        {
+          "id": "fn-p90",
+          "name": "FN P90",
+          "improvised": false,
+          "baseDamage": 9.0,
+          "attackSpeed": null,
+          "fireRate": 462,
+          "range": "Short",
+          "ammo": "FN 5.7",
+          "magazine": 50,
+          "reload": 3.6,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                8.1,
+                9.9
+              ],
+              "dps": [
+                62.308,
+                76.154
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                6.25,
+                25.0
+              ],
+              "headshotDamage": [
+                10.0,
+                40.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                10.08,
+                15.12
+              ],
+              "dps": [
+                77.538,
+                116.308
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                10.0,
+                28.75
+              ],
+              "headshotDamage": [
+                16.0,
+                46.0
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                15.12,
+                22.68
+              ],
+              "dps": [
+                116.308,
+                174.462
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                13.75,
+                32.5
+              ],
+              "headshotDamage": [
+                22.0,
+                52.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                22.68,
+                34.02
+              ],
+              "dps": [
+                174.462,
+                261.692
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                17.5,
+                36.25
+              ],
+              "headshotDamage": [
+                28.0,
+                58.0
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                34.02,
+                51.03
+              ],
+              "dps": [
+                261.692,
+                392.538
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                21.25,
+                40.0
+              ],
+              "headshotDamage": [
+                34.0,
+                64.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                51.03,
+                76.545
+              ],
+              "dps": [
+                392.538,
+                588.808
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                25.0,
+                43.75
+              ],
+              "headshotDamage": [
+                40.0,
+                70.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kriss-vector",
+          "name": "KRISS Vector",
+          "improvised": false,
+          "baseDamage": 8.0,
+          "attackSpeed": null,
+          "fireRate": 600,
+          "range": "Short",
+          "ammo": ".45 ACP",
+          "magazine": 30,
+          "reload": 2.2,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                7.2,
+                8.8
+              ],
+              "dps": [
+                72.0,
+                88.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                8.96,
+                13.44
+              ],
+              "dps": [
+                89.6,
+                134.4
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                13.44,
+                20.16
+              ],
+              "dps": [
+                134.4,
+                201.6
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                20.16,
+                30.24
+              ],
+              "dps": [
+                201.6,
+                302.4
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                30.24,
+                45.36
+              ],
+              "dps": [
+                302.4,
+                453.6
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                45.36,
+                68.04
+              ],
+              "dps": [
+                453.6,
+                680.4
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1928",
+          "name": "M1928",
+          "improvised": false,
+          "baseDamage": 11.0,
+          "attackSpeed": null,
+          "fireRate": 400,
+          "range": "Short",
+          "ammo": ".45 ACP",
+          "magazine": 50,
+          "reload": 3.6,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                9.9,
+                12.1
+              ],
+              "dps": [
+                66.0,
+                80.667
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                12.32,
+                18.48
+              ],
+              "dps": [
+                82.133,
+                123.2
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                18.48,
+                27.72
+              ],
+              "dps": [
+                123.2,
+                184.8
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                27.72,
+                41.58
+              ],
+              "dps": [
+                184.8,
+                277.2
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                41.58,
+                62.37
+              ],
+              "dps": [
+                277.2,
+                415.8
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                62.37,
+                93.555
+              ],
+              "dps": [
+                415.8,
+                623.7
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mac-10",
+          "name": "MAC-10",
+          "improvised": false,
+          "baseDamage": 10.0,
+          "attackSpeed": null,
+          "fireRate": 480,
+          "range": "Short",
+          "ammo": ".45 ACP",
+          "magazine": 30,
+          "reload": 2.8,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                9.0,
+                11.0
+              ],
+              "dps": [
+                72.0,
+                88.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                12.5,
+                50.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                11.2,
+                16.8
+              ],
+              "dps": [
+                89.6,
+                134.4
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                20.0,
+                57.5
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                16.8,
+                25.2
+              ],
+              "dps": [
+                134.4,
+                201.6
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                27.5,
+                65.0
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                25.2,
+                37.8
+              ],
+              "dps": [
+                201.6,
+                302.4
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                35.0,
+                72.5
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                37.8,
+                56.7
+              ],
+              "dps": [
+                302.4,
+                453.6
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                42.5,
+                80.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                56.7,
+                85.05
+              ],
+              "dps": [
+                453.6,
+                680.4
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                50.0,
+                87.5
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mp5k",
+          "name": "MP5K",
+          "improvised": false,
+          "baseDamage": 9.0,
+          "attackSpeed": null,
+          "fireRate": 480,
+          "range": "Short",
+          "ammo": "9mm Parabellum",
+          "magazine": 30,
+          "reload": 2.8,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                8.1,
+                9.9
+              ],
+              "dps": [
+                64.8,
+                79.2
+              ],
+              "critChance": [
+                5.0,
+                20.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": [
+                6.25,
+                25.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                10.08,
+                15.12
+              ],
+              "dps": [
+                80.64,
+                120.96
+              ],
+              "critChance": [
+                8.0,
+                23.0
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": [
+                10.0,
+                28.75
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                15.12,
+                22.68
+              ],
+              "dps": [
+                120.96,
+                181.44
+              ],
+              "critChance": [
+                11.0,
+                26.0
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": [
+                13.75,
+                32.5
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                22.68,
+                34.02
+              ],
+              "dps": [
+                181.44,
+                272.16
+              ],
+              "critChance": [
+                14.0,
+                29.0
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": [
+                17.5,
+                36.25
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                34.02,
+                51.03
+              ],
+              "dps": [
+                272.16,
+                408.24
+              ],
+              "critChance": [
+                17.0,
+                32.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": [
+                21.25,
+                40.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                51.03,
+                76.545
+              ],
+              "dps": [
+                408.24,
+                612.36
+              ],
+              "critChance": [
+                20.0,
+                35.0
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": [
+                25.0,
+                43.75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mp7",
+          "name": "MP7",
+          "improvised": false,
+          "baseDamage": 10.0,
+          "attackSpeed": null,
+          "fireRate": 545,
+          "range": "Short",
+          "ammo": "HK 4.6",
+          "magazine": 30,
+          "reload": 2.8,
+          "targets": null,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                9.0,
+                11.0
+              ],
+              "dps": [
+                81.818,
+                100.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                6.25,
+                25.0
+              ],
+              "headshotDamage": [
+                5.0,
+                20.0
+              ]
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                11.2,
+                16.8
+              ],
+              "dps": [
+                101.818,
+                152.727
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                10.0,
+                28.75
+              ],
+              "headshotDamage": [
+                8.0,
+                23.0
+              ]
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                16.8,
+                25.2
+              ],
+              "dps": [
+                152.727,
+                229.091
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                13.75,
+                32.5
+              ],
+              "headshotDamage": [
+                11.0,
+                26.0
+              ]
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                25.2,
+                37.8
+              ],
+              "dps": [
+                229.091,
+                343.636
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                17.5,
+                36.25
+              ],
+              "headshotDamage": [
+                14.0,
+                29.0
+              ]
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                37.8,
+                56.7
+              ],
+              "dps": [
+                343.636,
+                515.455
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                21.25,
+                40.0
+              ],
+              "headshotDamage": [
+                17.0,
+                32.0
+              ]
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                56.7,
+                85.05
+              ],
+              "dps": [
+                515.455,
+                773.182
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                25.0,
+                43.75
+              ],
+              "headshotDamage": [
+                20.0,
+                35.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Swords",
+      "id": "swords",
+      "weapons": [
+        {
+          "id": "bushwhacker",
+          "name": "Bushwhacker",
+          "improvised": false,
+          "baseDamage": 60.0,
+          "attackSpeed": 1.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 4,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                54.0,
+                66.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                67.2,
+                100.8
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                100.8,
+                151.2
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                151.2,
+                226.8
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                226.8,
+                340.2
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                340.2,
+                510.3
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "katana",
+          "name": "Katana",
+          "improvised": false,
+          "baseDamage": 48.0,
+          "attackSpeed": 1.25,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 4,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                43.2,
+                52.8
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                53.76,
+                80.64
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                80.64,
+                120.96
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                120.96,
+                181.44
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                181.44,
+                272.16
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                272.16,
+                408.24
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "machete",
+          "name": "Machete",
+          "improvised": false,
+          "baseDamage": 60.0,
+          "attackSpeed": 1.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 4,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                54.0,
+                66.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                3.75,
+                15.0
+              ],
+              "critDamage": [
+                18.75,
+                75.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                67.2,
+                100.8
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                6.0,
+                17.25
+              ],
+              "critDamage": [
+                30.0,
+                86.25
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                100.8,
+                151.2
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                8.25,
+                19.5
+              ],
+              "critDamage": [
+                41.25,
+                97.5
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                151.2,
+                226.8
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                10.5,
+                21.75
+              ],
+              "critDamage": [
+                52.5,
+                108.75
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                226.8,
+                340.2
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                12.75,
+                24.0
+              ],
+              "critDamage": [
+                63.75,
+                120.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                340.2,
+                510.3
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                15.0,
+                26.25
+              ],
+              "critDamage": [
+                75.0,
+                131.25
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "rusty-bushwhacker",
+          "name": "Rusty Bushwhacker",
+          "improvised": false,
+          "baseDamage": 27.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                24.3,
+                29.7
+              ],
+              "dps": [
+                48.6,
+                59.4
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                30.24,
+                45.36
+              ],
+              "dps": [
+                60.48,
+                90.72
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                45.36,
+                68.04
+              ],
+              "dps": [
+                90.72,
+                136.08
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                68.04,
+                102.06
+              ],
+              "dps": [
+                136.08,
+                204.12
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                102.06,
+                153.09
+              ],
+              "dps": [
+                204.12,
+                306.18
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                153.09,
+                229.635
+              ],
+              "dps": [
+                306.18,
+                459.27
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        },
+        {
+          "id": "wakizashi",
+          "name": "Wakizashi",
+          "improvised": false,
+          "baseDamage": 30.0,
+          "attackSpeed": 2.0,
+          "fireRate": null,
+          "range": null,
+          "ammo": null,
+          "magazine": null,
+          "reload": null,
+          "targets": 3,
+          "rolls": [
+            {
+              "quality": "Poor",
+              "key": "poor",
+              "damage": [
+                27.0,
+                33.0
+              ],
+              "dps": [
+                54.0,
+                66.0
+              ],
+              "critChance": [
+                2.5,
+                10.0
+              ],
+              "critDamage": [
+                25.0,
+                100.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Common",
+              "key": "common",
+              "damage": [
+                33.6,
+                50.4
+              ],
+              "dps": [
+                67.2,
+                100.8
+              ],
+              "critChance": [
+                4.0,
+                11.5
+              ],
+              "critDamage": [
+                40.0,
+                115.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Good",
+              "key": "good",
+              "damage": [
+                50.4,
+                75.6
+              ],
+              "dps": [
+                100.8,
+                151.2
+              ],
+              "critChance": [
+                5.5,
+                13.0
+              ],
+              "critDamage": [
+                55.0,
+                130.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Remarkable",
+              "key": "remarkable",
+              "damage": [
+                75.6,
+                113.4
+              ],
+              "dps": [
+                151.2,
+                226.8
+              ],
+              "critChance": [
+                7.0,
+                14.5
+              ],
+              "critDamage": [
+                70.0,
+                145.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Excellent",
+              "key": "excellent",
+              "damage": [
+                113.4,
+                170.1
+              ],
+              "dps": [
+                226.8,
+                340.2
+              ],
+              "critChance": [
+                8.5,
+                16.0
+              ],
+              "critDamage": [
+                85.0,
+                160.0
+              ],
+              "headshotDamage": null
+            },
+            {
+              "quality": "Superior",
+              "key": "superior",
+              "damage": [
+                170.1,
+                255.15
+              ],
+              "dps": [
+                340.2,
+                510.3
+              ],
+              "critChance": [
+                10.0,
+                17.5
+              ],
+              "critDamage": [
+                100.0,
+                175.0
+              ],
+              "headshotDamage": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

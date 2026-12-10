@@ -1,0 +1,296 @@
+{
+  "ak-15": {
+    "width": 384,
+    "height": 113,
+    "clientSha256": "9f8f910e2c090bd01956652f14820c81d9ff54a887cdc33421110086d7759c30",
+    "imageSha256": "7455714cb6fcaffd4a16767967c53f9c77657bd002e86c16940e616c3f79b481"
+  },
+  "ak-47": {
+    "width": 384,
+    "height": 134,
+    "clientSha256": "6329a275eb168c5e13f28d254f9cb13a96c935b9f5a35ab21153771d32b5e8e6",
+    "imageSha256": "0a5a6f213dfbd36ca56ccd307e76faccde1d5d45d39445ba6f9d5f2b807ac29b"
+  },
+  "bushwhacker": {
+    "width": 384,
+    "height": 80,
+    "clientSha256": "2ee9b6a128d0634974105022e37474f912f7aeed20179126b5be43e8181ede94",
+    "imageSha256": "8fb11216fa78af9b226bf004b8ff78f6c4e3fe8fc777ce74b4b3782bef5f0fa0"
+  },
+  "butcher-s-knife": {
+    "width": 364,
+    "height": 108,
+    "clientSha256": "2ddb53a57bf9e8d15917936630b913c7cde340e366872f377a98416ae9f05de8",
+    "imageSha256": "51ea3051d3647832078b7ef2845dd623f216287229fec10b571f5c3204104b83"
+  },
+  "claw-hammer": {
+    "width": 189,
+    "height": 192,
+    "clientSha256": "7e07bc26daada88d95f4f25799c0f6743a7133bb7ad9c782b9b7c59dd366d7db",
+    "imageSha256": "8c90bb71876c73551a72ce40d0e9042c755cf51ddd0e73fd576dd4263f1436fe"
+  },
+  "cleaver": {
+    "width": 206,
+    "height": 192,
+    "clientSha256": "21ece397caa65bab9880821879a57256e9712681222372f1216db24db692f546",
+    "imageSha256": "f861ef5fcfbedbc0d6dd582b2fb053806def3cad3b1bee16e125f06a95f04910"
+  },
+  "colt-anaconda": {
+    "width": 360,
+    "height": 192,
+    "clientSha256": "f7783c129ff2379927d87d0d957ded00fd2669961cd0605e18d7f4088de39245",
+    "imageSha256": "2154a4cb949fd397da620a7fbdda06e9e235f5cf21ccc3ace1a943af54e8335e"
+  },
+  "combat-knife": {
+    "width": 235,
+    "height": 92,
+    "clientSha256": "f68a5082ac14a1307f00b944579bdfb16a6e646d6310ca8ef7481d1a7a541f3e",
+    "imageSha256": "b6797e31659418ce6d4d26b9d1473c7e0d5263fc09cd4a55317835ff45a28f0b"
+  },
+  "desert-eagle": {
+    "width": 337,
+    "height": 192,
+    "clientSha256": "12bf5836d8002e5802e059d35c9e77413e3622054a54868eb1bb1fffc086f405",
+    "imageSha256": "adf61f1f635e0867fc89887faf02e53303cced22847d828f2f11de902129b14a"
+  },
+  "famas": {
+    "width": 384,
+    "height": 166,
+    "clientSha256": "90a0c0552206955c9658017110a4e0174268ced22c1a44e140d103d6facac3b2",
+    "imageSha256": "ba771275eb25ce68b61522c532c7b27ae671535bd3bb912cbf90f214e32d4225"
+  },
+  "fire-axe": {
+    "width": 384,
+    "height": 180,
+    "clientSha256": "187219e4840efaa634e278305ecf8be8859b9540676429d08f239ce272d6f2ea",
+    "imageSha256": "07abff45d44259d8ce8d87aea791947c3976e3c7afa8ff2d5819aa03a418c948"
+  },
+  "fn-minimi": {
+    "width": 384,
+    "height": 137,
+    "clientSha256": "d323eea0b78d05caca2146b4d43c47bc785de730730d1670bf8706bfabd9bf8a",
+    "imageSha256": "dc223c5bab12712b8bdcd20294ff94842af88f537f102e3fe4b489da07c8317c"
+  },
+  "fn-p90": {
+    "width": 355,
+    "height": 160,
+    "clientSha256": "3f143b3a7b3c96c3dc8f94efaf4576cbb293f1c3865cad8da40dad80fefe5f48",
+    "imageSha256": "12d3a86c060e1ce8a1796d3229bf2b16041f9f8dbc5d9aa78afa3a3108ce26ae"
+  },
+  "fn-scar": {
+    "width": 384,
+    "height": 137,
+    "clientSha256": "8267b652edd776859f03fbd9df322e7d33f301e09b2c728c671b562a800bb109",
+    "imageSha256": "874bfd08d369edfabac1be3d3f89f808ef5e824f6465545d0c0cd1629ee1c6de"
+  },
+  "g36c": {
+    "width": 384,
+    "height": 165,
+    "clientSha256": "c41329b54b72567b6278716235fc0fc426009feff188a7fd548b6ccfcb2a7944",
+    "imageSha256": "41c0a86a58af2351fd3ed0ca2caa0c1525ed994c18bf6301aeb8dade966a394f"
+  },
+  "glock-17": {
+    "width": 231,
+    "height": 156,
+    "clientSha256": "f8384e6e6c6aaa883be07148a839ea6b3d06069c5310dabf2efbbdae256645bb",
+    "imageSha256": "9ee4b5bfb5ccc9bc9dfd8536b8079a9fbc855d5d6187e8660ff36fd66c37cefb"
+  },
+  "katana": {
+    "width": 384,
+    "height": 142,
+    "clientSha256": "1208bc40be6b1748cf7e9ea76c0f29b202325b67bfac22b6e0fcd972c43a854d",
+    "imageSha256": "ccafd79253deb51c3c51e33da982d7be8d1fc5932c2c25e36e4d4fed479e0005"
+  },
+  "knuckle-knife": {
+    "width": 348,
+    "height": 127,
+    "clientSha256": "ddb416cee9a8fae1f1fed1b7a43f2a413da4c374c80744550db8fd668e31ac63",
+    "imageSha256": "bd0710b9eccef5c710bc93b374bd6d7ce9cfad4a0ea71ee31734018eb8825594"
+  },
+  "kriss-vector": {
+    "width": 305,
+    "height": 192,
+    "clientSha256": "d27f43ed41e9cf65f09cfa83ae8384fc32f48b2df4016fc1dabb872db146f9ad",
+    "imageSha256": "ee90185ae4525e49d0784164d53954a903c187047c4adada05ae7e39654dc0de"
+  },
+  "m1911": {
+    "width": 242,
+    "height": 177,
+    "clientSha256": "eee97dcda1132507949f6bacf894bab093198b66c21f22286c1821aefe67c135",
+    "imageSha256": "6d743e7bcfad3368040d989ba7a38296df0769b95509093e66d643ba54bb0d80"
+  },
+  "m1928": {
+    "width": 384,
+    "height": 116,
+    "clientSha256": "042a96e090904cb2f0f9b363564a4bcd31cbfc75423e0a008a8cb9a0452da3b8",
+    "imageSha256": "d2b3b5e9540518d9965a208b3a6a1722b69302f4e5526ce4b3b7bdadf4b11d42"
+  },
+  "m206": {
+    "width": 191,
+    "height": 192,
+    "clientSha256": "af4bb08e3beba7a10f474b1249f3fb524fa792b30b566ca3c21c260346c25001",
+    "imageSha256": "3474cc5739d047da65718021641b2adbedfb5977bd498707f2892d829654a773"
+  },
+  "m249": {
+    "width": 384,
+    "height": 106,
+    "clientSha256": "4f32bfada8910c2753ea5c544f07527b01fc7a7713b69f1d33482bac3b5ea90a",
+    "imageSha256": "de06b2e243244e3a37ff21a622e6a6ef5dd408b1b16548d8e5ccbfdd8890006d"
+  },
+  "m37": {
+    "width": 384,
+    "height": 129,
+    "clientSha256": "4c6abac5c87c12b71c943df1b874f8c2aad50d01be112c48ea94c2e3f97f7bf4",
+    "imageSha256": "b2ce103eebdc6cda79beb7ba7b3cd7725beb8c946d78f457496b898f7a22bd39"
+  },
+  "m4-carbine": {
+    "width": 384,
+    "height": 163,
+    "clientSha256": "9c4750ea9df97ad2c9573597b9b3f8aefa206718b4985ec273ea5dbb985ed46d",
+    "imageSha256": "3798c909bf5886431a74a66a5128857edd2a58ac2dd49d87e18e5b476dbdf2c9"
+  },
+  "m500": {
+    "width": 384,
+    "height": 127,
+    "clientSha256": "49757db5f67045f4b9fcf5bcd79599ce4757fb21a7984c8ff92393a71bdca05a",
+    "imageSha256": "ef87d1f597ac6559e6dd310466589953d045569c484b6819d128a779cab527b6"
+  },
+  "mac-10": {
+    "width": 164,
+    "height": 192,
+    "clientSha256": "01ddf1b155d12cd43ba0bce3d3379e86a22aded93f3acc3b24cf2dc50b7c077f",
+    "imageSha256": "bd9cbf342f8670e22244a6c02fe24aadc8b2f301cf4b47a097d48d0052f444be"
+  },
+  "machete": {
+    "width": 384,
+    "height": 92,
+    "clientSha256": "497a69eba23a80ca6abe99a60b5bd89ecad4596023424c0d63ee8563939790b2",
+    "imageSha256": "0f76144c3cee915aa55e2d47092e25965a0443be65230958a0ca6e8ab9a7b3a0"
+  },
+  "makeshift-axe": {
+    "width": 384,
+    "height": 189,
+    "clientSha256": "c90990ef5a4407a725f4671a0757021a228f9d55a7e8a9a3b66fffa61c2a81ab",
+    "imageSha256": "ed36b60b09752f4d3cc437cbea9fe896ac97446a298a2e4bc6e5e85810e978af"
+  },
+  "mallet": {
+    "width": 188,
+    "height": 192,
+    "clientSha256": "38e85df5a78b724fa6c393f2db57d26004dbba27bd6e165cbdb895d3ca6818cb",
+    "imageSha256": "05545a5d93fe5991beb88b2564e0938b9391b6420d6517d02d4e337de8bb0e20"
+  },
+  "mg3": {
+    "width": 384,
+    "height": 101,
+    "clientSha256": "bfef3912d95a273c9af1fcf28881406cd3be3966b5a0b87f67aac0e7551e76f6",
+    "imageSha256": "2bf0d98f65904f5f85def15c20ad1405af17f0fd8c8ab08fd5108400a4a911d8"
+  },
+  "mk-14-ebr": {
+    "width": 384,
+    "height": 108,
+    "clientSha256": "0c48f6cb85748150adadac76143ba95f17a0a64735e695fdc9913d45418737c0",
+    "imageSha256": "1efb1cf4b1d112e8a187e7ab7793379c1c771ae1fc6f97200fad32d1add7ab84"
+  },
+  "model-1883": {
+    "width": 384,
+    "height": 78,
+    "clientSha256": "2dc88ed5f0bd2aecf34178a960bc246fe34e1d5e23625797166ee4859e0c928e",
+    "imageSha256": "698aefaa8b31f8b32d87c440f502887312da8170e0ea7dabcd2e421c39540ec7"
+  },
+  "mp5k": {
+    "width": 218,
+    "height": 192,
+    "clientSha256": "6c6f61d8eea9a773df9760beba7bcbc24334ba44574734872c920b435f8b714b",
+    "imageSha256": "4afc68cf5badd5b5523b7413fb15956c2b486387502d2ab1f9786ba4aa0baf98"
+  },
+  "mp7": {
+    "width": 233,
+    "height": 192,
+    "clientSha256": "2e50e2873ef1aaf7bbf4765019256a576ccda1ed6c11d89a117cc06b60f04681",
+    "imageSha256": "fdf523500bf53a2993b8ade8c5b4f1f5c16a7e8f1b092ec42448837d6db34e54"
+  },
+  "outdoor-knife": {
+    "width": 235,
+    "height": 105,
+    "clientSha256": "61b66dfea73ab5178fbaf512650bc641cdd9c916abfb719a385d2ceabe0c9a9b",
+    "imageSha256": "e540de233bc8bd23c9351412974abf1843f72d017b1e5f95e9a672c1c74b7b51"
+  },
+  "pkm": {
+    "width": 384,
+    "height": 121,
+    "clientSha256": "beceed1cf93dddcaddec63360e7d1f016c7cc8b17d572cc7f10dabefaec43123",
+    "imageSha256": "38d168234ac1ea2512b2cabda18757857df61ae24363c6695a2181cde5e5afc6"
+  },
+  "raging-bull": {
+    "width": 328,
+    "height": 192,
+    "clientSha256": "7fb973e3bed7036b40b04fa781447eaafe1f8e88616e829974fcafcf91090c5a",
+    "imageSha256": "6267689d30d60949741547dc315454a17eef1f8cf0235f91d1c292eacd7af2e7"
+  },
+  "ranger-knife": {
+    "width": 244,
+    "height": 109,
+    "clientSha256": "6769a58d61f74aedf8c93f4b8224e882a14e2780fa7682e3a6ffdd46519236d5",
+    "imageSha256": "4c7494e4acf8640250fe1904d9bf88b11744a566d43bf57aeaaabfa3a000ea61"
+  },
+  "reinforced-makeshift-axe": {
+    "width": 384,
+    "height": 183,
+    "clientSha256": "0afc7bedc745dfa832e602479eaea0938d1b899ad191bd2fc5a235f789e7deef",
+    "imageSha256": "a511cf0f6e6c4f9d3ed92bba63b3e2f289e3a7461770f52c17568474e75ea49c"
+  },
+  "ruger-lcp-ii": {
+    "width": 236,
+    "height": 192,
+    "clientSha256": "b337947cddb26903f5c524637139974db81b0c3109e48383c0b820803802ee4e",
+    "imageSha256": "58658f74dea5eaead614d2dd974e5c8de0a8a5f0d6fd596079dcbb44d2e51e5d"
+  },
+  "rusty-bushwhacker": {
+    "width": 384,
+    "height": 77,
+    "clientSha256": "d088bd17964c2a6b356bc7eabcf4794a3b66064f2843d1a9fe3f14f39b2423b8",
+    "imageSha256": "667c32499565d5297f648745be5362f420c3e4d584b6f14b4a07164158619494"
+  },
+  "rusty-knife": {
+    "width": 233,
+    "height": 107,
+    "clientSha256": "79bace1b5e1cd08225128d81902cc8688ed4afdca21b8438d1c3e5be159a3551",
+    "imageSha256": "a25c58efa31c03239a8ce82cc31ed57e4bcc26e715c5418b4f35f22652d3ea43"
+  },
+  "s-w-model-10": {
+    "width": 220,
+    "height": 192,
+    "clientSha256": "ddcfde5466f5c839e1fff2ba7ce152c6488cb07650b53340ba81bd0c0d3c34bb",
+    "imageSha256": "637c55e333ad14b960e8a5661d57ba0bfcf954b7f2c3236ff56aaf9dc6cda529"
+  },
+  "sledgehammer": {
+    "width": 384,
+    "height": 138,
+    "clientSha256": "01e05194fc48ca445f45582573b53bf770ff1b608997784d0af32dd1bf8a3a9c",
+    "imageSha256": "cf72daf5bb0631ea56a72a97d71d263254de68345e2b34b50eadf1717189c678"
+  },
+  "spas-12": {
+    "width": 384,
+    "height": 120,
+    "clientSha256": "ccf35c82e45d503764f93495440d015d5d198cb7be59eb77c4c42c0cc1e63722",
+    "imageSha256": "05f6c186e44c319e868c1b4fffad9cebae491183bc15bc8210ff151302562ce9"
+  },
+  "steak-knife": {
+    "width": 243,
+    "height": 111,
+    "clientSha256": "a66e89d8fe825ed4436416383b2e34b7d32415117bad469dda8c355e04bac659",
+    "imageSha256": "0e4087be4d4e48ad20929eb0bcbb8f89f8a41f5c0cee97f491d318ab6298a7c4"
+  },
+  "svd": {
+    "width": 384,
+    "height": 71,
+    "clientSha256": "287e97570f56c2d7040ada012903a7057a21695f672326c59e477095452034d8",
+    "imageSha256": "14471b9db5d6bfc1f17f618d41e924f0269ce8ef20047bbae6001166b12fb94c"
+  },
+  "wakizashi": {
+    "width": 384,
+    "height": 83,
+    "clientSha256": "94a2479485313bc1886191a2a5b52dd9fa7ae54637a44fabac23564a9cc264da",
+    "imageSha256": "2e32049f60f5fc52f005ddba4561e083d3165710b3bf15022d02e6f7746d1a69"
+  }
+}
