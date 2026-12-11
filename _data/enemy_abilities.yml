@@ -2,7 +2,7 @@ mutants:
   Banshee:
     summary: ["Uses screams that can ", {text: confuse, link: confused}, " or ", {text: paralyze, link: paralyzed}, "."]
   Dreadnought:
-    summary: ["Uses a heavy swing and a smash. ", {text: Confusion, link: confused}, " can prevent use of active skills."]
+    summary: ["Uses a heavy swing. Its ground smash can apply ", {text: Dazed, link: dazed}, "."]
   Enforcer:
     summary: ["Uses a shield and can buff an ally’s damage."]
   Hurler:
