@@ -1,4 +1,4 @@
-# Skill Tree Planner progression
+# Build Planner progression
 
 Reviewed against the Windows client `0.7.0.12`. The planner can read [progression rules](../_data/skill_progression.json) through `site.data.skill_progression` and [the node catalog](../_data/skill_trees.json) through `site.data.skill_trees`.
 

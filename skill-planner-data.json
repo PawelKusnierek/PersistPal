@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /skill-planner-data.json
+---
+{
+  "categories": {{ site.data.skill_trees.categories | jsonify }},
+  "pointCostPerRank": {{ site.data.skill_trees.pointCostPerRank | jsonify }},
+  "progression": {{ site.data.skill_progression | jsonify }},
+  "art": {{ site.data.skill_planner_art | jsonify }},
+  "tooltips": {{ site.data.skill_tooltips.skills | jsonify }}
+}

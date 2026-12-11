@@ -1,13 +1,129 @@
 ---
 layout: default
-title: PersistPal - Skill Tree Planner
-heading: Skill Tree Planner
+title: PersistPal - Build Planner
+heading: Build Planner
 description: Plan a Persist Online character build and review its skill bonuses.
-scripts: <script src="scripts/planner.js"></script>
+hide_heading: true
+hide_description: true
 ad_top: false
 ---
 
-<p> This tool will allow you to plan out your build - assign points to each skill tree, provide a summary of bonuses, points required etc. <br><br>
+<link rel="stylesheet" href="{{ '/css/planner.css' | relative_url }}">
+<script type="module" src="{{ '/scripts/planner.js' | relative_url }}"></script>
 
-This tool will be developed much closer to the full release of the game, considering that the skill trees are constantly evolving.</p>
+{% assign starting_cap = site.data.skill_progression.tree.initialLevelCap %}
+{% assign chooser_art = site.data.skill_planner_art.chooser %}
+<div class="skill-planner" data-catalog="{{ '/skill-planner-data.json' | relative_url }}"
+     data-art-root="{{ '/images/skill-planner/' | relative_url }}">
+<section class="skill-builds" aria-label="Build management" hidden>
+        <div class="skill-builds__toolbar">
+            <label class="skill-builds__picker">
+                <span>Build</span>
+                <select data-saved-builds></select>
+            </label>
+            <button type="button" data-new-build>New build</button>
+            <button type="button" data-save-build>Save as</button>
+            <button type="button" data-rename-build disabled>Rename</button>
+            <button type="button" data-delete-build disabled>Delete</button>
+        </div>
+        <form class="skill-builds__form" hidden>
+            <label>
+                <span>Build name</span>
+                <input type="text" name="build-name" maxlength="80" required>
+            </label>
+            <button type="submit">Save build</button>
+            <button type="button" data-cancel-build>Cancel</button>
+        </form>
+        <div class="skill-builds__delete" hidden>
+            <p data-delete-message></p>
+            <button type="button" data-confirm-delete>Delete build</button>
+            <button type="button" data-cancel-delete>Cancel</button>
+        </div>
+        <label class="skill-builds__link">
+            <span>Build Link</span>
+            <input type="text" title="Click or press Enter to copy" readonly>
+        </label>
+        <p data-build-status role="status" hidden></p>
+</section>
+<div class="skill-planner__layout">
+<div class="skill-planner__trees">
+<section class="skill-chooser" aria-labelledby="skill-chooser-title" id="trees">
+    <header class="skill-chooser__header">
+        <h1 id="skill-chooser-title">Choose a Skill Tree</h1>
+    </header>
+    <div class="skill-chooser__groups">
+        {%- for category in site.data.skill_trees.categories %}
+        <section class="skill-category skill-category--{{ category.id | escape }}"
+                 aria-labelledby="skill-category-{{ category.id | escape }}">
+            <h2 id="skill-category-{{ category.id | escape }}">{{ category.name | escape }}</h2>
+            <div class="skill-category__tiles">
+                {%- for tree in category.trees %}
+                {%- assign icon = chooser_art.sprites[tree.id] %}
+                <a class="skill-choice" href="#{{ tree.id | escape }}" data-tree="{{ tree.id | escape }}"
+                   aria-label="{{ tree.name | escape }}">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        {%- if icon %}
+                        {%- assign horizontal_range = chooser_art.size[0] | minus: icon[2] | at_least: 1 %}
+                        {%- assign vertical_range = chooser_art.size[1] | minus: icon[3] | at_least: 1 %}
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: {{ chooser_art.size[0] | times: 100.0 | divided_by: icon[2] }}%;
+                            --sprite-height: {{ chooser_art.size[1] | times: 100.0 | divided_by: icon[3] }}%;
+                            --sprite-x: {{ icon[0] | times: 100.0 | divided_by: horizontal_range }}%;
+                            --sprite-y: {{ icon[1] | times: 100.0 | divided_by: vertical_range }}%"></span>
+                        {%- else %}
+                        <span class="skill-choice__initial">{{ tree.name | slice: 0 | escape }}</span>
+                        {%- endif %}
+                        <span class="skill-choice__level">0<small>/{{ starting_cap }}</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">{{ tree.name | escape }}</span>
+                </a>
+                {%- endfor %}
+            </div>
+        </section>
+        {%- endfor %}
+    </div>
+</section>
+<section class="skill-tree" id="skill-tree-view" aria-labelledby="skill-tree-title" hidden>
+    <header class="skill-tree__header">
+        <a class="skill-tree__back" href="#trees"><span aria-hidden="true">‹</span> Back</a>
+        <div class="skill-tree__title">
+            <span class="skill-tree__icon" aria-hidden="true"></span>
+            <h1 id="skill-tree-title" tabindex="-1"></h1>
+        </div>
+        <div class="skill-tree__score">
+            <strong data-tree-spent>0</strong><span> / <span data-tree-cap>{{ starting_cap }}</span></span>
+            <small>Points spent</small>
+        </div>
+    </header>
+    <div class="skill-tree__progress" aria-hidden="true"><span></span></div>
+    <div class="skill-tree__board"></div>
+    <section class="skill-inspector" aria-labelledby="skill-inspector-title" hidden>
+        <div class="skill-inspector__heading">
+            <h2 id="skill-inspector-title"></h2>
+            <span data-inspector-rank></span>
+        </div>
+        <p data-inspector-requirement></p>
+        <div data-inspector-details></div>
+        <div class="skill-inspector__actions">
+            <button type="button" data-rank-change="-1">Remove point</button>
+            <button type="button" data-rank-change="1">Add point</button>
+        </div>
+    </section>
+</section>
+<p class="skill-planner__status" role="status" hidden></p>
+<noscript><p>Enable JavaScript to allocate skill points and plan a build.</p></noscript>
+</div>
+<section class="skill-summary" aria-labelledby="skill-summary-title" hidden>
+    <h2 id="skill-summary-title">Build summary</h2>
+    <dl>
+        <div><dt>Normal Badges spent</dt><dd data-normal-badges>0</dd></div>
+        <div><dt>Ultimate Badges spent</dt><dd data-ultimate-badges>0</dd></div>
+        <div><dt>Minimum character level</dt><dd data-character-level>1</dd></div>
+    </dl>
+    <div data-build-trees></div>
+</section>
+</div>
+</div>
+<aside id="skill-hover-tooltip" class="skill-hover-tooltip" role="tooltip" hidden></aside>
 

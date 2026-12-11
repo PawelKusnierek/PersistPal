@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>PersistPal - Skill Tree Planner</title>
+    <title>PersistPal - Build Planner</title>
     <meta name="description" content="Plan a Persist Online character build and review its skill bonuses.">
     <link rel="canonical" href="http://localhost:4000/planner.html">
     <link rel="icon" href="/images/favicon.png" type="image/png">
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="/css/site-shell.css">
     
 
-    <script src="scripts/planner.js"></script>
+
     <script src="/scripts/onload.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +118,7 @@
                    
                    aria-current="page">
                     <img class="site-nav__icon" src="/images/planner.png" alt="" width="20" height="20" loading="lazy">
-                    <span>Skill Tree Planner</span>
+                    <span>Build Planner</span>
                 </a>
             </li>
             
@@ -175,7 +175,7 @@
                    
                    >
                     <img class="site-nav__icon" src="/images/builds.png" alt="" width="20" height="20" loading="lazy">
-                    <span>Builds</span>
+                    <span>Build Guides</span>
                 </a>
             </li>
             
@@ -198,11 +198,451 @@
 
             <main class="main-content">
                 <div class="page-content">
-                    <h1 class="page-title">Skill Tree Planner</h1>
-                    <p class="page-description">Plan a Persist Online character build and review its skill bonuses.</p>
-                    <p> This tool will allow you to plan out your build - assign points to each skill tree, provide a summary of bonuses, points required etc. <br><br>
 
-This tool will be developed much closer to the full release of the game, considering that the skill trees are constantly evolving.</p>
+
+                    <link rel="stylesheet" href="/css/planner.css">
+<script type="module" src="/scripts/planner.js"></script>
+
+
+
+<div class="skill-planner" data-catalog="/skill-planner-data.json"
+     data-art-root="/images/skill-planner/">
+<section class="skill-builds" aria-label="Build management" hidden>
+        <div class="skill-builds__toolbar">
+            <label class="skill-builds__picker">
+                <span>Build</span>
+                <select data-saved-builds></select>
+            </label>
+            <button type="button" data-new-build>New build</button>
+            <button type="button" data-save-build>Save as</button>
+            <button type="button" data-rename-build disabled>Rename</button>
+            <button type="button" data-delete-build disabled>Delete</button>
+        </div>
+        <form class="skill-builds__form" hidden>
+            <label>
+                <span>Build name</span>
+                <input type="text" name="build-name" maxlength="80" required>
+            </label>
+            <button type="submit">Save build</button>
+            <button type="button" data-cancel-build>Cancel</button>
+        </form>
+        <div class="skill-builds__delete" hidden>
+            <p data-delete-message></p>
+            <button type="button" data-confirm-delete>Delete build</button>
+            <button type="button" data-cancel-delete>Cancel</button>
+        </div>
+        <label class="skill-builds__link">
+            <span>Build Link</span>
+            <input type="text" title="Click or press Enter to copy" readonly>
+        </label>
+        <p data-build-status role="status" hidden></p>
+</section>
+<div class="skill-planner__layout">
+<div class="skill-planner__trees">
+<section class="skill-chooser" aria-labelledby="skill-chooser-title" id="trees">
+    <header class="skill-chooser__header">
+        <h1 id="skill-chooser-title">Choose a Skill Tree</h1>
+    </header>
+    <div class="skill-chooser__groups">
+        <section class="skill-category skill-category--combat_ranged"
+                 aria-labelledby="skill-category-combat_ranged">
+            <h2 id="skill-category-combat_ranged">Combat Ranged</h2>
+            <div class="skill-category__tiles">
+                <a class="skill-choice" href="#assault_rifles" data-tree="assault_rifles"
+                   aria-label="Assault Rifles">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 0.0%;
+                            --sprite-y: 0.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Assault Rifles</span>
+                </a>
+                <a class="skill-choice" href="#machine_guns" data-tree="machine_guns"
+                   aria-label="Machine Guns">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 25.0%;
+                            --sprite-y: 0.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Machine Guns</span>
+                </a>
+                <a class="skill-choice" href="#pistols" data-tree="pistols"
+                   aria-label="Pistols">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 50.0%;
+                            --sprite-y: 0.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Pistols</span>
+                </a>
+                <a class="skill-choice" href="#revolvers" data-tree="revolvers"
+                   aria-label="Revolvers">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 75.0%;
+                            --sprite-y: 0.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Revolvers</span>
+                </a>
+                <a class="skill-choice" href="#rifles" data-tree="rifles"
+                   aria-label="Rifles">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 100.0%;
+                            --sprite-y: 0.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Rifles</span>
+                </a>
+                <a class="skill-choice" href="#shotguns" data-tree="shotguns"
+                   aria-label="Shotguns">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 0.0%;
+                            --sprite-y: 25.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Shotguns</span>
+                </a>
+                <a class="skill-choice" href="#sub_machine_guns" data-tree="sub_machine_guns"
+                   aria-label="Submachine Guns">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 25.0%;
+                            --sprite-y: 25.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Submachine Guns</span>
+                </a>
+            </div>
+        </section>
+        <section class="skill-category skill-category--combat_melee"
+                 aria-labelledby="skill-category-combat_melee">
+            <h2 id="skill-category-combat_melee">Combat Melee</h2>
+            <div class="skill-category__tiles">
+                <a class="skill-choice" href="#axes" data-tree="axes"
+                   aria-label="Axes">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 50.0%;
+                            --sprite-y: 25.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Axes</span>
+                </a>
+                <a class="skill-choice" href="#hammers" data-tree="hammers"
+                   aria-label="Hammers">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 75.0%;
+                            --sprite-y: 25.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Hammers</span>
+                </a>
+                <a class="skill-choice" href="#knives" data-tree="knives"
+                   aria-label="Knives">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 100.0%;
+                            --sprite-y: 25.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Knives</span>
+                </a>
+                <a class="skill-choice" href="#swords" data-tree="swords"
+                   aria-label="Swords">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 0.0%;
+                            --sprite-y: 50.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Swords</span>
+                </a>
+            </div>
+        </section>
+        <section class="skill-category skill-category--profession"
+                 aria-labelledby="skill-category-profession">
+            <h2 id="skill-category-profession">Profession</h2>
+            <div class="skill-category__tiles">
+                <a class="skill-choice" href="#botany" data-tree="botany"
+                   aria-label="Botany">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 25.0%;
+                            --sprite-y: 50.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Botany</span>
+                </a>
+                <a class="skill-choice" href="#construction" data-tree="construction"
+                   aria-label="Construction">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 50.0%;
+                            --sprite-y: 50.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Construction</span>
+                </a>
+                <a class="skill-choice" href="#electronics" data-tree="electronics"
+                   aria-label="Electronics">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 75.0%;
+                            --sprite-y: 50.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Electronics</span>
+                </a>
+                <a class="skill-choice" href="#fishing" data-tree="fishing"
+                   aria-label="Fishing">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 100.0%;
+                            --sprite-y: 50.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Fishing</span>
+                </a>
+                <a class="skill-choice" href="#hunting" data-tree="hunting"
+                   aria-label="Hunting">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 0.0%;
+                            --sprite-y: 75.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Hunting</span>
+                </a>
+                <a class="skill-choice" href="#mechanics" data-tree="mechanics"
+                   aria-label="Mechanics">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 25.0%;
+                            --sprite-y: 75.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Mechanics</span>
+                </a>
+                <a class="skill-choice" href="#mining" data-tree="mining"
+                   aria-label="Mining">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 50.0%;
+                            --sprite-y: 75.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Mining</span>
+                </a>
+                <a class="skill-choice" href="#street_smarts" data-tree="street_smarts"
+                   aria-label="Street Smarts">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 75.0%;
+                            --sprite-y: 75.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Street Smarts</span>
+                </a>
+                <a class="skill-choice" href="#thievery" data-tree="thievery"
+                   aria-label="Thievery">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 100.0%;
+                            --sprite-y: 75.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Thievery</span>
+                </a>
+                <a class="skill-choice" href="#woodworking" data-tree="woodworking"
+                   aria-label="Woodworking">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 0.0%;
+                            --sprite-y: 100.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Woodworking</span>
+                </a>
+            </div>
+        </section>
+        <section class="skill-category skill-category--armor"
+                 aria-labelledby="skill-category-armor">
+            <h2 id="skill-category-armor">Armor</h2>
+            <div class="skill-category__tiles">
+                <a class="skill-choice" href="#flexible_armor" data-tree="flexible_armor"
+                   aria-label="Flexible Armor">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 25.0%;
+                            --sprite-y: 100.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Flexible Armor</span>
+                </a>
+                <a class="skill-choice" href="#sturdy_armor" data-tree="sturdy_armor"
+                   aria-label="Sturdy Armor">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 50.0%;
+                            --sprite-y: 100.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Sturdy Armor</span>
+                </a>
+            </div>
+        </section>
+        <section class="skill-category skill-category--misc"
+                 aria-labelledby="skill-category-misc">
+            <h2 id="skill-category-misc">Misc.</h2>
+            <div class="skill-category__tiles">
+                <a class="skill-choice" href="#endurance" data-tree="endurance"
+                   aria-label="Endurance">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 75.0%;
+                            --sprite-y: 100.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">Endurance</span>
+                </a>
+                <a class="skill-choice" href="#first_aid" data-tree="first_aid"
+                   aria-label="First Aid">
+                    <span class="skill-choice__tile" aria-hidden="true">
+                        <span class="skill-choice__symbol" style="
+                            --sprite-width: 500.0%;
+                            --sprite-height: 500.0%;
+                            --sprite-x: 100.0%;
+                            --sprite-y: 100.0%"></span>
+                        <span class="skill-choice__level">0<small>/10</small></span>
+                        <span class="skill-choice__track"><span></span></span>
+                    </span>
+                    <span class="skill-choice__name" aria-hidden="true">First Aid</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</section>
+<section class="skill-tree" id="skill-tree-view" aria-labelledby="skill-tree-title" hidden>
+    <header class="skill-tree__header">
+        <a class="skill-tree__back" href="#trees"><span aria-hidden="true">‹</span> Back</a>
+        <div class="skill-tree__title">
+            <span class="skill-tree__icon" aria-hidden="true"></span>
+            <h1 id="skill-tree-title" tabindex="-1"></h1>
+        </div>
+        <div class="skill-tree__score">
+            <strong data-tree-spent>0</strong><span> / <span data-tree-cap>10</span></span>
+            <small>Points spent</small>
+        </div>
+    </header>
+    <div class="skill-tree__progress" aria-hidden="true"><span></span></div>
+    <div class="skill-tree__board"></div>
+    <section class="skill-inspector" aria-labelledby="skill-inspector-title" hidden>
+        <div class="skill-inspector__heading">
+            <h2 id="skill-inspector-title"></h2>
+            <span data-inspector-rank></span>
+        </div>
+        <p data-inspector-requirement></p>
+        <div data-inspector-details></div>
+        <div class="skill-inspector__actions">
+            <button type="button" data-rank-change="-1">Remove point</button>
+            <button type="button" data-rank-change="1">Add point</button>
+        </div>
+    </section>
+</section>
+<p class="skill-planner__status" role="status" hidden></p>
+<noscript><p>Enable JavaScript to allocate skill points and plan a build.</p></noscript>
+</div>
+<section class="skill-summary" aria-labelledby="skill-summary-title" hidden>
+    <h2 id="skill-summary-title">Build summary</h2>
+    <dl>
+        <div><dt>Normal Badges spent</dt><dd data-normal-badges>0</dd></div>
+        <div><dt>Ultimate Badges spent</dt><dd data-ultimate-badges>0</dd></div>
+        <div><dt>Minimum character level</dt><dd data-character-level>1</dd></div>
+    </dl>
+    <div data-build-trees></div>
+</section>
+</div>
+</div>
+<aside id="skill-hover-tooltip" class="skill-hover-tooltip" role="tooltip" hidden></aside>
 
 
                 </div>

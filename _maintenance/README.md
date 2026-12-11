@@ -35,7 +35,7 @@ The Modifiers page explains augmentations above the catalog. In client `0.7.0.11
 
 Review the explanation after patches that change augmentations. Verify the roll pool and the starting tier and progress bounds for augmentations before documenting their possible ranges. The **Max Upgraded Value** column shows fully upgraded limits for regular modifiers.
 
-## Skill Tree Planner
+## Build Planner
 
 ```powershell
 python -B _maintenance/patch_review.py skills
@@ -46,9 +46,11 @@ Run this read-only check on every patch review. It compares the installed client
 - Use the tree and node IDs in saved builds. Tree IDs come from localization keys and node IDs come from gameplay asset names. The arrays preserve the client order of slots within each tree. Keep the two specializations under their base active.
 - `pointCostPerRank` records the one-point purchase cost. `maxRank` is the number of ranks the client defines for that node. `requiredTreePoints` preserves the node's serialized tree-point threshold. Recheck badge acquisition, cap requirements and skill prerequisites against the installed build using the verification steps in the progression reference. [Badge and skill progression](skill-progression.md)
 - For `staminaCost` and `cooldownSeconds`, index `values` by the rank of `rankSource` minus `firstRank`. The rank source is the corresponding enhancer for actives and the skill itself for ultimates. Each table contains the static lookup values. `customHandling` marks skills whose behavior can change when a cost or cooldown applies. Verify those against the in-game tooltip and skill behavior before showing an effective value. The `xpCurves` entries preserve the client lookup indexed by tree level.
-- `descriptionTemplates` preserves English text used by each skill's tooltip graph, including nested phrases and requirements. The game supplies numbered placeholders and some display conditions from other graph nodes. The keyword list gives related terms when the client provides them. Verify rendered descriptions, per-rank bonuses and effect conditions before using them in build summaries.
+- `descriptionTemplates` preserves the input strings for review. The planner uses [the tooltip export](../_data/skill_tooltips.json), which resolves the linked English strings, keywords, rank lookups and armor tables. After reviewing tooltip changes, regenerate it with `python -B _maintenance/patch_review.py skills --export-tooltips`. The read-only check reports descriptions with unresolved effects. Review a passive rank series, an active with Impact ranks, an armor table and a specialization in the preview.
 
 Review additions, removals and changed trees against the installed build before exporting with `python -B _maintenance/patch_review.py skills --export`. When layouts change, verify the reader against the new client and update its reviewed version first. Review the JSON diff and rerun the read-only check. Once the planner consumes the data, preview a changed passive, an enhanced active, an ultimate and a profession tree.
+
+Review the artwork on skill-tree or icon changes. With FFmpeg on the path, run `python -B _maintenance/patch_review.py skills --export-icons` on the reviewed client version. The export resolves the chooser sprites in `RankingIconsCharacter`, reads the icon and specialization-overlay pointers from each purchased skill definition, and uses the client’s enhancer and badge sprites. It writes web-sized atlases to `images/skill-planner/` and their coordinates to `_data/skill_planner_art.json`. Check the chooser, an active row with both specializations, and an ultimate banner in the preview.
 
 ## Item rarity colors
 

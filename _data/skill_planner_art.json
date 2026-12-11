@@ -1,0 +1,2639 @@
+{
+  "clientVersion": "0.7.0.12",
+  "trees": {
+    "assault_rifles": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledRifleman": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "EmergencyReload": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "RegularFunctionChecks": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "Headache": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "BurstFire": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "Killshot": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "CClampGrip": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "StormOfSteel": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "machine_guns": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledMachineGunner": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "StrategicHandPositioning": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "PartReplacement": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "RipAndTear": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "MowemDown": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "ZeroedIn": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "SuppressiveFire": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "Overkill": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "pistols": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "NovicePistoleer": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "RapidMagSwap": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "ThoroughInspection": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "InsultToInjury": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "RightOnTarget": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "ArteryShot": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "CrackingSkulls": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "BulletHell": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "revolvers": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledGunslinger": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "NimbleTouch": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "FieldRepair": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "GunslingersGift": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "BreathControl": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "ExploitWeakness": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "InterruptingShot": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "FuriousFanning": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "rifles": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledMarksman": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "MuscleMemory": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "ProperTechnique": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "PrimusInterPares": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "PinpointPrecision": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "MobilityKill": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "RedMist": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "PewPew": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "shotguns": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledShotgunner": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "QuickFingers": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "BarrelCleaning": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "CritFestival": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "TriggerControl": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "Peacekeeper": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "PointBlankSlug": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "WorldOfHurt": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "sub_machine_guns": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledSubmachineGunner": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "EconomicMovement": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "FrictionPointLubrication": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "CenterAxisRelock": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "IronGrip": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "Ricochet": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "ExtensiveBallisticTrauma": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "ApexGunman": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "axes": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledAxeman": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FollowThrough": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "RustPrevention": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "HeadmansEdge": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "Timber": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "ExhaustingAttack": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "AgonyHits": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "BerserkerSpirit": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "hammers": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledHammerFighter": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "GripStrengthTraining": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "SurfaceSmoothing": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "AmplifyWeakness": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "BoneBreaker": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "ProvokingHits": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "AggressiveOnslaught": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "BringingThePain": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "knives": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledBladedancer": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "BiomechanicalAnalysis": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "OilTreatment": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "Backstab": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "TendonRupture": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "HemorrhagicWound": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "Moribund": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "ButchersFury": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "swords": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledSwordsman": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "ImprovedFootwork": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "RegularSharpening": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "OpeningStrike": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "SavageSweeps": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "EvasiveStance": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "BloodyCleave": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "HurricaneBlade": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "botany": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientPathologist": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterExtracting1": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "BotanistsMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "PainTolerance": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "GimmeTheGoodStuff": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "InnerFocus": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "BlindingPowder": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "PoisonCoating": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "FungalFallout": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "construction": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientForeman": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterConstruction": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "BuildersMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "EmergencyDash": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "BracedForImpact": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "Rebuild": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "ToughAsNails": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "PitchPuddle": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "BattlefieldBulwark": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "electronics": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientEngineer": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterDismantling": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "ElectriciansMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "ElectricField": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "BrainwaveTransmitter": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "TasteTheArc": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "MedPulseUnit": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "ThermalImagingCamera": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "Overcharge": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "fishing": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientAngler": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterFishing": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "FishersMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "SkillfulSwimming": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "Rainproof": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "RottenFishSlap": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "Steadfast": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "CleanCatch": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "CurareCurse": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "hunting": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientHuntsman": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterSkinning": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "RangersMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "AnimalAnatomy": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "StalkingYourPrey": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "InstinctOverride": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "HeartShots": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "HuntersHowl": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "StasisMine": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "mechanics": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientHandyman": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterDisassembly": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "MechanicsMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "ResoluteResilience": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "Workalholic": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "Deadlock": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "DistractingRobot": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "Blackout": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "TitanTurret": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "mining": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientMineralogist": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterMining": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "MinersMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "TunnelRat": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "DangerEye": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "Orebreaker": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "GlueckAuf": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "SharpenEdge": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "AHardDayInTheMine": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "street_smarts": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientPariah": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterJimmying": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "UrbanOutcastsMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "TakingShelter": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "InnerVandal": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "HoodlumsHeel": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "RuffiansRage": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "MockAndMaim": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "AnarchistsRevolution": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "thievery": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientLarcenist": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterPilfering": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "ThiefsMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "CatLikeAgility": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "SteadyHands": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "SixthSense": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "CutAndRun": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "Chloroform": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "SurveillanceSentry": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "woodworking": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "EfficientForester": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FasterLogging": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "LumberjacksMaintenance": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "UnderOpenSkies": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "Gymnastics": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "BleedingStrike": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "UntoTheBreach": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "SapRush": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "OneWithNature": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "flexible_armor": {
+      "size": [
+        640,
+        630
+      ],
+      "sprites": {
+        "MaterialProofing": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "ReactiveMindset": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "LitheMovement": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "RenewedFortitude": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "ResourcefulLayering": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "GarbedConfidence": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "VengefulGuardian": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "NegatingWard": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "Outfall": [
+          0,
+          320,
+          160,
+          160
+        ],
+        "Untouchable": [
+          0,
+          480,
+          480,
+          150
+        ]
+      }
+    },
+    "sturdy_armor": {
+      "size": [
+        640,
+        630
+      ],
+      "sprites": {
+        "DiligentUpkeep": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "STFTreatment": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "StalwartPositioning": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "TraumaResistance": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "SiegeManeuvers": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "AdamantWill": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "AllArmoredUp": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "SnapOutOfIt": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "ReverseGambit": [
+          0,
+          320,
+          160,
+          160
+        ],
+        "EyeForAnEye": [
+          0,
+          480,
+          480,
+          150
+        ]
+      }
+    },
+    "endurance": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "SkilledAthlete": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "MeditativeTraining": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "SituationalAwareness": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "Plyometrics": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "MarathonLungs": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "DoubleTime": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "SecondWind": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "LastStand": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    },
+    "first_aid": {
+      "size": [
+        640,
+        470
+      ],
+      "sprites": {
+        "Sterilization": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "FirstResponder": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "TrainedBody": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "WhatDoesntKillYou": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "FieldRoutine": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "FocusSerum": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "GiveemHell": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "NoOneLeftBehind": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "Resurrection": [
+          0,
+          320,
+          480,
+          150
+        ]
+      }
+    }
+  },
+  "overlays": {
+    "size": [
+      1152,
+      1344
+    ],
+    "sprites": {
+      "cooldown": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "stamina": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "impact": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "normal": [
+        288,
+        0,
+        96,
+        96
+      ],
+      "ultimate": [
+        384,
+        0,
+        96,
+        96
+      ],
+      "gate-10": [
+        480,
+        0,
+        96,
+        96
+      ],
+      "gate-15": [
+        576,
+        0,
+        96,
+        96
+      ],
+      "gate-20": [
+        672,
+        0,
+        96,
+        96
+      ],
+      "gate-25": [
+        768,
+        0,
+        96,
+        96
+      ],
+      "gate-30": [
+        864,
+        0,
+        96,
+        96
+      ],
+      "gate-35": [
+        960,
+        0,
+        96,
+        96
+      ],
+      "gate-40": [
+        1056,
+        0,
+        96,
+        96
+      ],
+      "gate-45": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "AggressiveOnslaught.Specialization1": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "AggressiveOnslaught.Specialization2": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "AgonyHits.Specialization1": [
+        288,
+        96,
+        96,
+        96
+      ],
+      "AgonyHits.Specialization2": [
+        384,
+        96,
+        96,
+        96
+      ],
+      "AllArmoredUp.Specialization1": [
+        480,
+        96,
+        96,
+        96
+      ],
+      "AllArmoredUp.Specialization2": [
+        576,
+        96,
+        96,
+        96
+      ],
+      "ArteryShot.Specialization1": [
+        672,
+        96,
+        96,
+        96
+      ],
+      "ArteryShot.Specialization2": [
+        768,
+        96,
+        96,
+        96
+      ],
+      "Blackout.Specialization1": [
+        864,
+        96,
+        96,
+        96
+      ],
+      "Blackout.Specialization2": [
+        960,
+        96,
+        96,
+        96
+      ],
+      "BleedingStrike.Specialization1": [
+        1056,
+        96,
+        96,
+        96
+      ],
+      "BleedingStrike.Specialization2": [
+        0,
+        192,
+        96,
+        96
+      ],
+      "BlindingPowder.Specialization1": [
+        96,
+        192,
+        96,
+        96
+      ],
+      "BlindingPowder.Specialization2": [
+        192,
+        192,
+        96,
+        96
+      ],
+      "BloodyCleave.Specialization1": [
+        288,
+        192,
+        96,
+        96
+      ],
+      "BloodyCleave.Specialization2": [
+        384,
+        192,
+        96,
+        96
+      ],
+      "BoneBreaker.Specialization1": [
+        480,
+        192,
+        96,
+        96
+      ],
+      "BoneBreaker.Specialization2": [
+        576,
+        192,
+        96,
+        96
+      ],
+      "BreathControl.Specialization1": [
+        672,
+        192,
+        96,
+        96
+      ],
+      "BreathControl.Specialization2": [
+        768,
+        192,
+        96,
+        96
+      ],
+      "CClampGrip.Specialization1": [
+        864,
+        192,
+        96,
+        96
+      ],
+      "CClampGrip.Specialization2": [
+        960,
+        192,
+        96,
+        96
+      ],
+      "Chloroform.Specialization1": [
+        1056,
+        192,
+        96,
+        96
+      ],
+      "Chloroform.Specialization2": [
+        0,
+        288,
+        96,
+        96
+      ],
+      "CleanCatch.Specialization1": [
+        96,
+        288,
+        96,
+        96
+      ],
+      "CleanCatch.Specialization2": [
+        192,
+        288,
+        96,
+        96
+      ],
+      "CrackingSkulls.Specialization1": [
+        288,
+        288,
+        96,
+        96
+      ],
+      "CrackingSkulls.Specialization2": [
+        384,
+        288,
+        96,
+        96
+      ],
+      "CutAndRun.Specialization1": [
+        480,
+        288,
+        96,
+        96
+      ],
+      "CutAndRun.Specialization2": [
+        576,
+        288,
+        96,
+        96
+      ],
+      "Deadlock.Specialization1": [
+        672,
+        288,
+        96,
+        96
+      ],
+      "Deadlock.Specialization2": [
+        768,
+        288,
+        96,
+        96
+      ],
+      "DistractingRobot.Specialization1": [
+        864,
+        288,
+        96,
+        96
+      ],
+      "DistractingRobot.Specialization2": [
+        960,
+        288,
+        96,
+        96
+      ],
+      "DoubleTime.Specialization1": [
+        1056,
+        288,
+        96,
+        96
+      ],
+      "DoubleTime.Specialization2": [
+        0,
+        384,
+        96,
+        96
+      ],
+      "EvasiveStance.Specialization1": [
+        96,
+        384,
+        96,
+        96
+      ],
+      "EvasiveStance.Specialization2": [
+        192,
+        384,
+        96,
+        96
+      ],
+      "ExhaustingAttack.Specialization1": [
+        288,
+        384,
+        96,
+        96
+      ],
+      "ExhaustingAttack.Specialization2": [
+        384,
+        384,
+        96,
+        96
+      ],
+      "ExploitWeakness.Specialization1": [
+        480,
+        384,
+        96,
+        96
+      ],
+      "ExploitWeakness.Specialization2": [
+        576,
+        384,
+        96,
+        96
+      ],
+      "ExtensiveBallisticTrauma.Specialization1": [
+        672,
+        384,
+        96,
+        96
+      ],
+      "ExtensiveBallisticTrauma.Specialization2": [
+        768,
+        384,
+        96,
+        96
+      ],
+      "FocusSerum.Specialization1": [
+        864,
+        384,
+        96,
+        96
+      ],
+      "FocusSerum.Specialization2": [
+        960,
+        384,
+        96,
+        96
+      ],
+      "GiveemHell.Specialization1": [
+        1056,
+        384,
+        96,
+        96
+      ],
+      "GiveemHell.Specialization2": [
+        0,
+        480,
+        96,
+        96
+      ],
+      "GlueckAuf.Specialization1": [
+        96,
+        480,
+        96,
+        96
+      ],
+      "GlueckAuf.Specialization2": [
+        192,
+        480,
+        96,
+        96
+      ],
+      "HeartShots.Specialization1": [
+        288,
+        480,
+        96,
+        96
+      ],
+      "HeartShots.Specialization2": [
+        384,
+        480,
+        96,
+        96
+      ],
+      "HemorrhagicWound.Specialization1": [
+        480,
+        480,
+        96,
+        96
+      ],
+      "HemorrhagicWound.Specialization2": [
+        576,
+        480,
+        96,
+        96
+      ],
+      "HoodlumsHeel.Specialization1": [
+        672,
+        480,
+        96,
+        96
+      ],
+      "HoodlumsHeel.Specialization2": [
+        768,
+        480,
+        96,
+        96
+      ],
+      "HuntersHowl.Specialization1": [
+        864,
+        480,
+        96,
+        96
+      ],
+      "HuntersHowl.Specialization2": [
+        960,
+        480,
+        96,
+        96
+      ],
+      "InnerFocus.Specialization1": [
+        1056,
+        480,
+        96,
+        96
+      ],
+      "InnerFocus.Specialization2": [
+        0,
+        576,
+        96,
+        96
+      ],
+      "InstinctOverride.Specialization1": [
+        96,
+        576,
+        96,
+        96
+      ],
+      "InstinctOverride.Specialization2": [
+        192,
+        576,
+        96,
+        96
+      ],
+      "IronGrip.Specialization1": [
+        288,
+        576,
+        96,
+        96
+      ],
+      "IronGrip.Specialization2": [
+        384,
+        576,
+        96,
+        96
+      ],
+      "Killshot.Specialization1": [
+        480,
+        576,
+        96,
+        96
+      ],
+      "Killshot.Specialization2": [
+        576,
+        576,
+        96,
+        96
+      ],
+      "Kneecapper.Specialization1": [
+        672,
+        576,
+        96,
+        96
+      ],
+      "Kneecapper.Specialization2": [
+        768,
+        576,
+        96,
+        96
+      ],
+      "MarathonLungs.Specialization1": [
+        864,
+        576,
+        96,
+        96
+      ],
+      "MarathonLungs.Specialization2": [
+        960,
+        576,
+        96,
+        96
+      ],
+      "MedPulseUnit.Specialization1": [
+        1056,
+        576,
+        96,
+        96
+      ],
+      "MedPulseUnit.Specialization2": [
+        0,
+        672,
+        96,
+        96
+      ],
+      "MobilityKill.Specialization1": [
+        96,
+        672,
+        96,
+        96
+      ],
+      "MobilityKill.Specialization2": [
+        192,
+        672,
+        96,
+        96
+      ],
+      "MockAndMaim.Specialization1": [
+        288,
+        672,
+        96,
+        96
+      ],
+      "MockAndMaim.Specialization2": [
+        384,
+        672,
+        96,
+        96
+      ],
+      "Moribund.Specialization1": [
+        480,
+        672,
+        96,
+        96
+      ],
+      "Moribund.Specialization2": [
+        576,
+        672,
+        96,
+        96
+      ],
+      "MowemDown.Specialization1": [
+        672,
+        672,
+        96,
+        96
+      ],
+      "MowemDown.Specialization2": [
+        768,
+        672,
+        96,
+        96
+      ],
+      "NegatingWard.Specialization1": [
+        864,
+        672,
+        96,
+        96
+      ],
+      "NegatingWard.Specialization2": [
+        960,
+        672,
+        96,
+        96
+      ],
+      "NeutralizingShot.Specialization1": [
+        1056,
+        672,
+        96,
+        96
+      ],
+      "NeutralizingShot.Specialization2": [
+        0,
+        768,
+        96,
+        96
+      ],
+      "NoOneLeftBehind.Specialization1": [
+        96,
+        768,
+        96,
+        96
+      ],
+      "NoOneLeftBehind.Specialization2": [
+        192,
+        768,
+        96,
+        96
+      ],
+      "Orebreaker.Specialization1": [
+        288,
+        768,
+        96,
+        96
+      ],
+      "Orebreaker.Specialization2": [
+        384,
+        768,
+        96,
+        96
+      ],
+      "Outfall.Specialization1": [
+        480,
+        768,
+        96,
+        96
+      ],
+      "Outfall.Specialization2": [
+        576,
+        768,
+        96,
+        96
+      ],
+      "Peacekeeper.Specialization1": [
+        672,
+        768,
+        96,
+        96
+      ],
+      "Peacekeeper.Specialization2": [
+        768,
+        768,
+        96,
+        96
+      ],
+      "PinpointPrecision.Specialization1": [
+        864,
+        768,
+        96,
+        96
+      ],
+      "PinpointPrecision.Specialization2": [
+        960,
+        768,
+        96,
+        96
+      ],
+      "PitchPuddle.Specialization1": [
+        1056,
+        768,
+        96,
+        96
+      ],
+      "PitchPuddle.Specialization2": [
+        0,
+        864,
+        96,
+        96
+      ],
+      "PointBlankSlug.Specialization1": [
+        96,
+        864,
+        96,
+        96
+      ],
+      "PointBlankSlug.Specialization2": [
+        192,
+        864,
+        96,
+        96
+      ],
+      "PoisonCoating.Specialization1": [
+        288,
+        864,
+        96,
+        96
+      ],
+      "PoisonCoating.Specialization2": [
+        384,
+        864,
+        96,
+        96
+      ],
+      "ProvokingHits.Specialization1": [
+        480,
+        864,
+        96,
+        96
+      ],
+      "ProvokingHits.Specialization2": [
+        576,
+        864,
+        96,
+        96
+      ],
+      "Rebuild.Specialization1": [
+        672,
+        864,
+        96,
+        96
+      ],
+      "Rebuild.Specialization2": [
+        768,
+        864,
+        96,
+        96
+      ],
+      "RedMist.Specialization1": [
+        864,
+        864,
+        96,
+        96
+      ],
+      "RedMist.Specialization2": [
+        960,
+        864,
+        96,
+        96
+      ],
+      "ReverseGambit.Specialization1": [
+        1056,
+        864,
+        96,
+        96
+      ],
+      "ReverseGambit.Specialization2": [
+        0,
+        960,
+        96,
+        96
+      ],
+      "Ricochet.Specialization1": [
+        96,
+        960,
+        96,
+        96
+      ],
+      "Ricochet.Specialization2": [
+        192,
+        960,
+        96,
+        96
+      ],
+      "RightOnTarget.Specialization1": [
+        288,
+        960,
+        96,
+        96
+      ],
+      "RightOnTarget.Specialization2": [
+        384,
+        960,
+        96,
+        96
+      ],
+      "RottenFishSlap.Specialization1": [
+        480,
+        960,
+        96,
+        96
+      ],
+      "RottenFishSlap.Specialization2": [
+        576,
+        960,
+        96,
+        96
+      ],
+      "RuffiansRage.Specialization1": [
+        672,
+        960,
+        96,
+        96
+      ],
+      "RuffiansRage.Specialization2": [
+        768,
+        960,
+        96,
+        96
+      ],
+      "SapRush.Specialization1": [
+        864,
+        960,
+        96,
+        96
+      ],
+      "SapRush.Specialization2": [
+        960,
+        960,
+        96,
+        96
+      ],
+      "SavageSweeps.Specialization1": [
+        1056,
+        960,
+        96,
+        96
+      ],
+      "SavageSweeps.Specialization2": [
+        0,
+        1056,
+        96,
+        96
+      ],
+      "SecondWind.Specialization1": [
+        96,
+        1056,
+        96,
+        96
+      ],
+      "SecondWind.Specialization2": [
+        192,
+        1056,
+        96,
+        96
+      ],
+      "SharpenEdge.Specialization1": [
+        288,
+        1056,
+        96,
+        96
+      ],
+      "SharpenEdge.Specialization2": [
+        384,
+        1056,
+        96,
+        96
+      ],
+      "SixthSense.Specialization1": [
+        480,
+        1056,
+        96,
+        96
+      ],
+      "SixthSense.Specialization2": [
+        576,
+        1056,
+        96,
+        96
+      ],
+      "SnapOutOfIt.Specialization1": [
+        672,
+        1056,
+        96,
+        96
+      ],
+      "SnapOutOfIt.Specialization2": [
+        768,
+        1056,
+        96,
+        96
+      ],
+      "Steadfast.Specialization1": [
+        864,
+        1056,
+        96,
+        96
+      ],
+      "Steadfast.Specialization2": [
+        960,
+        1056,
+        96,
+        96
+      ],
+      "SuppressiveFire.Specialization1": [
+        1056,
+        1056,
+        96,
+        96
+      ],
+      "SuppressiveFire.Specialization2": [
+        0,
+        1152,
+        96,
+        96
+      ],
+      "TasteTheArc.Specialization1": [
+        96,
+        1152,
+        96,
+        96
+      ],
+      "TasteTheArc.Specialization2": [
+        192,
+        1152,
+        96,
+        96
+      ],
+      "TendonRupture.Specialization1": [
+        288,
+        1152,
+        96,
+        96
+      ],
+      "TendonRupture.Specialization2": [
+        384,
+        1152,
+        96,
+        96
+      ],
+      "ThermalImagingCamera.Specialization1": [
+        480,
+        1152,
+        96,
+        96
+      ],
+      "ThermalImagingCamera.Specialization2": [
+        576,
+        1152,
+        96,
+        96
+      ],
+      "Timber.Specialization1": [
+        672,
+        1152,
+        96,
+        96
+      ],
+      "Timber.Specialization2": [
+        768,
+        1152,
+        96,
+        96
+      ],
+      "ToughAsNails.Specialization1": [
+        864,
+        1152,
+        96,
+        96
+      ],
+      "ToughAsNails.Specialization2": [
+        960,
+        1152,
+        96,
+        96
+      ],
+      "TriggerControl.Specialization1": [
+        1056,
+        1152,
+        96,
+        96
+      ],
+      "TriggerControl.Specialization2": [
+        0,
+        1248,
+        96,
+        96
+      ],
+      "UntoTheBreach.Specialization1": [
+        96,
+        1248,
+        96,
+        96
+      ],
+      "UntoTheBreach.Specialization2": [
+        192,
+        1248,
+        96,
+        96
+      ],
+      "VengefulGuardian.Specialization1": [
+        288,
+        1248,
+        96,
+        96
+      ],
+      "VengefulGuardian.Specialization2": [
+        384,
+        1248,
+        96,
+        96
+      ],
+      "ZeroedIn.Specialization1": [
+        480,
+        1248,
+        96,
+        96
+      ],
+      "ZeroedIn.Specialization2": [
+        576,
+        1248,
+        96,
+        96
+      ]
+    }
+  },
+  "chooser": {
+    "size": [
+      480,
+      480
+    ],
+    "sprites": {
+      "assault_rifles": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "machine_guns": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "pistols": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "revolvers": [
+        288,
+        0,
+        96,
+        96
+      ],
+      "rifles": [
+        384,
+        0,
+        96,
+        96
+      ],
+      "shotguns": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "sub_machine_guns": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "axes": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "hammers": [
+        288,
+        96,
+        96,
+        96
+      ],
+      "knives": [
+        384,
+        96,
+        96,
+        96
+      ],
+      "swords": [
+        0,
+        192,
+        96,
+        96
+      ],
+      "botany": [
+        96,
+        192,
+        96,
+        96
+      ],
+      "construction": [
+        192,
+        192,
+        96,
+        96
+      ],
+      "electronics": [
+        288,
+        192,
+        96,
+        96
+      ],
+      "fishing": [
+        384,
+        192,
+        96,
+        96
+      ],
+      "hunting": [
+        0,
+        288,
+        96,
+        96
+      ],
+      "mechanics": [
+        96,
+        288,
+        96,
+        96
+      ],
+      "mining": [
+        192,
+        288,
+        96,
+        96
+      ],
+      "street_smarts": [
+        288,
+        288,
+        96,
+        96
+      ],
+      "thievery": [
+        384,
+        288,
+        96,
+        96
+      ],
+      "woodworking": [
+        0,
+        384,
+        96,
+        96
+      ],
+      "flexible_armor": [
+        96,
+        384,
+        96,
+        96
+      ],
+      "sturdy_armor": [
+        192,
+        384,
+        96,
+        96
+      ],
+      "endurance": [
+        288,
+        384,
+        96,
+        96
+      ],
+      "first_aid": [
+        384,
+        384,
+        96,
+        96
+      ]
+    }
+  }
+}

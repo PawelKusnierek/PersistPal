@@ -23,7 +23,7 @@
       url: /map/
       match: /map/
       icon: /images/map.gif
-    - label: Skill Tree Planner
+    - label: Build Planner
       url: /planner
       match: /planner.html
       icon: /images/planner.png
@@ -46,7 +46,7 @@
       match: /weapons/
       # Melee skill tab crop from PersistOnline_Screenshot_SkillTree.jpg in CipSoft's press kit.
       icon: /images/weapons.png
-    - label: Builds
+    - label: Build Guides
       url: /builds
       match: /builds.html
       icon: /images/builds.png

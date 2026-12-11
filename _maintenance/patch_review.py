@@ -370,9 +370,32 @@ def review_skills(package, version, args):
             print(f"  {key}")
     if version != SKILLS_VERSION:
         print(f"Review the skill reader against this build. The layouts were verified on {SKILLS_VERSION}.")
-    if args.export:
+    if args.export or args.export_icons or args.export_tooltips:
         if version != SKILLS_VERSION:
             raise ValueError(f"Verify the skill layouts on client {version} before exporting")
+    if args.export_icons:
+        from persist_skill_icons import export_skill_icons
+        export_skill_icons(package, current, REPO)
+    if version == SKILLS_VERSION:
+        from persist_skill_tooltips import installed_skill_tooltips
+        tooltip_source = REPO / "_data/skill_tooltips.json"
+        tooltips, unresolved = installed_skill_tooltips(package, current)
+        total = len(tooltips["skills"])
+        described = sum(bool(tooltip["lines"]) for tooltip in tooltips["skills"].values())
+        print(f"Client tooltips: {described}/{total} with descriptions, {len(unresolved)} with unresolved effects")
+        previous_tooltips = read_json(tooltip_source) if tooltip_source.exists() else {}
+        print("Site tooltips match the client export." if previous_tooltips == tooltips
+              else "Site tooltips differ from the client export.")
+        if args.export_tooltips:
+            entries = ",\n".join(
+                f"    {json.dumps(key)}: {json.dumps(value, ensure_ascii=False, separators=(',', ':'))}"
+                for key, value in tooltips["skills"].items()
+            )
+            result = f'{{\n  "clientVersion": "{version}",\n  "skills": {{\n{entries}\n  }}\n}}\n'
+            if not tooltip_source.exists() or tooltip_source.read_text(encoding="utf-8") != result:
+                replace_text(tooltip_source, result)
+                print("Updated the site's skill tooltips.")
+    if args.export:
         if current == previous:
             print("The skill tree catalog is already current.")
         else:
@@ -409,6 +432,8 @@ def main():
     skills.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
                         help="install folder or packages/Persist folder")
     skills.add_argument("--export", action="store_true", help="write the skill tree catalog")
+    skills.add_argument("--export-icons", action="store_true", help="export the client skill artwork using FFmpeg")
+    skills.add_argument("--export-tooltips", action="store_true", help="write the client tooltip descriptions and rank values")
     args = parser.parse_args()
     if args.check == "modifiers" and args.text_only and args.apply_values:
         parser.error("--apply-values requires the gameplay review")
