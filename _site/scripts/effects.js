@@ -34,6 +34,12 @@ import { effectMentions } from "./effect-links.js";
     }
 
     function revealAnchor() {
+        if (location.hash === "#food-buffs" || location.hash.startsWith("#cooking-")) {
+            const destination = new URL(document.querySelector("#food-buffs-link").href);
+            destination.hash = location.hash;
+            location.replace(destination);
+            return;
+        }
         const target = document.getElementById(location.hash.slice(1));
         if (!target?.closest(".effect-group")) return;
         search.value = "";

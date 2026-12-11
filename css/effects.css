@@ -61,7 +61,7 @@
 }
 
 .effect-group:is(#physical-debuffs, #mental-debuffs, #elemental-debuffs) { --effect-accent: #f0ab9d; }
-.effect-group:is(#buffs, #food-buffs) { --effect-accent: #b6d79d; }
+.effect-group#buffs { --effect-accent: #b6d79d; }
 
 .effect-group h2 {
     display: flex;

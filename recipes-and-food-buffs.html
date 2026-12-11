@@ -1,0 +1,144 @@
+---
+layout: default
+title: Recipes & Food Buffs | PersistPal
+heading: Recipes & Food Buffs
+description: Search Persist Online food buffs and browse cooking recipes by ingredient, quality, and buff tier.
+permalink: /recipes-and-food-buffs/
+hide_description: true
+content_class: effect-reference cooking-reference
+---
+<link rel="stylesheet" href="{{ '/css/effects.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/css/cooking.css' | relative_url }}">
+<script type="module" src="{{ '/scripts/cooking.js' | relative_url }}"></script>
+
+{% assign cooking = site.data.cooking %}
+{% assign catalog = site.data.effects %}
+{% assign effects = catalog.effects | where: "type", "food-buffs" %}
+{% assign page_url = page.url | relative_url %}
+{% assign atlas_size = catalog.art.size %}
+{% assign atlas_width = atlas_size | times: catalog.art.columns %}
+{% assign atlas_url = '/images/effects/icons.webp' | relative_url %}
+{% assign recipe_atlas_url = '/images/cooking-recipes.webp' | relative_url %}
+
+<nav class="cooking-navigation" aria-label="Cooking reference">
+    <a href="#recipes">Recipes</a>
+    <a href="#food-buffs">Food Buffs</a>
+</nav>
+<form class="effect-filters cooking-search" role="search" aria-label="Filter recipes and food buffs" hidden>
+    <label class="effect-search">
+        Search recipes and food buffs
+        <input id="cooking-search" type="search" placeholder="Food, ingredient or buff name" autocomplete="off">
+    </label>
+    <button type="reset">Clear search</button>
+</form>
+
+<section id="recipes" class="cooking-panel" aria-labelledby="recipes-heading" data-cooking-panel>
+    <div class="cooking-panel-header">
+        <h2 id="recipes-heading">Recipes</h2>
+        <p data-result-count aria-live="polite">{{ cooking.recipes.size }} recipes</p>
+    </div>
+    <p class="cooking-filter" hidden>
+        Showing recipes with <strong id="active-food-buff"></strong>
+        <a href="{{ page_url }}#recipes">Clear buff filter</a>
+    </p>
+    <p class="cooking-empty" data-empty hidden>No recipes match your search.</p>
+    <div class="cooking-grid recipe-grid" style="--recipe-atlas: url('{{ recipe_atlas_url }}'); --recipe-atlas-columns: {{ cooking.art.columns }}">
+        {% for recipe in cooking.recipes %}
+        {% assign icon_column = recipe.icon | modulo: cooking.art.columns %}
+        {% assign icon_row = recipe.icon | divided_by: cooking.art.columns %}
+        <article class="cooking-card recipe-card" id="{{ recipe.id }}" tabindex="-1"
+                 data-buffs="{{ recipe.buffs | join: ' ' }}">
+            <header class="recipe-header">
+                <span class="recipe-icon" aria-hidden="true"
+                      style="--recipe-icon-column: {{ icon_column }}; --recipe-icon-row: {{ icon_row }}"></span>
+                <div class="recipe-heading">
+                    <h3><a href="#{{ recipe.id }}">{{ recipe.name | escape }}</a></h3>
+                    <span class="recipe-quality" data-quality="{{ recipe.quality | downcase }}">{{ recipe.quality }}</span>
+                </div>
+            </header>
+            <div class="recipe-details">
+                <div>
+                    <h4>Ingredients</h4>
+                    <ul class="recipe-ingredients">
+                        {% for ingredient in recipe.ingredients %}
+                        <li data-quality="{{ ingredient.quality | downcase }}">
+                            <span class="ingredient-quantity">{{ ingredient.quantity }}×</span>
+                            {% if ingredient.recipe -%}
+                            <a class="ingredient-name" href="#{{ ingredient.recipe }}" title="{{ ingredient.quality | escape }}">{{ ingredient.name | escape }}</a>
+                            {%- else -%}
+                            <span class="ingredient-name" title="{{ ingredient.quality | escape }}">{{ ingredient.name | escape }}</span>
+                            {%- endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div>
+                    <h4>Food buffs</h4>
+                    <ul class="recipe-buffs">
+                        {% for id in recipe.buffs %}
+                        {% assign effect = effects | where: "id", id | first %}
+                        {% assign tier_label = effect.name | split: ' (' | last | remove: ')' %}
+                        <li>
+                            <a href="#{{ id }}" data-buff-text="{{ effect.name | escape }} {{ effect.description | escape }}">
+                                <span class="cooking-tier">{{ tier_label }}</span>
+                                <span>{{ effect.description | escape }}</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="food-buffs" class="cooking-panel" aria-labelledby="food-buffs-heading" data-cooking-panel>
+    <div class="cooking-panel-header">
+        <h2 id="food-buffs-heading">Food Buffs</h2>
+        <p data-result-count aria-live="polite">{{ cooking.buffs.size }} food buffs</p>
+    </div>
+    <p class="cooking-empty" data-empty hidden>No food buffs match your search.</p>
+    <div class="cooking-grid buff-grid" style="--effect-atlas: url('{{ atlas_url }}'); --effect-atlas-width: {{ atlas_width }}px">
+        {% for group in cooking.buffs %}
+        {% assign first_effect = effects | where: "id", group.tiers.first | first %}
+        <article class="cooking-card food-buff-card" id="{{ group.id }}" tabindex="-1"
+                 data-tiers="{{ group.tiers | join: ' ' }}" data-buff-name="{{ group.name | escape }}">
+            <header class="food-buff-header">
+                {% if first_effect.icon != nil %}
+                {% assign x = first_effect.icon | modulo: catalog.art.columns | times: atlas_size %}
+                {% assign y = first_effect.icon | divided_by: catalog.art.columns | times: atlas_size %}
+                <span class="effect-icon" aria-hidden="true" style="--icon-x: -{{ x }}px; --icon-y: -{{ y }}px"></span>
+                {% endif %}
+                <h3><a href="#{{ group.id }}">{{ group.name | escape }}</a></h3>
+            </header>
+            <ul class="food-buff-tiers">
+                {% assign group_sources = "" | split: "," %}
+                {% for id in group.tiers %}
+                {% assign effect = effects | where: "id", id | first %}
+                {% assign sources = cooking.recipes | where_exp: "recipe", "recipe.buffs contains id" %}
+                {% assign group_sources = group_sources | concat: sources %}
+                {% assign tier_label = effect.name | split: ' (' | last | remove: ')' %}
+                <li class="food-buff-tier" id="{{ id }}" tabindex="-1" data-buff-name="{{ effect.name | escape }}"
+                    data-buff-text="{{ effect.name | escape }} {{ effect.description | escape }}">
+                    <span class="cooking-tier">{{ tier_label }}</span>
+                    <span>{{ effect.description | escape }}</span>
+                    <a class="tier-recipes" href="{{ page_url }}?buff={{ id }}#recipes"
+                       aria-label="{{ sources.size }} {% if sources.size == 1 %}recipe{% else %}recipes{% endif %} for {{ effect.name | escape }}">{{ sources.size }} {% if sources.size == 1 %}recipe{% else %}recipes{% endif %}</a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% assign group_sources = group_sources | map: "id" | uniq %}
+            <footer class="food-buff-footer">
+                <a href="{{ page_url }}?buff={{ group.id }}#recipes">View all {{ group_sources.size }} recipes<span class="cooking-visually-hidden"> for {{ group.name | escape }}</span></a>
+                {% if first_effect.duration %}
+                {% assign hours = first_effect.duration | divided_by: 3600 %}
+                {% assign minutes = first_effect.duration | modulo: 3600 | divided_by: 60 %}
+                {% assign seconds = first_effect.duration | modulo: 60 %}
+                <span>Base duration <strong>{% if hours > 0 %}{{ hours }}h {% endif %}{% if minutes > 0 %}{{ minutes }}m {% endif %}{% if seconds > 0 %}{{ seconds }}s{% endif %}</strong></span>
+                {% endif %}
+            </footer>
+        </article>
+        {% endfor %}
+    </div>
+</section>

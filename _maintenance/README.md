@@ -115,11 +115,23 @@ python -B _maintenance/patch_review.py effects
 
 Run this read-only check on each patch. It compares the effects in `resources.assets` and the English `effect` localization table with [the web catalog](../_data/effects.json). It also checks the streamed texture data behind the icon atlas. Review the installed client version and update the reader after verifying layout changes.
 
-- The catalog for Windows client `0.7.0.12` covers physical, mental and elemental debuffs, buffs, and food buffs. Immunity records are excluded from Buffs.
+- The catalog for Windows client `0.7.0.12` covers physical, mental and elemental debuffs, buffs, and food buffs. The Recipes & Food Buffs page uses the food buff entries. Immunity records are excluded from Buffs.
 - Use the client's effect type and English tooltip for the initial classification and description. The catalog reads fixed base durations, tick intervals and stack limits from effect records. Some functional durations resolve to constant integer assets. Cooking values come from the tier pointers and description graphs in each effect group.
 - The reader evaluates supported effect descriptions with the same graph reader as the Build Planner. After updating the planner's skill trees and tooltip export, rerun the effect check. Preserve missing icons and unresolved details as such. A related skill tooltip is shown with its own label when it is available.
 - Preserve the public fragments used by [effect links](../_data/effect_links.yml). Keep enemy summaries linked to the applicable catalog entries.
 - With FFmpeg on the path, run `python -B _maintenance/patch_review.py effects --export` to update the catalog, atlas, and navigation icon. Preview `/buffs-and-debuffs/` on desktop and mobile. Test search, a category filter and a direct link. Check links from Enemies, Modifiers, and the Build Planner's skill inspector, then review the generated files and run the read-only check again.
+
+## Recipes & Food Buffs
+
+```powershell
+python -B _maintenance/patch_review.py cooking
+```
+
+Run this read-only check on each patch. It compares [the cooking catalog](../_data/cooking.json) with `CookingRecipe` assets in `resources.assets`. The reader for Windows client `0.7.0.12` follows each recipe's outcome and ingredient item pointers, records ingredient quantities and item qualities, and resolves English names through the same item localization tables as Weapons. It reads qualities from both `Consumable` and `Commodity` records. The outcome also supplies its inventory sprite and `Effects/Gain` consume modifiers. Recipes are sorted by item quality and then by English name. Food buff tiers follow the `EffectGroup` pointers and use the descriptions, base durations and icons in [the effect catalog](../_data/effects.json).
+
+The export includes each cooking recipe whose outcome lacks the `NotInGame` flag. It links an ingredient to its recipe when the ingredient is another cooking outcome. Recipe unlocks and server-side availability require in-game verification.
+
+Review additions, removals and changed links against the installed client. If the record layout or effect groups change, verify the reader and update the effect export first. With FFmpeg on the path, run `python -B _maintenance/patch_review.py cooking --export` to refresh the catalog and [recipe icon atlas](../images/cooking-recipes.webp), then repeat the read-only comparison. At `/recipes-and-food-buffs/`, test search by buff and ingredient, open the recipes for a buff family and a single tier, and follow a cooked ingredient to its recipe. Check the inventory icons, rarity order and colours on desktop and mobile. Check that old food buff deep links on `/buffs-and-debuffs/` open the moved entries.
 
 ## World map
 

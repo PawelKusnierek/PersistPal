@@ -10,6 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from persist_cooking import ICON_ATLAS as COOKING_ATLAS, installed_cooking
 from persist_effects import ATLAS_NAME as EFFECT_ATLAS, installed_effects
 from persist_localization import read_table
 from persist_enemies import VERIFIED_VERSION as ENEMIES_VERSION, installed_enemies
@@ -449,6 +450,49 @@ def review_effects(package, version, args):
         print("Updated the effect catalog and icon atlas.")
 
 
+def review_cooking(package, version, args):
+    source = REPO / "_data/cooking.json"
+    artwork = REPO / "images" / COOKING_ATLAS
+    expected = read_json(source) if source.exists() else {}
+    current, image = installed_cooking(package, version, read_json(REPO / "_data/effects.json"), render=args.export)
+    print(f"Installed client {version}: {len(current['recipes'])} cooking recipes, "
+          f"{len(current['buffs'])} food buffs ({sum(len(group['tiers']) for group in current['buffs'])} tiers), "
+          f"{current['art']['count']} recipe icons")
+    for label in ("recipes", "buffs"):
+        old = {row["id"]: row for row in expected.get(label, [])}
+        new = {row["id"]: row for row in current[label]}
+        for action, ids in (
+            ("Added", new.keys() - old.keys()),
+            ("Absent", old.keys() - new.keys()),
+            ("Changed", {key for key in old.keys() & new.keys() if old[key] != new[key]}),
+        ):
+            print(f"{action} {label}: {len(ids)}")
+            if expected and ids:
+                print("  " + ", ".join(sorted(ids)))
+        if old.keys() == new.keys() and list(old) != list(new):
+            print(f"The ordering of {label} differs from the catalog.")
+    recorded_art = expected.get("art", {})
+    if recorded_art.get("sourceHash") != current["art"]["sourceHash"]:
+        print("Client recipe icon sources differ from the catalog.")
+    if artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest() == recorded_art.get("webHash"):
+        print("The web recipe icon atlas matches the catalog.")
+    elif not args.export:
+        print("The web recipe icon atlas is missing or differs from the catalog.")
+    if args.export:
+        current["art"]["webHash"] = hashlib.sha256(image).hexdigest()
+        with tempfile.TemporaryDirectory(dir=artwork.parent) as temp_dir:
+            candidate = Path(temp_dir) / artwork.name
+            candidate.write_bytes(image)
+            candidate.replace(artwork)
+        header = json.dumps({key: current[key] for key in ("clientVersion", "art")}, indent=2)
+        sections = []
+        for label in ("buffs", "recipes"):
+            rows = ",\n".join(f"    {json.dumps(row, ensure_ascii=False)}" for row in current[label])
+            sections.append(f'  "{label}": [\n{rows}\n  ]')
+        replace_text(source, header[:-2] + ",\n" + ",\n".join(sections) + "\n}\n")
+        print("Updated the cooking catalog and recipe icon atlas.")
+
+
 def review_skills(package, version, args):
     source = REPO / "_data/skill_trees.json"
     previous = read_json(source) if source.exists() else {}
@@ -557,6 +601,11 @@ def main():
     effects.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
                          help="install folder or packages/Persist folder")
     effects.add_argument("--export", action="store_true", help="write the effect catalog and render icons with FFmpeg")
+    cooking = checks.add_parser("cooking", help="compare cooking ingredients, outcomes and food buffs with the wiki")
+    cooking.set_defaults(run=review_cooking)
+    cooking.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
+                         help="install folder or packages/Persist folder")
+    cooking.add_argument("--export", action="store_true", help="write the verified cooking catalog and render icons with FFmpeg")
     skills = checks.add_parser("skills", help="compare character skill trees and rank tables with the planner data")
     skills.set_defaults(run=review_skills)
     skills.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,

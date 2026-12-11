@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Buffs & Debuffs | PersistPal
-description: Look up Persist Online buffs, food buffs and debuffs by name and in-game icon.
+description: Look up Persist Online buffs and debuffs by name and in-game icon.
 permalink: /buffs-and-debuffs/
 hide_heading: true
 hide_description: true
@@ -11,6 +11,8 @@ content_class: effect-reference
 <script type="module" src="{{ '/scripts/effects.js' | relative_url }}"></script>
 
 {% assign catalog = site.data.effects %}
+{% assign effects = catalog.effects | where_exp: "effect", "effect.type != 'food-buffs'" %}
+{% assign cooking_url = '/recipes-and-food-buffs/' | relative_url %}
 
 <form class="effect-filters" role="search" aria-label="Filter buffs and debuffs" hidden>
     <label class="effect-search">
@@ -21,8 +23,10 @@ content_class: effect-reference
         Effect type
         <select id="effect-type">
             <option value="">All effects</option>
-            {% for group in catalog.types %}
+            {% for group in catalog.types -%}
+            {% unless group[0] == "food-buffs" -%}
             <option value="{{ group[0] }}">{{ group[1] }}</option>
+            {% endunless -%}
             {% endfor %}
         </select>
     </label>
@@ -30,7 +34,8 @@ content_class: effect-reference
 </form>
 
 <div class="effect-meta">
-    <p id="effect-count" aria-live="polite">{{ catalog.effects.size }} effects</p>
+    <p id="effect-count" aria-live="polite">{{ effects.size }} effects</p>
+    <a class="effect-reference-link" id="food-buffs-link" href="{{ cooking_url }}#food-buffs">Recipes &amp; Food Buffs</a>
 </div>
 <p id="effect-empty" hidden>No effects match these filters.</p>
 <script type="application/json" id="effect-mentions">{{ site.data.effect_links.mentions | jsonify }}</script>
@@ -41,7 +46,8 @@ content_class: effect-reference
 <div class="effect-catalog" style="--effect-atlas: url('{{ atlas_url }}'); --effect-atlas-width: {{ atlas_width }}px">
     {% for type in catalog.types %}
     {% assign group = type[0] %}
-    {% assign entries = catalog.effects | where: "type", group %}
+    {%- if group == "food-buffs" %}{% continue %}{% endif %}
+    {% assign entries = effects | where: "type", group %}
     <section class="effect-group" id="{{ group }}" aria-labelledby="{{ group }}-heading">
         <h2 id="{{ group }}-heading">{{ type[1] }} <span>{{ entries.size }}</span></h2>
         <div class="effect-grid">

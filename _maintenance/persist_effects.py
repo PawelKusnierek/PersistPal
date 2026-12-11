@@ -148,18 +148,24 @@ def read_effect(asset, payload, data):
     }
 
 
-def apply_food_group(payload, records, data):
+def food_group_fields(payload):
     reader = io.BytesIO(payload)
-    localization_reference(reader, data)
+    aligned_string(reader)  # Name fallback
+    table_key(reader, {})
     icon = local_pointer(reader)
     read_exact(reader, 16)  # Group type and parent pointer
     description_root = ref(payload, reader.tell() + 56)
     read_exact(reader, 216)  # Group description and tier display graphs
     count, = unpack(reader, "<I")
-    if not 0 < count <= len(records):
+    if not 0 < count <= (len(payload) - reader.tell()) // 24:
         raise ValueError("Unexpected cooking group tier count")
-    for _ in range(count):
-        target, value = local_pointer(reader), local_pointer(reader)
+    tiers = [(local_pointer(reader), local_pointer(reader)) for _ in range(count)]
+    return icon, description_root, tiers
+
+
+def apply_food_group(payload, records, data):
+    icon, description_root, tiers = food_group_fields(payload)
+    for target, value in tiers:
         effect = records[target]
         if effect["type"] != "food-buffs":
             raise ValueError("Cooking group points to a different effect type")
@@ -241,7 +247,7 @@ def icon_inputs(assets, requested):
             name = aligned_string(reader)
             sprites[path] = read_sprite(name, reader.read())
     if sprites.keys() != requested:
-        raise ValueError("One or more effect icons no longer resolve to a sprite")
+        raise ValueError("One or more icons no longer resolve to a sprite")
     pointers_needed = {sprite[0] for sprite in sprites.values()}
     textures = {}
     for path, offset, size in serialized_objects(assets, 28):

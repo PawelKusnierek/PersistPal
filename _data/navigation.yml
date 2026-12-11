@@ -51,6 +51,10 @@
       url: /buffs-and-debuffs/
       match: /buffs-and-debuffs/
       icon: /images/effects/navigation.webp
+    - label: Recipes & Food Buffs
+      url: /recipes-and-food-buffs/
+      match: /recipes-and-food-buffs/
+      icon: /images/cooking.webp
     - label: Modifiers
       url: /modifiers
       match: /modifiers.html
