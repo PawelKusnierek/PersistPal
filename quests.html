@@ -11,7 +11,7 @@ scripts:
 <div id="quests-content">
 <p class="expandable-section-intro"><strong>Warning: spoilers ahead!</strong></p>
 
-<details class="expandable-section">
+<details class="expandable-section" id="current-calibration">
     <summary>A Stronghold's Bones: Current Calibration</summary>
     <div class="expandable-section_body">
         <p>The correct order of buildings for the switches:</p>
@@ -22,17 +22,18 @@ scripts:
         <li>Community Center (Big building with Auction House, Level 0)
         <li>Violet's Flower Shop (Level 0)
         </ol>
+        <p>{% include map-preview-link.html url="https://persistpal.com/map/?marker=-393.203%2C-102.652%2Cred&marker=-265.738%2C-66.047%2Cred&marker=-327.836%2C-102.652%2Cred&marker=-395.164%2C-66.047%2Cred&marker=-398.432%2C-152.331%2Cred" title="Current Calibration locations" %}</p>
     </div>
 </details>
 
-<details class="expandable-section">
+<details class="expandable-section" id="memento-lost-heirloom">
     <summary>Memento: Lost Heirloom</summary>
     <div class="expandable-section_body">
-        <ul><li>Follow the 'Bones' Trail leading away from the grave (Mr. Snoop is located at level -1 in the underground garage around 100m West from the Grave)</ul>
+        Follow the 'Bones' Trail leading away from the grave. Can be found on -1 in an underground garage. <br>{% include map-preview-link.html url="https://persistpal.com/map/?x=-534.256&z=97.099" title="Lost Heirloom location" %}
     </div>
 </details>
 
-<details class="expandable-section">
+<details class="expandable-section" id="ancient-gears">
     <summary>Let There Be Light: Ancient gears</summary>
     <div class="expandable-section_body">
         <p>The correct order to insert the fuses can be found in a note on a nearby corpse:</p>
@@ -44,27 +45,18 @@ scripts:
     </div>
 </details>
 
-<details class="expandable-section">
+<details class="expandable-section" id="tinkerers-legacy">
     <summary>The Tinkerer's Legacy</summary>
     <div class="expandable-section_body">
         <ul>
-        <li>Mission 1: A Fragment of Genius<br>Can be found on the 3rd floor in the Toy Factory, big building East/North East of Junction with a Big Brown Toy Bear on top of the building, approx. 450m East of Junction
-        <li>Mission 2: The Spinning Crystal<br>Can be found on the 2nd floor in the Parkside Mall Jeweller's Store, South West of Junction
-        <li>Mission 3: Threads of Harmony<br>Can be found on the ground floor inside the 'Special Repairs' Factory Building approx. 350m East of Junction (Near a Raider base)
-        <li>Mission 4: Box of Secrets<br>Can be found inside the closest building at a Junkyard 1.5 km South/South East of Junction
-        <li>Mission 5: The Artisan's Key<br>Can be found at the Lumbermill South/South East of Junction, near where you get the Yellow Summer Dress for Miles Miller, approx 600m East/South East of Junction
+        <li>Mission 1: A Fragment of Genius<br>On the 3rd floor of the Toy Factory, the large building with a Big Brown Toy Bear on top.<br>{% include map-preview-link.html url="https://persistpal.com/map/?x=67.117&z=-2.259" title="A Fragment of Genius location" %}
+        <li>Mission 2: The Spinning Crystal<br>On the 2nd floor of the Parkside Mall Jeweller's Store.<br>{% include map-preview-link.html url="https://persistpal.com/map/?x=-502.88&z=-270.916" title="The Spinning Crystal location" %}
+        <li>Mission 3: Threads of Harmony<br>On the ground floor inside the 'Special Repairs' Factory Building, near a Raider base.<br>{% include map-preview-link.html url="https://persistpal.com/map/?x=-38.123&z=57.879" title="Threads of Harmony location" %}
+        <li>Mission 4: Box of Secrets<br>Inside a building at the north of Junkyard.<br>{% include map-preview-link.html url="https://persistpal.com/map/?x=607.046&z=-1185.395" title="Box of Secrets location" %}
+        <li>Mission 5: The Artisan's Key<br>At the Lumbermill.<br>{% include map-preview-link.html url="https://persistpal.com/map/?x=-45.314&z=-651.35" title="The Artisan's Key location" %}
         </ul>
     </div>
 </details>
-{% if jekyll.environment == 'development' %}
-<details class="expandable-section">
-    <summary>Map preview example</summary>
-    <div class="expandable-section_body">
-        <p>Two sample markers for testing the preview.
-            {% include map-preview-link.html url="https://persistpal.com/map/?marker=400%2C400%2Cblue&marker=1100%2C850%2Cpurple" title="Example quest map" %}
-        </p>
-    </div>
-</details>
-{% endif %}
 </div>
+<script src="{{ '/scripts/quest-spoilers.js' | relative_url }}" defer></script>
 {% include map-preview.html %}

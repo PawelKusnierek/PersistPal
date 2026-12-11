@@ -12,6 +12,7 @@ from pathlib import Path
 
 from persist_localization import read_table
 from persist_mod_slots import installed_modifier_gameplay
+from persist_skills import VERIFIED_VERSION as SKILLS_VERSION, installed_skills
 from persist_weapon_sprites import read_sprite_sources, render_sprite
 from persist_weapons import VERIFIED_VERSION as WEAPONS_VERSION, installed_weapons
 from persist_world_map import review_map
@@ -329,6 +330,56 @@ def review_weapons(package, version, args):
         print("Updated the site's weapon catalog.")
 
 
+def review_skills(package, version, args):
+    source = REPO / "_data/skill_trees.json"
+    previous = read_json(source) if source.exists() else {}
+    current = installed_skills(package, version)
+
+    def tree_index(catalog):
+        return {tree["id"]: (category["id"], tree)
+                for category in catalog.get("categories", []) for tree in category["trees"]}
+
+    old, new = tree_index(previous), tree_index(current)
+    trees = [tree for _, tree in new.values()]
+    active = [skill for tree in trees for skill in [*tree["actives"], tree["ultimate"]]]
+    nodes = [*active, *(node for tree in trees for node in tree["passives"]),
+             *(node for skill in active for field in ("enhancers", "specializations") for node in skill.get(field, []))]
+    print(f"Installed client {version}: {len(trees)} skill trees, {len(nodes)} skill nodes")
+    professions = [tree["name"] for category, tree in new.values() if category == "profession"]
+    print(f"Professions ({len(professions)}): {', '.join(professions)}")
+    print(f"Description templates found: {sum(bool(node['descriptionTemplates']) for node in nodes)}/{len(nodes)} nodes")
+    for field in ("staminaCost", "cooldownSeconds"):
+        tables = [skill[field] for skill in active if skill[field] is not None]
+        custom = sum(table["customHandling"] for table in tables)
+        print(f"{field} tables: {len(tables)}/{len(active)} abilities ({custom} with custom handling)")
+    if previous:
+        print(f"Site catalog version: {previous['clientVersion']}")
+        for action, keys in (
+            ("Added", new.keys() - old.keys()),
+            ("Absent", old.keys() - new.keys()),
+            ("Changed", {key for key in old.keys() & new.keys() if old[key] != new[key]}),
+        ):
+            print(f"{action} trees: {len(keys)}")
+            for key in sorted(keys):
+                print(f"  {(new.get(key) or old[key])[1]['name']}")
+        old_curves, new_curves = previous["xpCurves"], current["xpCurves"]
+        changed_curves = sorted(key for key in old_curves.keys() | new_curves.keys()
+                                if old_curves.get(key) != new_curves.get(key))
+        print(f"Changed XP curves: {len(changed_curves)}")
+        for key in changed_curves:
+            print(f"  {key}")
+    if version != SKILLS_VERSION:
+        print(f"Review the skill reader against this build. The layouts were verified on {SKILLS_VERSION}.")
+    if args.export:
+        if version != SKILLS_VERSION:
+            raise ValueError(f"Verify the skill layouts on client {version} before exporting")
+        if current == previous:
+            print("The skill tree catalog is already current.")
+        else:
+            replace_text(source, json.dumps(current, ensure_ascii=False, indent=2) + "\n")
+            print("Updated the skill tree catalog.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     checks = parser.add_subparsers(dest="check", required=True)
@@ -353,6 +404,11 @@ def main():
                          help="install folder or packages/Persist folder")
     weapons.add_argument("--export", action="store_true", help="write the verified weapon catalog")
     weapons.add_argument("--export-sprites", action="store_true", help="render the active inventory sprites as WebP")
+    skills = checks.add_parser("skills", help="compare character skill trees and rank tables with the planner data")
+    skills.set_defaults(run=review_skills)
+    skills.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
+                        help="install folder or packages/Persist folder")
+    skills.add_argument("--export", action="store_true", help="write the skill tree catalog")
     args = parser.parse_args()
     if args.check == "modifiers" and args.text_only and args.apply_values:
         parser.error("--apply-values requires the gameplay review")

@@ -1,3 +1,3 @@
 {%- assign map_parts = include.url | split: '?' -%}
 <a class="map-preview-link" data-map-preview{% if include.title %} data-map-title="{{ include.title | escape }}"{% endif %}
-   href="{{ '/map/' | relative_url }}{% if map_parts[1] %}?{{ map_parts[1] | escape }}{% endif %}">{{ include.label | default: 'Map here' | escape }}</a>
+   href="{{ '/map/' | relative_url }}{% if map_parts[1] %}?{{ map_parts[1] | escape }}{% endif %}">Map Preview</a>

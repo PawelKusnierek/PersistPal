@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "clientVersion": "0.7.0.12",
+  "badges": {
+    "firstCharacterLevel": 10,
+    "lastCharacterLevel": 85,
+    "badgesPerCharacterLevel": 1,
+    "ultimateCharacterLevels": [45, 55, 65, 75, 85]
+  },
+  "tree": {
+    "pointsPerLevel": 1,
+    "initialLevelCap": 10,
+    "badgeGates": [
+      { "fromCap": 10, "toCap": 15, "badge": "normal", "requiredSpentPoints": 10 },
+      { "fromCap": 15, "toCap": 20, "badge": "normal", "requiredSpentPoints": 15 },
+      { "fromCap": 20, "toCap": 25, "badge": "normal", "requiredSpentPoints": 20 },
+      { "fromCap": 25, "toCap": 30, "badge": "normal", "requiredSpentPoints": 25 },
+      { "fromCap": 30, "toCap": 35, "badge": "normal", "requiredSpentPoints": 30 },
+      { "fromCap": 35, "toCap": 40, "badge": "normal", "requiredSpentPoints": 35 },
+      { "fromCap": 40, "toCap": 45, "badge": "normal", "requiredSpentPoints": 40 },
+      { "fromCap": 45, "toCap": 50, "badge": "ultimate", "requiredSpentPoints": 45 }
+    ]
+  },
+  "activeSkill": {
+    "baseRanksRequiredForEnhancers": 1,
+    "enhancerRanksRequiredForSpecialization": 10,
+    "maxSelectedSpecializations": 1
+  }
+}
