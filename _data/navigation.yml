@@ -24,8 +24,8 @@
       match: /map/
       icon: /images/map.gif
     - label: Build Planner
-      url: /planner
-      match: /planner.html
+      url: /build-planner/
+      match: /build-planner/
       icon: /images/planner.png
 - title: Wiki & Guides
   items:
