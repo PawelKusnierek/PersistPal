@@ -10,7 +10,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+from persist_effects import ATLAS_NAME as EFFECT_ATLAS, installed_effects
 from persist_localization import read_table
+from persist_enemies import VERIFIED_VERSION as ENEMIES_VERSION, installed_enemies
 from persist_mod_slots import installed_modifier_gameplay
 from persist_skills import VERIFIED_VERSION as SKILLS_VERSION, installed_skills
 from persist_weapon_sprites import read_sprite_sources, render_sprite
@@ -330,6 +332,123 @@ def review_weapons(package, version, args):
         print("Updated the site's weapon catalog.")
 
 
+def review_enemies(package, version, args):
+    source = REPO / "_data/enemies.json"
+    manifest_path = REPO / "_data/enemy_art.json"
+    art_dir = REPO / "images/enemies"
+    previous = read_json(source) if source.exists() else {}
+    current, artwork = installed_enemies(package, version)
+
+    def entries(catalog):
+        return {entry["id"]: entry for group in catalog.get("groups", []) for entry in group["entries"]}
+
+    old, new = entries(previous), entries(current)
+    print(f"Installed client {version}: {len(new)} enemy entries")
+    for group in current["groups"]:
+        linked = sum(entry["availability"] == "ring" for entry in group["entries"])
+        print(f"  {group['name']}: {linked}/{len(group['entries'])} with a positive-weight ring link")
+    for action, keys in (
+        ("Added", new.keys() - old.keys()),
+        ("Absent", old.keys() - new.keys()),
+        ("Changed", {key for key in old.keys() & new.keys() if old[key] != new[key]}),
+    ):
+        print(f"{action} enemy entries: {len(keys)}")
+        for key in sorted(keys):
+            entry = new.get(key) or old[key]
+            if action == "Changed":
+                fields = ", ".join(field for field in entry if entry[field] != old[key].get(field))
+                print(f"  {entry['name']} ({fields})")
+            else:
+                print(f"  {entry['name']}")
+    if version != ENEMIES_VERSION:
+        print(f"Review the enemy layouts against this build. The reader was verified on {ENEMIES_VERSION}.")
+    if args.export or args.export_art:
+        if version != ENEMIES_VERSION:
+            raise ValueError(f"Verify the enemy layouts on client {version} before exporting")
+    manifest = read_json(manifest_path) if manifest_path.exists() else {}
+    if args.export_art:
+        from persist_enemy_art import export_enemy_art
+
+        updated, unresolved = export_enemy_art(package, current["groups"], artwork, art_dir)
+        updated = {"clientVersion": version, **updated}
+        if updated != manifest:
+            manifest = updated
+            replace_text(manifest_path, json.dumps(manifest, indent=2) + "\n")
+        print(f"Rendered {len(manifest['entries'])} enemy entries with individual art.")
+        if unresolved:
+            print(f"Individual art unavailable for: {', '.join(unresolved)}")
+    if not manifest or manifest.get("clientVersion") != version:
+        print("Review the artwork against this build.")
+    if manifest:
+        files = {"navigation.webp"}
+        for field in ("entries", "categoryIcons", "factionIcons"):
+            files.update(manifest.get(field, {}).values())
+        missing = sorted(file for file in files if not (art_dir / file).is_file())
+        if missing:
+            raise ValueError(f"Missing enemy artwork: {', '.join(missing)}")
+        print(f"Artwork files present: {len(files)}")
+    if args.export:
+        if current != previous:
+            groups = []
+            for group in current["groups"]:
+                group_body = ",\n".join(f"        {json.dumps(entry, ensure_ascii=False)}"
+                                         for entry in group["entries"])
+                groups.append(f'    {{\n      "id": "{group["id"]}", "name": "{group["name"]}",\n'
+                              f'      "entries": [\n{group_body}\n      ]\n    }}')
+            content = ",\n".join(groups)
+            replace_text(source, f'{{\n  "clientVersion": "{version}",\n  "groups": [\n{content}\n  ]\n}}\n')
+            print("Updated the enemy catalog.")
+
+
+def review_effects(package, version, args):
+    source = REPO / "_data/effects.json"
+    artwork = REPO / "images/effects" / EFFECT_ATLAS
+    expected = read_json(source) if source.exists() else {}
+    skill_catalog = read_json(REPO / "_data/skill_trees.json")
+    skill_tooltips = read_json(REPO / "_data/skill_tooltips.json")["skills"]
+    current, images = installed_effects(package, version, skill_catalog, skill_tooltips, render=args.export)
+    if images:
+        current["art"]["webHash"] = hashlib.sha256(images[EFFECT_ATLAS]).hexdigest()
+
+    def entries(catalog):
+        return {entry["id"]: {key: value for key, value in entry.items() if key != "icon"}
+                for entry in catalog.get("effects", [])}
+
+    rows = current["effects"]
+    old, new = entries(expected), entries(current)
+    print(f"Installed client {version}: {len(rows)} effects, {current['art']['count']} distinct icons")
+    for action, differences in (
+        ("Added", new.keys() - old.keys()),
+        ("Absent", old.keys() - new.keys()),
+        ("Changed", {key for key in old.keys() & new.keys() if old[key] != new[key]}),
+    ):
+        print(f"{action} effects: {len(differences)}")
+        if expected and differences:
+            print("  " + ", ".join(sorted(differences)))
+    print(f"Effects without a client sprite: {sum('icon' not in row for row in rows)}")
+    print(f"Effects without a resolved explanation or related skill tooltip: "
+          f"{sum(not (row['description'] or row.get('skillDescription')) for row in rows)}")
+    recorded_art = expected.get("art", {})
+    if recorded_art.get("sourceHash") != current["art"]["sourceHash"]:
+        print("Client icon sources differ from the catalog.")
+    if artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest() == recorded_art.get("webHash"):
+        print("The web icon atlas matches the catalog.")
+    elif not args.export:
+        print("The web icon atlas is missing or differs from the catalog.")
+
+    if args.export:
+        artwork.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=artwork.parent) as temp_dir:
+            for name, image in images.items():
+                candidate = Path(temp_dir) / name
+                candidate.write_bytes(image)
+                candidate.replace(artwork.parent / name)
+        header = json.dumps({key: value for key, value in current.items() if key != "effects"}, indent=2)
+        body = ",\n".join(f"    {json.dumps(row, ensure_ascii=False)}" for row in rows)
+        replace_text(source, header[:-2] + ',\n  "effects": [\n' + body + "\n  ]\n}\n")
+        print("Updated the effect catalog and icon atlas.")
+
+
 def review_skills(package, version, args):
     source = REPO / "_data/skill_trees.json"
     previous = read_json(source) if source.exists() else {}
@@ -427,6 +546,17 @@ def main():
                          help="install folder or packages/Persist folder")
     weapons.add_argument("--export", action="store_true", help="write the verified weapon catalog")
     weapons.add_argument("--export-sprites", action="store_true", help="render the active inventory sprites as WebP")
+    enemies = checks.add_parser("enemies", help="compare enemy prototypes and encounter rings with the wiki")
+    enemies.set_defaults(run=review_enemies)
+    enemies.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
+                         help="install folder or packages/Persist folder")
+    enemies.add_argument("--export", action="store_true", help="write the verified enemy catalog")
+    enemies.add_argument("--export-art", action="store_true", help="render small previews from the client models")
+    effects = checks.add_parser("effects", help="compare effect tooltips, types and icons with the reference")
+    effects.set_defaults(run=review_effects)
+    effects.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,
+                         help="install folder or packages/Persist folder")
+    effects.add_argument("--export", action="store_true", help="write the effect catalog and render icons with FFmpeg")
     skills = checks.add_parser("skills", help="compare character skill trees and rank tables with the planner data")
     skills.set_defaults(run=review_skills)
     skills.add_argument("--client-root", type=Path, default=DEFAULT_INSTALL,

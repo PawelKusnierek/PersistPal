@@ -3,6 +3,31 @@
   const MODIFIERS_JSON_PATH = 'modifiers.json';
 
   let allModifiers = [];
+  let effectLinks, effectUrl;
+
+  function modifierName(cell, name) {
+    const block = name.match(/^(Chance to Block Debuff: )(.+?)( \(.+\))$/);
+    const category = name.match(/^(.*?)(Physical Debuffed|Mental Debuffs)(.*)$/);
+    const parts = block || category;
+    if (!parts) {
+      cell.textContent = name;
+      return;
+    }
+    cell.append(parts[1]);
+    parts[2].split(', ').forEach(function (term, index) {
+      if (index) cell.append(', ');
+      if (!effectLinks[term]) {
+        cell.append(term);
+        return;
+      }
+      const link = document.createElement('a');
+      link.className = 'effect-reference-link';
+      link.href = effectUrl + '#' + effectLinks[term];
+      link.textContent = term;
+      cell.append(link);
+    });
+    cell.append(parts[3]);
+  }
 
   function buildRow(name, data) {
     const tr = document.createElement('tr');
@@ -10,17 +35,10 @@
       return a.localeCompare(b, undefined, { sensitivity: 'base' });
     });
     const maxValue = data.maxValue != null && data.maxValue !== '' ? String(data.maxValue) : '—';
-    tr.innerHTML =
-      '<td>' + escapeHtml(name) + '</td>' +
-      '<td>' + escapeHtml(String(maxValue)) + '</td>' +
-      '<td>' + escapeHtml(validSlots.join(', ') || '—') + '</td>';
+    modifierName(tr.insertCell(), name);
+    tr.insertCell().textContent = maxValue;
+    tr.insertCell().textContent = validSlots.join(', ') || '—';
     return tr;
-  }
-
-  function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
   }
 
   function getSelectedSlotFilter() {
@@ -67,6 +85,8 @@
   }
 
   function init() {
+    effectLinks = JSON.parse(document.getElementById('modifier-effect-links').textContent);
+    effectUrl = document.querySelector('.modifiers-page').dataset.effectUrl;
     fetch(MODIFIERS_JSON_PATH)
       .then(function (res) {
         if (!res.ok) throw new Error('Failed to load modifiers.json');

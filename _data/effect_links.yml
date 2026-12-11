@@ -1,0 +1,62 @@
+mentions:
+  Acid (Elemental Debuff): acid
+  Bleeding: bleeding
+  Blinded: blinded
+  Confused: confused
+  Crippled: crippled
+  Dazed: dazed
+  Disarmed: disarmed
+  Disgusted: disgusted
+  Distracted: distracted
+  Electrocuted: electrocuted-readable-name
+  Fire (Elemental Debuff): fire
+  Haste: haste
+  Lightning (Elemental Debuff): lightning
+  Paralyzed: paralyzed
+  Poisoned: poisoned
+  Radiation (Elemental Debuff): radiation
+  Stunned: stunned
+  Suppressed: suppressed
+  Traumatized: traumatized
+  Vulnerable: vulnerable
+  Well Fed: well-fed
+  Physical Debuff: physical-debuffs
+  Physical Debuffs: physical-debuffs
+  Mental Debuff: mental-debuffs
+  Mental Debuffs: mental-debuffs
+  Elemental Debuff: elemental-debuffs
+  Elemental Debuffs: elemental-debuffs
+
+keywords:
+  Physical: physical-debuffs
+  Mental: mental-debuffs
+  Elemental: elemental-debuffs
+  Buffs: buffs
+
+modifiers:
+  Acid: acid
+  Blind: blinded
+  Bleeding: bleeding
+  Confused: confused
+  Crippled: crippled
+  Dazed: dazed
+  Disarmed: disarmed
+  Fire: fire
+  Lightning: lightning
+  Poison: poisoned
+  Radiation: radiation
+  Stun: stunned
+  Traumatized: traumatized
+  Vulnerable: vulnerable
+  Physical Debuffed: physical-debuffs
+  Mental Debuffs: mental-debuffs
+
+enemies:
+  Bleeding: bleeding
+  Blinded Barf: blinded
+  Confused Scream: confused
+  Crippled: crippled
+  Disgusted: disgusted
+  Paralyzed Scream: paralyzed
+  Suppressed: suppressed
+  Vulnerable Barf: vulnerable

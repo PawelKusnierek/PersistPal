@@ -27,7 +27,7 @@
       url: /build-planner/
       match: /build-planner/
       icon: /images/planner.png
-- title: Wiki & Guides
+- title: Guides
   items:
     - label: Beginner's Guide & FAQ
       url: /beginners-and-faq
@@ -37,6 +37,20 @@
       url: /quests
       match: /quests.html
       icon: /images/quests.png
+    - label: Build Guides
+      url: /builds
+      match: /builds.html
+      icon: /images/builds.png
+    - label: Profession Skilling Guide
+      url: /profession-guide
+      match: /profession-guide.html
+      icon: /images/shovel.gif
+- title: Wiki
+  items:
+    - label: Buffs & Debuffs
+      url: /buffs-and-debuffs/
+      match: /buffs-and-debuffs/
+      icon: /images/effects/navigation.webp
     - label: Modifiers
       url: /modifiers
       match: /modifiers.html
@@ -46,11 +60,7 @@
       match: /weapons/
       # Melee skill tab crop from PersistOnline_Screenshot_SkillTree.jpg in CipSoft's press kit.
       icon: /images/weapons.png
-    - label: Build Guides
-      url: /builds
-      match: /builds.html
-      icon: /images/builds.png
-    - label: Profession Skilling Guide
-      url: /profession-guide
-      match: /profession-guide.html
-      icon: /images/shovel.gif
+    - label: Enemies
+      url: /enemies/
+      match: /enemies/
+      icon: /images/enemies/dbc22ffe15934cf3.webp

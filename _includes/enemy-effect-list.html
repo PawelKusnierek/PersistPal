@@ -1,0 +1,5 @@
+{%- for entry in include.entries -%}
+    {%- unless forloop.first %}, {% endunless -%}
+    {%- assign effect_id = site.data.effect_links.enemies[entry] -%}
+    {%- include effect-link.html id=effect_id label=entry -%}
+{%- endfor -%}

@@ -9,7 +9,8 @@ scripts: <script src="scripts/modifiers.js"></script>
 ad_top: false
 ---
 
-<div class="modifiers-page">
+<div class="modifiers-page" data-effect-url="{{ '/buffs-and-debuffs/' | relative_url }}">
+  <script type="application/json" id="modifier-effect-links">{{ site.data.effect_links.modifiers | jsonify }}</script>
   <header class="modifiers-intro">
     <p>Weapons and armor of Good quality or higher can roll modifiers.</p>
   </header>

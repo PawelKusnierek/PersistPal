@@ -1,0 +1,137 @@
+---
+layout: default
+title: Enemies Wiki | PersistPal
+description: Look up Persist Online zombies, mutants, animals and combat NPCs by ring, abilities and equipment.
+permalink: /enemies/
+hide_heading: true
+hide_description: true
+show_unverified_enemies: false
+content_class: enemy-wiki
+---
+<link rel="stylesheet" href="{{ '/css/enemies.css' | relative_url }}">
+<script src="{{ '/scripts/enemies.js' | relative_url }}" defer></script>
+
+{% assign catalog = site.data.enemies %}
+{% assign mechanics = site.data.enemy_abilities %}
+{% assign art = site.data.enemy_art %}
+
+<nav class="enemy-tabs" aria-label="Enemy categories">
+    {% for group in catalog.groups %}
+    <a id="tab-{{ group.id }}" href="#{{ group.id }}">{{ group.name }}</a>
+    {% endfor %}
+</nav>
+
+<details class="enemy-guide" id="elites">
+    <summary>Elite monsters</summary>
+    <p>Elites have tougher stats and can drop better loot. Look for the skull marker above them. Their strength scales with the ring.</p>
+    <dl class="elite-elements">
+        {% for element in mechanics.elements %}
+        {% assign element_name = element[0] %}
+        <div data-element="{{ element_name | downcase }}"><dt>{{ element_name | escape }}</dt><dd>{{ element[1] | escape }}</dd></div>
+        {% endfor %}
+    </dl>
+    <p>Elite mutants can apply their archetype’s effects more often. Find individual encounters such as Discord Diva and Mama Bear in the <a href="#named-elites">Named Elites</a> tab.</p>
+</details>
+
+<form class="enemy-controls" role="search" aria-label="Filter enemies" hidden>
+    <label class="enemy-search">
+        Search enemies
+        <input id="enemy-search" type="search" placeholder="Name, ability, faction or weapon" autocomplete="off">
+    </label>
+    <label>
+        Appears in
+        <select id="enemy-ring">
+            <option value="">All rings</option>
+            {% for ring in (1..12) %}<option value="{{ ring }}">Ring {{ ring }}</option>{% endfor %}
+            {% if page.show_unverified_enemies %}<option value="unverified">Ring unverified</option>{% endif %}
+        </select>
+    </label>
+    <button class="enemy-reset" type="reset">Clear filters</button>
+</form>
+
+<div class="enemy-meta">
+    <p id="enemy-count" aria-live="polite" hidden></p>
+    <details class="enemy-sources">
+        <summary>About the data · Client {{ catalog.clientVersion }}</summary>
+        <p>Minimum ring is the lowest numbered encounter table with a positive-weight link to the enemy. Encounter tables can include quests and tutorials. Named Elite spawn areas come from enabled client spawners matched to named map areas. Server placements and live spawn rates remain unverified. Disabled links have zero weight in the client’s encounter tables.</p>
+        <p>Base HP and Base XP come from the client records linked to the minimum ring. Variants and live scaling can change the values you encounter. Faction reputation can affect whether an NPC is hostile.</p>
+        <p>Model previews show the client meshes in their bind pose. Combat NPCs use faction emblems or the NPC icon.</p>
+        <p>Ability summaries also draw on the official <a href="https://www.persist.online/blogwp/update-zombie-archetypes-melee-special-attacks-and-more/">archetype overview</a> and <a href="https://www.persist.online/blogwp/pre-alpha-patchnotes-v-0-6-0-82/">combat patch notes</a>.</p>
+    </details>
+</div>
+<p class="enemy-empty" hidden>No enemies match these filters in this category.</p>
+
+{% for group in catalog.groups %}
+<section class="enemy-panel" id="{{ group.id }}" aria-labelledby="heading-{{ group.id }}">
+    <h2 class="enemy-section-title" id="heading-{{ group.id }}">{{ group.name }}</h2>
+    <div class="enemy-grid">
+        {% for enemy in group.entries %}
+        {% assign minimum = enemy.rings | first %}
+        {% assign observed_spawn = mechanics.observed_spawns[enemy.id] %}
+        {% unless page.show_unverified_enemies or minimum or observed_spawn %}{% continue %}{% endunless %}
+        {% assign ability = mechanics.mutants[enemy.archetype].summary | default: observed_spawn %}
+        {% assign elemental = mechanics.elements[enemy.element] %}
+        {% assign individual = art.entries[enemy.id] %}
+        {% assign emblem = art.factionIcons[enemy.faction] %}
+        {% assign category_id = enemy.category | downcase %}
+        {% assign filename = individual | default: emblem | default: art.categoryIcons[category_id] %}
+        <article class="enemy-card" id="{{ enemy.id }}" data-rings="{{ enemy.rings | join: ',' }}">
+            <div class="enemy-card-top">
+                {% if filename %}
+                {% assign image_path = '/images/enemies/' | append: filename %}
+                <div class="enemy-art{% if emblem and individual == nil %} enemy-art--emblem{% elsif individual == nil %} enemy-art--icon{% endif %}">
+                    <img src="{{ image_path | relative_url }}" alt="" width="160" height="160" loading="lazy" decoding="async">
+                </div>
+                {% endif %}
+                <div>
+                    <h3>{{ enemy.name | escape }}</h3>
+                    {% if enemy.faction != empty %}
+                    <p class="enemy-family">{{ enemy.faction | escape }}</p>
+                    {% elsif enemy.archetype != empty and enemy.archetype != enemy.name %}
+                    <p class="enemy-family">{{ enemy.archetype | escape }}</p>
+                    {% endif %}
+                    <p class="enemy-tags">
+                        {% if minimum %}<span class="enemy-ring">Min. ring {{ minimum }}</span>
+                        {% elsif observed_spawn %}<span>Summoned</span>
+                        {% elsif enemy.availability == 'disabled' %}<span>Disabled encounter</span>
+                        {% else %}<span>Ring unverified</span>{% endif %}
+                        {% if group.id == 'named-elites' %}
+                        <span class="enemy-grade enemy-grade--elite">{{ enemy.category }}</span>
+                        {% elsif enemy.grade != 'Standard' %}
+                        <span class="enemy-grade enemy-grade--{{ enemy.grade | downcase }}">{{ enemy.grade }}</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            {% if ability or elemental or enemy.attacks.size > 0 or enemy.skinning %}
+            <p class="enemy-ability">
+                {% if elemental %}<strong>{{ enemy.element | escape }}</strong> · {{ elemental | escape }}
+                {% elsif observed_spawn %}{{ observed_spawn | escape }}
+                {% elsif ability %}{% include effect-text.html parts=ability %}
+                {% elsif enemy.attacks.size > 0 %}{% include enemy-effect-list.html entries=enemy.attacks %}{% endif %}
+                {% if enemy.skinning %}<span class="enemy-skin">Can be skinned</span>{% endif %}
+            </p>
+            {% endif %}
+            <details class="enemy-details">
+                <summary>Encounter details</summary>
+                <dl>
+                    <div><dt>Configured rings</dt><dd>{{ enemy.rings | join: ', ' | default: 'Unverified' }}{% if enemy.tutorialMinimum %} (minimum is in the tutorial){% endif %}</dd></div>
+                    {% if group.id == 'named-elites' and enemy.areas.size > 0 %}
+                    <div class="enemy-spawn-areas"><dt>Spawn areas</dt><dd>{{ enemy.areas | join: ', ' | escape }}</dd></div>
+                    {% endif %}
+                    {% if enemy.questOnly %}<div><dt>Encounter</dt><dd>Quest</dd></div>{% endif %}
+                    {% for stat in enemy.stats %}
+                    <div><dt>{% if stat[0] == 'health' %}Base HP{% else %}Base XP{% endif %}</dt>
+                        <dd>{{ stat[1].first }}{% if stat[1].first != stat[1].last %}–{{ stat[1].last }}{% endif %}</dd></div>
+                    {% endfor %}
+                    {% if enemy.weapons.size > 0 %}<div><dt>Weapons</dt><dd>{{ enemy.weapons | join: ', ' | escape }}</dd></div>{% endif %}
+                    {% if ability and enemy.attacks.size > 0 %}<div><dt>Attack commands</dt><dd>{% include enemy-effect-list.html entries=enemy.attacks %}</dd></div>{% endif %}
+                    {% if enemy.passives.size > 0 %}<div><dt>Linked effects</dt><dd>{% include enemy-effect-list.html entries=enemy.passives %}</dd></div>{% endif %}
+                </dl>
+                <a class="enemy-permalink" href="#{{ enemy.id }}" aria-label="Link to {{ enemy.name | escape }}">Link to enemy</a>
+            </details>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}

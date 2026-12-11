@@ -84,6 +84,43 @@ python -B _maintenance/patch_review.py weapons --export-sprites
 
 The export writes lossless transparent WebP thumbnails to `images/weapon-sprites/` and updates the manifest. The reader supports full-texture DXT5 sprites stored in `resources.assets.resS` and reports unsupported atlas or texture layouts by weapon. Review the rendered sprite on expanded ranged and melee entries at desktop and mobile widths, then confirm the read-only check reports a full match. Keep the original client texture data in the local installation.
 
+## Enemies
+
+```powershell
+python -B _maintenance/patch_review.py enemies
+```
+
+Run this read-only check on each patch. It compares the wiki with the client’s `Enemy`, `NPC`, archetype, group, encounter table, effect and attack command assets in `resources.assets`. English names come from the client’s localization bundles. The reader was verified on Windows client `0.7.0.12`.
+
+- A configured ring comes from a numbered encounter table linked through its group to the prototype. Both weights must be positive. The lowest such ring can belong to a tutorial or quest. A group with a zero-weight link and no enabled links appears as disabled. Untagged or unlinked records have an unverified ring. Spawn areas follow positive-capacity day and night table references in enabled `Monsterhome` and `NPCHome` prefabs and match their hierarchy names to the client’s `WorldMapLayout`. Server spawn placement and live probabilities need in-game evidence.
+- The wiki consolidates repeated prototypes by English name, grade and element, and also by faction for combat NPCs. The Enclave and Survivors are excluded from the enemy NPC catalog. Generic elite variants are omitted. Elite-grade records with distinct names appear in Named Elites, with their original enemy category shown on their cards. A player’s faction reputation can affect hostility. Base HP and Base XP come from records linked to the minimum ring. For NPCs, the export displays these fields only when the prototype turns on the custom value.
+- Client entries with unverified rings stay in `_data/enemies.json`. Set `show_unverified_enemies: true` in `enemies.html` to preview them. During patch review, newly verified ring links make an entry visible automatically. Use `observed_spawns` in `_data/enemy_abilities.yml` for field-confirmed encounters with a known spawn mechanic and an unknown minimum ring. Rotworms are visible through this rule.
+- The read-only check also compares mutant attack command names, animal attack animations, linked effects and NPC weapons. Command names describe an archetype’s client assets. Review individual overrides and numeric effects against live encounters before adding them to the wiki. [Ability summaries](../_data/enemy_abilities.yml)
+
+After reviewing layout and encounter changes, update the verified version in `persist_enemies.py` and run the export. Install UnityPy, NumPy and Pillow to regenerate portraits when the game models or artwork change.
+
+```powershell
+python -B _maintenance/patch_review.py enemies --export
+python -m pip install UnityPy numpy Pillow
+python -B _maintenance/patch_review.py enemies --export-art
+```
+
+The art export writes web-sized monochrome previews of client meshes in bind pose. NPCs use client portraits when available, with stronghold emblems or the shared NPC icon as fallbacks. Review new thumbnails and remove unreferenced images after confirming the manifest. Preview `/enemies/` at desktop and mobile widths. Check all five tabs, Elite mechanics, search, the ring filter, a named elite’s spawn area and direct link, and the shared navigation. Review the generated site diff and rerun the read-only comparison. [Catalog](../_data/enemies.json) · [Artwork manifest](../_data/enemy_art.json)
+
+## Buffs & Debuffs
+
+```powershell
+python -B _maintenance/patch_review.py effects
+```
+
+Run this read-only check on each patch. It compares the effects in `resources.assets` and the English `effect` localization table with [the web catalog](../_data/effects.json). It also checks the streamed texture data behind the icon atlas. Review the installed client version and update the reader after verifying layout changes.
+
+- The catalog for Windows client `0.7.0.12` covers physical, mental and elemental debuffs, buffs, and food buffs. Immunity records are excluded from Buffs.
+- Use the client's effect type and English tooltip for the initial classification and description. The catalog reads fixed base durations, tick intervals and stack limits from effect records. Some functional durations resolve to constant integer assets. Cooking values come from the tier pointers and description graphs in each effect group.
+- The reader evaluates supported effect descriptions with the same graph reader as the Build Planner. After updating the planner's skill trees and tooltip export, rerun the effect check. Preserve missing icons and unresolved details as such. A related skill tooltip is shown with its own label when it is available.
+- Preserve the public fragments used by [effect links](../_data/effect_links.yml). Keep enemy summaries linked to the applicable catalog entries.
+- With FFmpeg on the path, run `python -B _maintenance/patch_review.py effects --export` to update the catalog, atlas, and navigation icon. Preview `/buffs-and-debuffs/` on desktop and mobile. Test search, a category filter and a direct link. Check links from Enemies, Modifiers, and the Build Planner's skill inspector, then review the generated files and run the read-only check again.
+
 ## World map
 
 The Windows client `0.7.0.11` builds the in-game map from several layers. The paths in this table are relative to `packages/Persist/` in the local installation.

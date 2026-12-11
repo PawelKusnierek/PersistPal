@@ -1,0 +1,24 @@
+mutants:
+  Banshee:
+    summary: ["Uses screams that can ", {text: confuse, link: confused}, " or ", {text: paralyze, link: paralyzed}, "."]
+  Dreadnought:
+    summary: ["Uses a heavy swing and a smash. ", {text: Confusion, link: confused}, " can prevent use of active skills."]
+  Enforcer:
+    summary: ["Uses a shield and can buff an ally’s damage."]
+  Hurler:
+    summary: ["Switches between melee and ranged attacks. Can inflict ", {text: Vulnerable, link: vulnerable}, " or ", {text: Blind, link: blinded}, "."]
+  Overseer:
+    summary: ["Can heal or enrage allies and has a self-invulnerability effect while idle."]
+  Runner:
+    summary: ["Closes distance quickly and can inflict ", {text: Crippled, link: crippled}, " or ", {text: Bleeding, link: bleeding}, "."]
+  Spitter:
+    summary: ["Spits from range and can inflict ", {text: Disgusted, link: disgusted}, " or ", {text: Suppressed, link: suppressed}, "."]
+  Wraith:
+    summary: ["Uses a Scream that drains stamina."]
+observed_spawns:
+  mutants-rotworm: Zombies affected by Decayed can spawn a Rotworm when they die.
+elements:
+  Acid: Leaves pools that reduce evasion and damage reduction rating.
+  Fire: Can inflict a burn based on the target’s maximum health.
+  Lightning: Can apply a stacking movement slow.
+  Radiation: Uses area effects and stamina-draining attacks.

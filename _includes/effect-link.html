@@ -1,0 +1,5 @@
+{%- if include.id -%}
+<a class="effect-reference-link" href="{{ '/buffs-and-debuffs/' | relative_url }}#{{ include.id }}">{{ include.label | escape }}</a>
+{%- else -%}
+{{ include.label | escape }}
+{%- endif -%}

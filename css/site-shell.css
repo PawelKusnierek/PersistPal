@@ -4,6 +4,14 @@ body {
   background: #061021;
 }
 
+a.effect-reference-link {
+  color: #a8d1ff;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+a.effect-reference-link:hover { color: #e2efff; }
+
 body::before {
   position: fixed;
   z-index: -1;

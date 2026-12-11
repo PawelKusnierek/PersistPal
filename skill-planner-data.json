@@ -7,5 +7,10 @@ permalink: /skill-planner-data.json
   "pointCostPerRank": {{ site.data.skill_trees.pointCostPerRank | jsonify }},
   "progression": {{ site.data.skill_progression | jsonify }},
   "art": {{ site.data.skill_planner_art | jsonify }},
-  "tooltips": {{ site.data.skill_tooltips.skills | jsonify }}
+  "tooltips": {{ site.data.skill_tooltips.skills | jsonify }},
+  "effectUrl": {{ '/buffs-and-debuffs/' | relative_url | jsonify }},
+  "effectLinks": {
+    "mentions": {{ site.data.effect_links.mentions | jsonify }},
+    "keywords": {{ site.data.effect_links.keywords | jsonify }}
+  }
 }

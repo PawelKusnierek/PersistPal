@@ -1,0 +1,7 @@
+{%- for part in include.parts -%}
+    {%- if part.link -%}
+        {%- include effect-link.html id=part.link label=part.text -%}
+    {%- else -%}
+        {{- part | escape -}}
+    {%- endif -%}
+{%- endfor -%}

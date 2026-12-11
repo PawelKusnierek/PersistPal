@@ -1,5 +1,6 @@
 import { buildBudget, changeRank, indexTrees, prerequisites, rank, restorePlan, treeBudget } from "./skill-planner-progression.js";
 import { createBuildLibrary, decodeBuild, parseTreeHash, treeHash } from "./skill-planner-builds.js";
+import { effectLink, effectMentions } from "./effect-links.js";
 
 const planner = document.querySelector(".skill-planner");
 const chooser = planner.querySelector(".skill-chooser");
@@ -15,6 +16,7 @@ const assetRoot = planner.dataset.artRoot;
 const chooserCards = new Map([...chooser.querySelectorAll("[data-tree]")].map(card => [card.dataset.tree, card]));
 
 let trees, art, rules, tooltips, tree, selected, buildLibrary;
+let effectUrl, effectKeywords, appendEffectMentions;
 let hoveredNode, focusedNode, tooltipAnchor;
 let plan = {};
 let routeRequest = 0;
@@ -164,12 +166,21 @@ function showStats(skill, ranks) {
     return stats;
 }
 
-function appendDescriptionParts(line, parts, ranks) {
+function appendDescriptionParts(line, parts, ranks, linkEffects) {
     for (const part of parts) {
         if (typeof part === "string") {
-            line.append(part);
+            if (linkEffects) {
+                appendEffectMentions(line, part);
+            } else {
+                line.append(part);
+            }
         } else if (part.keyword) {
-            line.append(element("span", "skill-description__keyword", part.keyword));
+            const id = linkEffects && effectKeywords[part.keyword];
+            if (id) {
+                line.append(effectLink(effectUrl, id, part.keyword));
+            } else {
+                line.append(element("span", "skill-description__keyword", part.keyword));
+            }
         } else if (part.values) {
             const ownedRank = rank(ranks, part.skill);
             const current = ownedRank - part.first;
@@ -207,7 +218,7 @@ function armorTable(data, ranks) {
     return table;
 }
 
-function description(skill, ranks) {
+function description(skill, ranks, linkEffects = false) {
     const body = element("div", "skill-description");
     const tooltip = tooltips[skill.id];
     for (const parts of tooltip?.lines ?? []) {
@@ -215,7 +226,7 @@ function description(skill, ranks) {
         if (first?.include) {
             if (!rank(ranks, first.include)) continue;
             const included = tree.nodes.get(first.include);
-            if (included) body.append(description(included, ranks));
+            if (included) body.append(description(included, ranks, linkEffects));
         } else if (first?.armor) {
             body.append(armorTable(first, ranks));
         } else if (first?.options) {
@@ -225,13 +236,13 @@ function description(skill, ranks) {
                 const item = element("li");
                 item.value = index + 1;
                 if (rank(ranks, first.skill) === index + 1) item.classList.add("is-current");
-                appendDescriptionParts(item, option, ranks);
+                appendDescriptionParts(item, option, ranks, linkEffects);
                 list.append(item);
             });
             if (list.childElementCount) body.append(list);
         } else {
             const line = element("div", "skill-description__line");
-            appendDescriptionParts(line, parts, ranks);
+            appendDescriptionParts(line, parts, ranks, linkEffects);
             if (line.textContent.trim()) body.append(line);
         }
     }
@@ -352,7 +363,7 @@ function updateInspector(message = "") {
     details.replaceChildren();
     const stats = showStats(selected.parent ?? selected, ranks);
     if (stats.childElementCount) details.append(stats);
-    details.append(description(selected, ranks));
+    details.append(description(selected, ranks, true));
     inspector.querySelector("[data-rank-change='1']").disabled =
         !changeRank(plan, tree, selected, 1, rules).plan;
     inspector.querySelector("[data-rank-change='-1']").disabled = !rank(ranks, selected.id);
@@ -447,6 +458,9 @@ async function initialize() {
         trees = indexTrees(catalog.categories);
         art = catalog.art;
         tooltips = catalog.tooltips ?? {};
+        effectUrl = catalog.effectUrl;
+        effectKeywords = { ...catalog.effectLinks.mentions, ...catalog.effectLinks.keywords };
+        appendEffectMentions = effectMentions(effectUrl, catalog.effectLinks.mentions);
         buildLibrary = createBuildLibrary(controls, saved => restorePlan(saved, trees, rules), () => {
             routeRequest += 1;
             plan = buildLibrary.plan;

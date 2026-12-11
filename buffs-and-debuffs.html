@@ -1,0 +1,92 @@
+---
+layout: default
+title: Buffs & Debuffs | PersistPal
+description: Look up Persist Online buffs, food buffs and debuffs by name and in-game icon.
+permalink: /buffs-and-debuffs/
+hide_heading: true
+hide_description: true
+content_class: effect-reference
+---
+<link rel="stylesheet" href="{{ '/css/effects.css' | relative_url }}">
+<script type="module" src="{{ '/scripts/effects.js' | relative_url }}"></script>
+
+{% assign catalog = site.data.effects %}
+
+<form class="effect-filters" role="search" aria-label="Filter buffs and debuffs" hidden>
+    <label class="effect-search">
+        Search effects
+        <input id="effect-search" type="search" placeholder="Name, description or source skill" autocomplete="off">
+    </label>
+    <label>
+        Effect type
+        <select id="effect-type">
+            <option value="">All effects</option>
+            {% for group in catalog.types %}
+            <option value="{{ group[0] }}">{{ group[1] }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="reset">Clear filters</button>
+</form>
+
+<div class="effect-meta">
+    <p id="effect-count" aria-live="polite">{{ catalog.effects.size }} effects</p>
+</div>
+<p id="effect-empty" hidden>No effects match these filters.</p>
+<script type="application/json" id="effect-mentions">{{ site.data.effect_links.mentions | jsonify }}</script>
+
+{% assign atlas_size = catalog.art.size %}
+{% assign atlas_width = atlas_size | times: catalog.art.columns %}
+{% assign atlas_url = '/images/effects/icons.webp' | relative_url %}
+<div class="effect-catalog" style="--effect-atlas: url('{{ atlas_url }}'); --effect-atlas-width: {{ atlas_width }}px">
+    {% for type in catalog.types %}
+    {% assign group = type[0] %}
+    {% assign entries = catalog.effects | where: "type", group %}
+    <section class="effect-group" id="{{ group }}" aria-labelledby="{{ group }}-heading">
+        <h2 id="{{ group }}-heading">{{ type[1] }} <span>{{ entries.size }}</span></h2>
+        <div class="effect-grid">
+            {% for effect in entries %}
+            <article id="{{ effect.id }}" class="effect-card">
+                <header class="effect-card-header">
+                    {% if effect.icon != nil %}
+                        {% assign x = effect.icon | modulo: catalog.art.columns | times: atlas_size %}
+                        {% assign y = effect.icon | divided_by: catalog.art.columns | times: atlas_size %}
+                        <span class="effect-icon" aria-hidden="true" style="--icon-x: -{{ x }}px; --icon-y: -{{ y }}px"></span>
+                    {% else %}
+                        <span class="effect-icon effect-icon--missing" role="img" aria-label="No client icon">—</span>
+                    {% endif %}
+                    <div class="effect-card-title">
+                        <h3><a href="#{{ effect.id }}">{{ effect.name | escape }}</a></h3>
+                        {% if effect.variant and effect.variant != effect.name %}<span>{{ effect.variant | escape }}</span>{% endif %}
+                    </div>
+                </header>
+                {% if effect.description != empty %}
+                <p class="effect-description">{{ effect.description | escape }}</p>
+                {% elsif effect.skillDescription %}
+                <details class="effect-skill-tooltip">
+                    <summary>Related skill tooltip</summary>
+                    <p class="effect-description">{{ effect.skillDescription | escape }}</p>
+                </details>
+                {% endif %}
+                {% if effect.skill or effect.duration or effect.tick or effect.maxStacks or effect.descriptionPartial or effect.description == empty %}
+                <div class="effect-details">
+                    {% if effect.duration %}
+                    {% assign minutes = effect.duration | divided_by: 60 %}
+                    {% assign hours = minutes | divided_by: 60 %}
+                    {% assign minutes = minutes | modulo: 60 %}
+                    {% assign seconds = effect.duration | modulo: 60 %}
+                    <span>Base duration <strong>{% if hours > 0 %}{{ hours }}h {% endif %}{% if minutes > 0 %}{{ minutes }}m {% endif %}{% if seconds > 0 %}{{ seconds }}s{% endif %}</strong></span>
+                    {% endif %}
+                    {% if effect.tick %}<span>Ticks every <strong>{{ effect.tick }}s</strong></span>{% endif %}
+                    {% if effect.maxStacks %}<span>Max stacks <strong>{{ effect.maxStacks }}</strong></span>{% endif %}
+                    {% if effect.skill %}<span>Skill <a href="{{ '/build-planner/' | relative_url }}{% if effect.skillTree %}#{{ effect.skillTree }}{% endif %}">{{ effect.skill | escape }}</a></span>{% endif %}
+                    {% if effect.description == empty and effect.skillDescription == nil %}<span>No verified effect tooltip</span>
+                    {% elsif effect.descriptionPartial %}<span>Some values and conditions vary in play</span>{% endif %}
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endfor %}
+</div>
