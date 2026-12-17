@@ -4,8 +4,8 @@
   "tileSize": 1024,
   "columns": 5,
   "rows": 5,
-  "clientVersion": "0.7.0.12",
-  "sourceHash": "c29ea8489208467e2143338ced4ceb784a1a31604892b5b3550fb795f441a53b",
+  "clientVersion": "0.7.0.13",
+  "sourceHash": "b8169ebafa1317f93125e4d318ba2e295b7e0b84e73c22925ed659d410677f78",
   "bounds": {
     "minX": -2667.6,
     "maxX": 4045.044,

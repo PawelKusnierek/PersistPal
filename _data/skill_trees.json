@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "clientVersion": "0.7.0.12",
+  "clientVersion": "0.7.0.13",
   "pointCostPerRank": 1,
   "categories": [
     {
@@ -1558,14 +1558,15 @@
               "requiredTreePoints": 10,
               "descriptionTemplates": [
                 "Requirements:\n{0}",
-                "{0}:\n{1}",
+                "{2} with {0}:\n{1}",
                 "Deal an additional {0} {1}",
                 "This hit counts as a {0}"
               ],
               "keywords": [
                 "On Next Hit",
                 "Active Weapon DPS",
-                "Headshot"
+                "Headshot",
+                "Skill Attack"
               ],
               "enhancers": [
                 {
@@ -1791,7 +1792,8 @@
               "Requirements:\n{0}",
               "{2} with {0}:\n{1}",
               "Automatically fires {0} shots with {1} {2}",
-              "Hits apply {0} {1}"
+              "Hits apply {0} {1}",
+              "{0} at skill start"
             ],
             "keywords": [
               "On Next Hit",
@@ -1824,7 +1826,7 @@
                 150.0,
                 120.0
               ],
-              "customHandling": true
+              "customHandling": false
             }
           }
         },
@@ -3633,7 +3635,7 @@
             "requiredTreePoints": 45,
             "descriptionTemplates": [
               "Each hit deals {0} {1}",
-              "{2} against all targets within {1}m in front of you (120°) with 5 hits. Attacks with the base {3} of the weapon.\n{0}",
+              "5 {2} against all targets within {1}m in a narrow arc:\n{0}",
               "Each hit applies {0} {1}",
               "Requirements:\n{0}"
             ],
@@ -3641,8 +3643,7 @@
               "Active Weapon DPS",
               "Bleeding",
               "Suppressed",
-              "Skill Attack",
-              "Attack Speed"
+              "Skill Attack"
             ],
             "staminaCost": {
               "rankSource": "BerserkerSpirit",
@@ -4618,7 +4619,7 @@
             },
             {
               "id": "OpeningStrike",
-              "name": "Opening Strike",
+              "name": "Counter Attack",
               "kind": "passive",
               "maxRank": 5,
               "requiredTreePoints": 20,
@@ -6719,15 +6720,13 @@
                 "Requirements:\n{0}",
                 "{2} with {0}:\n{1}",
                 "Deal an additional {0} {1}",
-                "Hit {0} target",
-                "This skill can deal {0}."
+                "Hit {0} target"
               ],
               "keywords": [
                 "Neutralizes",
                 "Active Weapon DPS",
                 "On Next Hit",
-                "Skill Attack",
-                "Critical Damage"
+                "Skill Attack"
               ],
               "enhancers": [
                 {

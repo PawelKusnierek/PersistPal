@@ -69,7 +69,7 @@ content_class: enemy-wiki
         {% assign minimum = enemy.rings | first %}
         {% assign observed_spawn = mechanics.observed_spawns[enemy.id] %}
         {% unless page.show_unverified_enemies or minimum or observed_spawn %}{% continue %}{% endunless %}
-        {% assign ability = mechanics.mutants[enemy.archetype].summary | default: observed_spawn %}
+        {% assign ability = mechanics.zombies[enemy.id].summary | default: mechanics.mutants[enemy.archetype].summary | default: observed_spawn %}
         {% assign elemental = mechanics.elements[enemy.element] %}
         {% assign individual = art.entries[enemy.id] %}
         {% assign emblem = art.factionIcons[enemy.faction] %}

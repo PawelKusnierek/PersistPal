@@ -14,7 +14,7 @@ from persist_weapons import NOT_IN_GAME, QUALITIES, localization, localized_item
 from persist_world_map import STREAM, STREAM_NAME
 
 
-VERIFIED_VERSION = "0.7.0.12"
+VERIFIED_VERSION = "0.7.0.13"
 ITEM_MODIFIER_SIZE = 132
 ICON_ATLAS = "cooking-recipes.webp"
 ICON_SIZE = 64

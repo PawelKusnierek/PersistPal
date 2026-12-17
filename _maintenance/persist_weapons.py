@@ -11,7 +11,7 @@ from persist_localization import aligned_string, read_exact, read_table, seriali
 from persist_mod_slots import modifier_script_file
 
 
-VERIFIED_VERSION = "0.7.0.12"
+VERIFIED_VERSION = "0.7.0.13"
 QUALITIES = ("Poor", "Common", "Good", "Remarkable", "Excellent", "Superior")
 # The entries are the per-step multipliers, applied cumulatively from Common.
 DAMAGE_STEPS = (1, 1.4, 1.5, 1.5, 1.5, 1.5)

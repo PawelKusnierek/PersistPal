@@ -11,7 +11,7 @@ from persist_localization import aligned_string, read_exact, read_table, seriali
 from persist_mod_slots import modifier_script_file
 
 
-VERIFIED_VERSION = "0.7.0.12"
+VERIFIED_VERSION = "0.7.0.13"
 TABLE = "skill"
 RESOURCE_TYPES = {
     "SkillSpec", "SkillSystemSpec", "SkillSystemCategorySpec", "SkillKeywordSpec",

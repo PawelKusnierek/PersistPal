@@ -1,3 +1,6 @@
+zombies:
+  zombies-rotten-zombie:
+    summary: ["Leaves a Rotten Bloom when it dies. Zombies and mutants inside the bloom regenerate health and move faster."]
 mutants:
   Banshee:
     summary: ["Uses screams that can ", {text: confuse, link: confused}, " or ", {text: paralyze, link: paralyzed}, "."]

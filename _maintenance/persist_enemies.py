@@ -14,7 +14,7 @@ from persist_mod_slots import modifier_script_file
 from persist_world_map import read_assets
 
 
-VERIFIED_VERSION = "0.7.0.12"
+VERIFIED_VERSION = "0.7.0.13"
 CATEGORIES = {1: "Zombies", 2: "Animals", 3: "Mutants", 4: "Mutants"}
 NAMED_ELITES = "Named Elites"
 GROUPS = ("Zombies", "Mutants", "Animals", "NPCs", NAMED_ELITES)

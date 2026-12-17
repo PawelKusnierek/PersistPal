@@ -18,7 +18,7 @@ from persist_skills import local_pointer
 from persist_world_map import STREAM, STREAM_NAME
 
 
-VERIFIED_VERSION = "0.7.0.12"
+VERIFIED_VERSION = "0.7.0.13"
 ICON_SIZE = 64
 ICON_COLUMNS = 20
 ATLAS_NAME = "icons.webp"
