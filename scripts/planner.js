@@ -364,6 +364,9 @@ function updateInspector(message = "") {
     const stats = showStats(selected.parent ?? selected, ranks);
     if (stats.childElementCount) details.append(stats);
     details.append(description(selected, ranks, true));
+    if (selected.keywords?.includes("Skill Attack")) {
+        details.append(element("p", "skill-description__note", "Skill Attacks use half your Critical Damage bonus."));
+    }
     inspector.querySelector("[data-rank-change='1']").disabled =
         !changeRank(plan, tree, selected, 1, rules).plan;
     inspector.querySelector("[data-rank-change='-1']").disabled = !rank(ranks, selected.id);

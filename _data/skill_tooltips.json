@@ -1,5 +1,5 @@
 {
-  "clientVersion": "0.7.0.13",
+  "clientVersion": "0.7.0.14",
   "skills": {
     "SkilledRifleman": {"lines":[["Requirements:\n• Active assault rifle"],["Increased ",{"keyword":"Weapon Damage"},":\n",{"skill":"SkilledRifleman","first":1,"values":["+4%","+8%","+12%","+16%","+20%","+23%","+26%","+29%","+32%","+35%"],"series":true}]],"partial":false},
     "EmergencyReload": {"lines":[["Requirements:\n• Active assault rifle"],["Reduced ",{"keyword":"Reload Time"},":\n",{"skill":"EmergencyReload","first":1,"values":["-5%","-10%","-14%","-18%","-22%","-25%","-28%","-31%","-33%","-35%"],"series":true}]],"partial":false},
